@@ -65,12 +65,18 @@ export function compterHashtags(texte) {
    liste (« 1. Dracaufeu »), une abréviation suivie d'une minuscule (« K.O. les »)
    et un guillemet fermant (« pour voir. » ») restent sur leur ligne, tout comme
    les marques qui finissent par un point d'exclamation (« Play! Pokémon Stores »
-   a été coupé en deux le 21/10/2026). Une espace devient un saut de ligne : le
-   poids X ne change pas. */
+   a été coupé en deux le 21/10/2026). Une initiale ou un titre abrégé suivi d'un
+   nom (« Monkey D. Luffy », « Dr. Vegapunk ») ne finit pas la phrase non plus :
+   « Monkey D.⏎Luffy » a laissé trois posts en brouillon le 29/11/2026. Une espace
+   devient un saut de ligne : le poids X ne change pas. */
 const ESPACES = '[ \\t\\u00a0\\u202f]+';
 const EMOJIS = '(?:\\p{Extended_Pictographic}[\\p{Extended_Pictographic}\\u200d\\ufe0f\\p{Emoji_Modifier}]*)';
 const MARQUES_EXCLAMATIVES = '(?<!Play|Yu-Gi-Oh|DON|DON!)';
-const RE_FIN_PHRASE = new RegExp(`(?<!(?:^|\\n)[ \\t]*\\d{1,3})${MARQUES_EXCLAMATIVES}([.!?…](?:${ESPACES}${EMOJIS})*)${ESPACES}(?=[\\p{Lu}«])`, 'gu');
+/* Un mot isolé qui se termine par un point sans finir la phrase : une majuscule seule
+   (« D. »), ou un titre abrégé, tous deux précédés d'autre chose qu'une lettre ou un chiffre
+   (« ETB. Il » et « 3D. Il » coupent toujours). Ne s'applique qu'au point. */
+const ABREVIATIONS = '(?<!(?:^|[^\\p{L}\\p{N}])(?:\\p{Lu}|Dr|Mr|Mme|Mlle|St|Ste))';
+const RE_FIN_PHRASE = new RegExp(`(?<!(?:^|\\n)[ \\t]*\\d{1,3})${MARQUES_EXCLAMATIVES}((?:${ABREVIATIONS}\\.|[!?…])(?:${ESPACES}${EMOJIS})*)${ESPACES}(?=[\\p{Lu}«])`, 'gu');
 const RE_FIN_EMOJI = new RegExp(`(?<=\\S${ESPACES})(${EMOJIS}(?:${ESPACES}${EMOJIS})*)${ESPACES}(?=[\\p{Lu}«])`, 'gu');
 
 export function unePhraseParLigne(texte) {

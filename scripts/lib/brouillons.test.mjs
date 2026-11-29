@@ -216,9 +216,19 @@ test('une phrase par ligne, sans casser les listes, les abréviations ni les cit
     'Tu pars ?\nDis-le en commentaire 👇\nEt enregistre.');
   for (const intact of ['1. Dracaufeu\n2. Pikachu', 'met K.O. les personnages', 'Moi : « Juste un booster, pour voir. »',
     '📅 Alabasta débarque', 'Sortie en 2026. 2 packs', 'Cards-Trading.com, la marketplace',
-    'Dans les Play! Pokémon Stores participants', 'Le nouveau Yu-Gi-Oh! Les Maîtres Fantastiques', '10 cartes DON!! Et un deck']) {
+    'Dans les Play! Pokémon Stores participants', 'Le nouveau Yu-Gi-Oh! Les Maîtres Fantastiques', '10 cartes DON!! Et un deck',
+    '• Monkey D. Luffy (OP13-001)\n• Trafalgar Law (OP01-002)', 'Gol D. Roger face à Monkey D. Luffy', 'D. Luffy ouvre le bal',
+    'Premier\nD. Luffy ouvre le bal', 'Le Dr. Vegapunk dévoile son plan', 'Mme. Dupont a vendu sa carte']) {
     assert.equal(unePhraseParLigne(intact), intact);
   }
+});
+
+test('une initiale ne coupe pas un nom, mais une vraie fin de phrase coupe toujours', () => {
+  assert.equal(unePhraseParLigne('Monkey D. Luffy est de retour. Il attaque !'),
+    'Monkey D. Luffy est de retour.\nIl attaque !');
+  assert.equal(unePhraseParLigne('Le boss est sorti en ETB. Il vaut cher'), 'Le boss est sorti en ETB.\nIl vaut cher');
+  assert.equal(unePhraseParLigne('Dispo en 3D. Il vaut cher'), 'Dispo en 3D.\nIl vaut cher');
+  assert.equal(unePhraseParLigne('Quel deck jouer ? D. Luffy ou Law ?'), 'Quel deck jouer ?\nD. Luffy ou Law ?');
 });
 
 test('le texte envoyé passe à la ligne après chaque phrase, sur X comme sur Instagram', () => {
