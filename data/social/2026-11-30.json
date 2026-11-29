@@ -1,0 +1,93 @@
+{
+  "semaine": "2026-11-30",
+  "posts": [
+    {
+      "id": "2026-11-30-cote",
+      "jour": "2026-11-30",
+      "pilier": "cote",
+      "licence": "pokemon",
+      "twitter": {
+        "texte": "Ça vaut combien ? 💰\n\nChaos Ascendant, Méga-Amphinobi-ex :\n• GOLD : 170,67 €\n• ALT : 134,87 €\n\nPrix tendance Cardmarket au 29 novembre, via TCGdex.\nLa GOLD a nettement grimpé sur le mois.\n\nTu prends laquelle ? 👇\n\n#PokemonTCG"
+      },
+      "instagram": {
+        "texte": "Ça vaut combien ? 💰\nMéga-Amphinobi-ex, extension Chaos Ascendant\n\nDeux versions du même Pokémon.\nDeux cotes bien différentes.\n\nPrix tendance relevés sur Cardmarket le 29 novembre, via TCGdex :\n• Méga-Amphinobi-ex GOLD, illustrée par takuyoa : 170,67 €\n• Méga-Amphinobi-ex ALT, illustrée par Susumu Maeya : 134,87 €\n\nSur le dernier mois, la GOLD a nettement grimpé : elle creuse l'écart avec l'ALT.\nUne cote bouge vite : regarde toujours la tendance du jour avant d'acheter ou de vendre.\n\nEt toi, tu gardes laquelle dans ton classeur ?\nDis-le en commentaire 👇\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#pokemontcg #cartespokemon #pokemon #tcg"
+      },
+      "visuel": {
+        "type": "carte",
+        "image": "https://assets.tcgdex.net/fr/me/me04/122/high.png",
+        "titre": "Méga-Amphinobi-ex GOLD : 170,67 €",
+        "sous_titre": "Devant l'ALT (134,87 €). Prix tendance Cardmarket au 29 novembre, via TCGdex."
+      },
+      "sources": [
+        "https://api.tcgdex.net/v2/fr/cards/me04-122",
+        "https://api.tcgdex.net/v2/fr/cards/me04-116"
+      ]
+    },
+    {
+      "id": "2026-12-01-actu",
+      "jour": "2026-12-01",
+      "pilier": "actu",
+      "licence": "one-piece",
+      "twitter": {
+        "texte": "⚖️ One Piece Card Game : des « paires bannies », selon le site officiel.\n\nDepuis le 27 novembre, un deck avec Jewelry Bonney (EB05-001) ne peut plus contenir :\n• Monkey D. Luffy (OP13-001)\n• Trafalgar Law (OP01-002)\n\nParallèles comprises.\n\nBonne nouvelle ? 👇\n\n#OnePieceCardGame"
+      },
+      "instagram": {
+        "texte": "⚖️ Nouvelle règle en tournoi One Piece : les paires bannies\n\nLe site officiel One Piece Card Game l'a annoncé le 17 novembre, pour une application le 27 novembre.\n\nLe principe : si ton deck contient Jewelry Bonney (EB05-001), tu ne peux plus y ajouter :\n• Monkey D. Luffy (OP13-001)\n• Trafalgar Law (OP01-002)\n\nLes versions parallèles sont concernées aussi.\n\nPourquoi ?\nSelon l'équipe du jeu, ces combinaisons donnaient un avantage nettement supérieur aux autres decks, et les parties devenaient trop souvent à sens unique.\n\nBandai explique vouloir garder une grande variété de decks autour des Leaders.\n\nTu jouais l'une de ces combinaisons ?\nDis-le en commentaire 👇\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#onepiececardgame #onepiecetcg #cartesonepiece #tcg"
+      },
+      "visuel": {
+        "type": "texte",
+        "etiquette": "Depuis le 27 novembre",
+        "titre": "Bonney ne fait plus équipe avec Luffy ni Law",
+        "sous_titre": "Nouvelles « paires bannies », selon le site officiel One Piece Card Game."
+      },
+      "sources": [
+        "https://fr.onepiece-cardgame.com/news/restriction-2611.html"
+      ]
+    },
+    {
+      "id": "2026-12-03-communaute",
+      "jour": "2026-12-03",
+      "pilier": "communaute",
+      "licence": "one-piece",
+      "twitter": {
+        "texte": "Tu ranges enfin ton classeur One Piece.\nTu tombes sur une carte que tu avais complètement oubliée.\n\nUne heure plus tard, ton deck est refait de A à Z. 🫠\n\nC'était quelle carte, la tienne ? 👇\n\n#OnePieceCardGame"
+      },
+      "instagram": {
+        "texte": "Cette sensation quand tu ranges enfin ton classeur One Piece… 🫠\n\nTu tournes les pages.\nTu tombes sur une carte que tu avais complètement oubliée.\nEt là, une idée.\n\nUne heure plus tard, le classeur n'est toujours pas rangé.\nMais ton deck est refait de A à Z.\n\nRaconte-nous en commentaire 👇\nC'était quelle carte, la tienne ?\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#onepiececardgame #onepiecetcg #cartesonepiece #tcg"
+      },
+      "visuel": {
+        "type": "texte",
+        "etiquette": "Humour",
+        "titre": "« Je range juste mon classeur. »",
+        "sous_titre": "Une heure plus tard, le deck est refait."
+      }
+    },
+    {
+      "id": "2026-12-06-coulisses",
+      "jour": "2026-12-06",
+      "pilier": "coulisses",
+      "licence": "mixte",
+      "twitter": {
+        "texte": "On veut que tu cherches tes cartes comme tu les appelles.\n\nDans notre catalogue : les noms en français, et une recherche en français, en anglais ou par numéro, sans te soucier des accents.\n\nCarte 09/20 #buildinpublic #pokemontcg"
+      },
+      "instagram": {
+        "texte": "Un catalogue qui parle français 🇫🇷\n\nTu dis « Dracaufeu », ton pote anglophone dit « Charizard ». Dans le catalogue qu'on construit, les noms des cartes sont en français, et la recherche accepte le français, l'anglais et le numéro de la carte. Pas besoin de te soucier des accents.\n\nUn détail ? Pas pour nous. Une marketplace où l'on ne trouve pas sa carte, c'est une marketplace où l'on ne vend pas.\n\nTu cherches plutôt par nom ou par numéro ? 👇\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#buildinpublic #pokemontcg #cartespokemon #tcg"
+      },
+      "visuel": {
+        "type": "bip",
+        "numero": 9,
+        "total": 20,
+        "rarete": "commune",
+        "nom": "Catalogue en VF",
+        "titre": "Un catalogue qui parle français",
+        "sous_titre": "Noms en français, recherche en français, en anglais ou par numéro.",
+        "effet": "Cherche tes cartes comme tu les appelles : en français, en anglais ou par numéro.",
+        "illustration": {
+          "gabarit": "preuve",
+          "ligne": "noms FR de cartes + recherche FR/EN/numéro",
+          "legende": "message de commit, 01/07/2026"
+        }
+      }
+    }
+  ]
+}
