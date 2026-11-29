@@ -21,7 +21,12 @@
       "sources": [
         "https://api.tcgdex.net/v2/fr/cards/me04-122",
         "https://api.tcgdex.net/v2/fr/cards/me04-116"
-      ]
+      ],
+      "buffer": {
+        "twitter": "6b0c21ec7efd61abd33a93d4",
+        "instagram": "6b0c21edddde5ee10f2972c3",
+        "facebook": "6b0c21edb0c89c1e602df9f9"
+      }
     },
     {
       "id": "2026-12-01-actu",
@@ -42,7 +47,12 @@
       },
       "sources": [
         "https://fr.onepiece-cardgame.com/news/restriction-2611.html"
-      ]
+      ],
+      "buffer": {
+        "twitter": "6b0c21f07efd61abd33a9a5b",
+        "instagram": "6b0c21f1b0c89c1e602dfe63",
+        "facebook": "6b0c21f1ddde5ee10f297779"
+      }
     },
     {
       "id": "2026-12-03-communaute",
@@ -60,6 +70,11 @@
         "etiquette": "Humour",
         "titre": "« Je range juste mon classeur. »",
         "sous_titre": "Une heure plus tard, le deck est refait."
+      },
+      "buffer": {
+        "twitter": "6b0c21f3b0c89c1e602e0083",
+        "instagram": "6b0c21f3c0909a51061b68e6",
+        "facebook": "6b0c21f47efd61abd33aa036"
       }
     },
     {
@@ -87,6 +102,11 @@
           "ligne": "noms FR de cartes + recherche FR/EN/numéro",
           "legende": "message de commit, 01/07/2026"
         }
+      },
+      "buffer": {
+        "twitter": "6b0c21f57efd61abd33aa10e",
+        "instagram": "6b0c21f5c0909a51061b6b8b",
+        "facebook": "6b0c21f66bb6589bea78c622"
       }
     }
   ]
