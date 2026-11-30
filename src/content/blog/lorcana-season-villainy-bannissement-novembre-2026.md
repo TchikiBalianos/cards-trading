@@ -6,7 +6,7 @@ category: "lorcana"
 tags: ["lorcana", "season-of-villainy", "competitif", "disney", "meta", "format-coconut"]
 author: "Cards Trading"
 heroImage: "/assets/img/logo-lorcana.png"
-draft: true
+draft: false
 ---
 
 <!-- sommaire -->
