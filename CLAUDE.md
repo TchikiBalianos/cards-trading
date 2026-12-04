@@ -18,6 +18,7 @@ Ce fichier ne garde que les règles valables pour toute tâche. Le détail est r
 | dépannes un déploiement Vercel (rien ne part, test d'attente en échec) | `docs/deploiement-vercel.md` |
 | mesures un rendu, le balisage FAQ ou le trafic Vercel Analytics | `docs/verification-mesures.md` |
 | touches `annonce-discord`, `cote-hebdo`, `publie-cote`, `alerte-automatisations` | `docs/discord-cotes-alertes.md` |
+| travailles sur le marketing, la com, la ligne éditoriale, le Discord ou les partenariats | `docs/marketing/strategie.md` |
 
 ## Architecture : le piège principal
 
