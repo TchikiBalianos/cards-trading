@@ -130,7 +130,12 @@
       },
       "sources": [
         "https://en.onepiece-cardgame.com/products/boosters/op01.php"
-      ]
+      ],
+      "buffer": {
+        "twitter": "6b141f75a0f36ef161e5b593",
+        "instagram": "6b141f75b72dcf877c3c1e39",
+        "facebook": "6b141f7613cbf22499f76427"
+      }
     }
   ]
 }
