@@ -7,16 +7,18 @@
  *   - 1080×1080 pour Instagram et TikTok ;
  *   - 1200×630 pour og:image, format attendu par X et Facebook.
  *
- * Le fond est un MOTIF GÉNÉRATIF dessiné en SVG (scripts/lib/motifs.mjs) : huit
- * familles, choisies et déclinées par le slug de l'article, à la couleur d'accent
- * de la licence. Deux articles d'un même TCG n'ont donc pas le même dessin.
+ * Fond d'un NOUVEL article (aucune vignette encore) : une image d'ambiance générée
+ * par IA, Cloudflare Workers AI (scripts/lib/fond-ia.mjs), sous des voiles bleu nuit.
  *
- * Il remplace le fond IA de Pollinations.ai, tombé en 402 puis en 500 le
- * 29 septembre 2026 (et son successeur exige une clé). Aucun réseau, aucune
- * clé, et le même slug redonne toujours la même image : une chaîne de
- * publication ne doit pas dépendre d'un service tiers pour un simple fond.
+ * Repli, et fond de tout le reste : un MOTIF GÉNÉRATIF dessiné en SVG
+ * (scripts/lib/motifs.mjs), huit familles choisies et déclinées par le slug, à la
+ * couleur d'accent de la licence. Sans réseau ni clé, et le même slug redonne toujours
+ * la même image. Secret absent ou toute erreur de Cloudflare y retombe avec un
+ * avertissement : une publication ne dépend jamais d'un service tiers pour un fond
+ * (leçon de Pollinations.ai, tombé le 29 septembre 2026).
  *
  *   node scripts/vignettes-sociales.mjs            # ne génère que le manquant
+ *   node scripts/vignettes-sociales.mjs --slug=a,b # seulement ces articles
  *   node scripts/vignettes-sociales.mjs --force    # tout régénérer
  *
  * ⚠️ Régénérer un article DÉJÀ publié change l'image sous la même URL, alors que
@@ -24,7 +26,8 @@
  * pas utiliser --force sur l'existant sans changer l'URL (voir CLAUDE.md).
  *
  * Pour un article corrigé après publication : `vignetteVersion: 2` dans son
- * frontmatter, sans --force. Le fichier prend le suffixe `-v2`, l'ancien reste.
+ * frontmatter, sans --force. Le fichier prend le suffixe `-v2`, l'ancien reste. Il
+ * porte le motif : c'est aussi le moyen d'écarter un fond IA raté.
  *
  * Sortie : public/assets/social/<slug>[-vN][-og].png, servi en URL publique —
  * ce dont Buffer a besoin pour récupérer le média.
@@ -36,7 +39,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BLEU, FOND, ETIQUETTES, COULEURS, echapper, decouper } from './lib/charte.mjs';
 import { motif, choisirMotif, hachage } from './lib/motifs.mjs';
-import { nomVignette } from './lib/vignette-article.mjs';
+import { nomVignette, aDejaUneVignette } from './lib/vignette-article.mjs';
+import { creerFondIA, voiles } from './lib/fond-ia.mjs';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DOSSIER_BLOG = join(RACINE, 'src', 'content', 'blog');
@@ -45,6 +49,8 @@ const DOSSIER_BLOG = join(RACINE, 'src', 'content', 'blog');
 const SORTIE = process.env.VIGNETTES_SORTIE || join(RACINE, 'public', 'assets', 'social');
 const MARQUE = join(RACINE, 'public', 'assets', 'img', 'logo-icon.png');
 const FORCER = process.argv.includes('--force');
+const DEMANDES = (process.argv.find((a) => a.startsWith('--slug=')) || '')
+  .slice('--slug='.length).split(',').map((s) => s.trim()).filter(Boolean);
 
 const COTE = 1080;
 
@@ -87,7 +93,8 @@ function graineDe(slug) {
   return hachage(slug);
 }
 
-async function vignette(slug, fm, format) {
+/* `fond` : PNG déjà recadré aux dimensions du format (image IA). Sans lui, le motif. */
+async function vignette(slug, fm, format, fond) {
   const { largeur: L, hauteur: H, suffixe, maxLignesTitre, maxLignesChapo } = format;
   const categorie = ETIQUETTES[fm.category] || fm.category || '';
   const accent = COULEURS[fm.category] || BLEU;
@@ -122,7 +129,14 @@ async function vignette(slug, fm, format) {
   const hautPied = Math.round(H * 0.86);
 
   const graine = graineDe(slug);
-  const dessin = motif(choisirMotif(graine), { graine, accent, largeur: L, hauteur: H });
+  /* Sur une photo, le SVG ne porte plus de fond opaque mais des voiles, et les textes
+     discrets (chapô, adresse) montent d'un cran pour rester lisibles. */
+  const habillage = fond
+    ? voiles(L, H)
+    : `<rect width="${L}" height="${H}" fill="${FOND}"/>
+  ${motif(choisirMotif(graine), { graine, accent, largeur: L, hauteur: H })}`;
+  const opaciteChapo = fond ? 0.86 : 0.66;
+  const opacitePied = fond ? 0.8 : 0.62;
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${H}">
   <defs>
@@ -136,8 +150,7 @@ async function vignette(slug, fm, format) {
     </linearGradient>
   </defs>
 
-  <rect width="${L}" height="${H}" fill="${FOND}"/>
-  ${dessin}
+  ${habillage}
   <rect width="${L}" height="${H}" fill="url(#halo)"/>
 
   <text x="${marge + Math.round(H * 0.113)}" y="${Math.round(H * 0.122)}"
@@ -158,12 +171,12 @@ async function vignette(slug, fm, format) {
 
   ${chapo.map((l, i) => `<text x="${marge}" y="${hautChapo + i * Math.round(tailleChapo * 1.45)}"
         font-family="Arial, Helvetica, sans-serif" font-size="${tailleChapo}"
-        fill="#ffffff" fill-opacity="0.66">${echapper(l)}</text>`).join(SAUT)}
+        fill="#ffffff" fill-opacity="${opaciteChapo}">${echapper(l)}</text>`).join(SAUT)}
 
   <rect x="${marge}" y="${hautPied}" width="${Math.round(L * 0.35)}" height="4" rx="2" fill="url(#filet)"/>
   <text x="${marge}" y="${hautPied + Math.round(H * 0.062)}"
         font-family="Arial, Helvetica, sans-serif" font-size="${Math.round(H * 0.028)}"
-        fill="#ffffff" fill-opacity="0.62">cards-trading.com</text>
+        fill="#ffffff" fill-opacity="${opacitePied}">cards-trading.com</text>
 </svg>`;
 
   /* Marque cadrée comme pour les logos sociaux : logo-icon.png porte une
@@ -174,8 +187,12 @@ async function vignette(slug, fm, format) {
     .resize({ height: Math.round(H * 0.085) })
     .toBuffer();
 
-  await sharp(Buffer.from(svg))
-    .composite([{ input: marque, left: marge, top: Math.round(H * 0.057) }])
+  const logo = { input: marque, left: marge, top: Math.round(H * 0.057) };
+  const toile = fond
+    ? sharp(fond).composite([{ input: Buffer.from(svg) }, logo])
+    : sharp(Buffer.from(svg)).composite([logo]);
+
+  await toile
     .png({ compressionLevel: 9 })
     .toFile(join(SORTIE, nomVignette(slug, fm.vignetteVersion, suffixe)));
 }
@@ -189,14 +206,28 @@ const articles = readdirSync(DOSSIER_BLOG)
   .map((f) => ({ slug: f.replace(/\.mdx?$/, ''), fm: lireFrontmatter(join(DOSSIER_BLOG, f)) }))
   .filter((a) => a.fm && a.fm.draft !== 'true' && a.fm.title);
 
+const inconnus = DEMANDES.filter((s) => !articles.some((a) => a.slug === s));
+if (inconnus.length) {
+  console.log(`::error::Article inconnu ou encore en brouillon : ${inconnus.join(', ')}`);
+  process.exit(1);
+}
+
+/* Relevé AVANT toute génération : il dit quels articles sont nouveaux. */
+const presentes = readdirSync(SORTIE);
+const fondIA = creerFondIA();
+
 let faites = 0;
 for (const a of articles) {
+  if (DEMANDES.length && !DEMANDES.includes(a.slug)) continue;
   const aFaire = FORMATS.filter((fo) => FORCER || !existsSync(join(SORTIE, nomVignette(a.slug, a.fm.vignetteVersion, fo.suffixe))));
   if (aFaire.length === 0) continue;
 
-  for (const format of aFaire) {
-    await vignette(a.slug, a.fm, format);
-    console.log(`✅ ${nomVignette(a.slug, a.fm.vignetteVersion, format.suffixe)} (${format.largeur}×${format.hauteur}) motif ${choisirMotif(graineDe(a.slug))}`);
+  const ia = aDejaUneVignette(a.slug, presentes) ? null : await fondIA(a.slug, a.fm.category, aFaire);
+
+  for (const [i, format] of aFaire.entries()) {
+    await vignette(a.slug, a.fm, format, ia?.fonds[i]);
+    const habillage = ia ? `fond IA ${ia.scene}` : `motif ${choisirMotif(graineDe(a.slug))}`;
+    console.log(`✅ ${nomVignette(a.slug, a.fm.vignetteVersion, format.suffixe)} (${format.largeur}×${format.hauteur}) ${habillage}`);
     faites++;
   }
 }

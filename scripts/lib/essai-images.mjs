@@ -32,7 +32,10 @@ const POLICE = 'Arial, Helvetica, sans-serif';
    salle floue. FLUX.2 comprend une phrase complète : chaque scène décrit donc ce
    qu'on VEUT voir (des cartes vues de dos, unies, bleu marine) plutôt que ce qu'on
    évite, et garde le bas du cadre sombre, là où la vignette pose le titre. */
-export const STYLE = 'Premium editorial photograph, 35mm lens, cinematic lighting, deep navy blue and electric blue color grade with a warm golden accent, soft rim light, shallow depth of field, realistic textures, crisp focus on the subject. No text, no letters, no numbers, no logos, no watermark, no real trading cards, no fictional characters, no recognizable faces.';
+/* L'accent est le seul réglage : les fonds de vignettes (fond-ia.mjs) le teintent à la
+   couleur de la licence, sans jamais la nommer. */
+export const styleAvecAccent = (accent) => `Premium editorial photograph, 35mm lens, cinematic lighting, deep navy blue and electric blue color grade with a ${accent} accent, soft rim light, shallow depth of field, realistic textures, crisp focus on the subject. No text, no letters, no numbers, no logos, no watermark, no real trading cards, no fictional characters, no recognizable faces.`;
+export const STYLE = styleAvecAccent('warm golden');
 
 export const SCENES = [
   {
@@ -76,14 +79,16 @@ const sansAccent = (t) => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toL
 
 export const inviteDe = (scene) => `${scene.prompt} ${STYLE}`;
 
-export function verifierScenes(scenes = SCENES) {
+/* `composer` : la façon dont la scène devient le texte envoyé au modèle, car c'est ce
+   texte entier qui doit respecter les règles. */
+export function verifierScenes(scenes = SCENES, composer = inviteDe) {
   if (!scenes.length || scenes.length > 8) throw new Error(`Entre 1 et 8 scènes attendues (${scenes.length} reçues).`);
   const vus = new Set();
   for (const s of scenes) {
     if (!/^[a-z0-9-]+$/.test(s.id || '')) throw new Error(`Identifiant de scène invalide : ${s.id}`);
     if (vus.has(s.id)) throw new Error(`Scène en double : ${s.id}`);
     vus.add(s.id);
-    const invite = inviteDe(s);
+    const invite = composer(s);
     if (!/no text/i.test(invite)) throw new Error(`${s.id} : la scène n'interdit pas le texte dans l'image.`);
     if (!/no real trading cards/i.test(invite)) throw new Error(`${s.id} : la scène n'interdit pas les vraies cartes.`);
     const bas = sansAccent(invite);

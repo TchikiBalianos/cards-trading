@@ -106,18 +106,43 @@ chemin) dans les textes de la carte, et les lignes trop longues plutôt que de l
 La police DejaVu Sans Mono est installée par `brouillons-sociaux.yml` : sans elle, les
 bordereaux en chasse fixe débordent.
 
-### Fonds des visuels : des motifs dessinés, plus d'IA
+### Fonds des visuels : motifs dessinés, image IA pour les nouveaux articles seulement
 
 Le fond IA de Pollinations.ai est tombé le 29 septembre 2026 (HTTP 402 depuis l'accès
 anonyme, puis 500 sur limite de débit en amont, le nouvel accès `gen.pollinations.ai`
-exigeant une clé). `scripts/lib/motifs.mjs` le remplace : huit familles en SVG (rayons,
+exigeant une clé). `scripts/lib/motifs.mjs` l'a remplacé : huit familles en SVG (rayons,
 hexagones, courbes de niveau, demi-teinte, constellation, vagues, diagonales, orbites),
 choisies et déclinées par le slug de l'article ou le titre du post, à la couleur
 d'accent de la licence. Sans réseau, sans clé, et le même slug redonne toujours la
 même image.
 
+**Image IA : les vignettes des nouveaux articles seulement** (décision de Julian du
+30 novembre 2026 ; Cloudflare Workers AI, FLUX.2 klein 9B, `scripts/lib/fond-ia.mjs`).
+Les visuels des posts éditoriaux (`data/social`, `brouillons.mjs`) restent sur le motif.
+La vignette d'article étant jointe aux relais (`annonce-buffer.mjs`), l'image y paraît aussi.
+
+- **Nouveau** veut dire : aucune vignette encore, sous aucune version. Un article corrigé
+  (`vignetteVersion`), un format manquant ou un `--force` sur l'existant donnent le motif.
+- **Repli sur le motif**, avec une ligne `::warning::` dans le journal : secret absent,
+  HTTP 500, quota, filtre de contenu, délai de 60 s, image illisible ou quasi uniforme.
+  La publication n'est jamais bloquée.
+- **Coût** : une image par article (les deux formats en sont deux recadrages), environ
+  1 364 neurones sur 10 000 gratuits par jour, 4 images au plus par passage, aucune
+  relance, plus aucun appel après un 401, 403 ou 429.
+- **Règles** : huit scènes sans carte réelle, personnage, licence nommée, texte ni
+  présence humaine (la scène avec des mains échouait en HTTP 500), teintées à la couleur
+  de la licence. Rien de l'article n'est envoyé au modèle. Tenues par `fond-ia.test.mjs`.
+- ⚠️ **Personne ne relit l'image avant sa mise en ligne.** Pour écarter une image ratée,
+  poser `vignetteVersion: 2` au frontmatter et régénérer (voir `docs/blog-publication.md`) :
+  la page du blog prend la vignette `-v2`, au motif. Les relais, eux, joignent toujours la
+  vignette d'origine : un relais pas encore parti l'emportera.
+- **Aperçu** sur des articles publiés, sans toucher à `public/`, images dans l'artefact
+  `images-ia-test` (l'image d'une vraie publication sera générée à nouveau) :
+  `gh workflow run essai-images-ia.yml -f slugs=<slug1>,<slug2>`. En local, sans les
+  secrets, `--slug` avec `VIGNETTES_SORTIE` rend le motif.
+
 ⚠️ **Ne jamais `--force` sur l'existant.** Régénérer une vignette publiée change l'image
 sous la même URL, alors que `/assets/` est servi en cache immuable d'un an : personne ne
-la reverrait. Seules les vignettes créées après le 30 septembre 2026 portent un motif,
-les autres gardent leur fond d'origine. `VIGNETTES_SORTIE=<dossier>` permet de juger un
-rendu sans toucher à `public/`.
+la reverrait. Les vignettes antérieures gardent leur fond d'origine.
+`VIGNETTES_SORTIE=<dossier>` permet de juger un rendu sans toucher à `public/` : le
+dossier étant vide, chaque article y passe pour nouveau, d'où `--slug=<slug1>,<slug2>`.
