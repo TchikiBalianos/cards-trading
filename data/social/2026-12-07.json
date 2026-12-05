@@ -1,0 +1,96 @@
+{
+  "semaine": "2026-12-07",
+  "posts": [
+    {
+      "id": "2026-12-07-cote",
+      "jour": "2026-12-07",
+      "pilier": "cote",
+      "licence": "pokemon",
+      "twitter": {
+        "texte": "Ça vaut combien ? 💰\n\nRègne Delta, Méga-Rayquaza-ex ALT (n°138).\n\nPrix tendance Cardmarket au 5 décembre, via TCGdex : 227,35 €.\nSa moyenne sur 30 jours : 281,88 €.\n\nLa cote se tasse un mois après la sortie.\nTu attends encore ou tu craques ? 👇\n\n#PokemonTCG"
+      },
+      "instagram": {
+        "texte": "Ça vaut combien ? 💰\nMéga-Rayquaza-ex ALT, extension Règne Delta\n\nLe Méga-Rayquaza-ex de Règne Delta, dans sa version ALT.\nIllustrée par Kazuki Minami, numéro 138.\n\nRelevé sur Cardmarket le 5 décembre, via TCGdex :\n• Prix tendance : 227,35 €\n• Moyenne sur 30 jours : 281,88 €\n\nUn mois après la sortie, la cote se tasse.\nMais une cote bouge vite : regarde toujours la tendance du jour avant d'acheter ou de vendre.\n\nTu l'as déjà dans ton classeur, ou tu attends encore ?\nDis-le en commentaire 👇\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#pokemontcg #cartespokemon #pokemon #tcg"
+      },
+      "visuel": {
+        "type": "carte",
+        "image": "https://assets.tcgdex.net/fr/me/me06/138/high.png",
+        "titre": "Méga-Rayquaza-ex ALT : 227,35 €",
+        "sous_titre": "Moyenne 30 jours : 281,88 €. Prix tendance Cardmarket au 5 décembre, via TCGdex."
+      },
+      "sources": [
+        "https://api.tcgdex.net/v2/fr/cards/me06-138"
+      ]
+    },
+    {
+      "id": "2026-12-08-actu",
+      "jour": "2026-12-08",
+      "pilier": "actu",
+      "licence": "pokemon",
+      "twitter": {
+        "texte": "🌊 Pokémon Pocket : la prochaine extension a sa date.\n\nLégende des Océans d'Argent sort le 16 décembre à 01:00 UTC, selon Pokémon.\nAu programme : Lugia-ex, Méga-Goupelin-ex et Tiplouf-ex.\n\nTu vas ouvrir tes boosters dès la nuit de sortie ? 👇\n\n#PokemonTCGPocket"
+      },
+      "instagram": {
+        "texte": "🌊 Lugia arrive dans Pokémon Pocket\n\nLa prochaine extension du JCC Pokémon Pocket a une date officielle.\nLégende des Océans d'Argent sort le 16 décembre à 01:00 UTC, soit 2 h du matin à Paris.\n\nSelon The Pokémon Company, les boosters partent à la recherche du légendaire Lugia, entre îles, océans et grottes sous-marines.\nParmi les Pokémon-ex annoncés : Lugia-ex, Méga-Goupelin-ex et Tiplouf-ex.\n\nDes decks d'emprunt Lugia-ex, Méga-Goupelin-ex et Pieris seront aussi proposés pour tester l'extension.\n\nTu ouvres tes boosters dès la nuit de sortie, ou tu attends le matin ?\nDis-le en commentaire 👇\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#pokemontcgpocket #pokemon #lugia #tcg"
+      },
+      "visuel": {
+        "type": "texte",
+        "etiquette": "Le 16 décembre",
+        "titre": "Lugia plonge dans Pokémon Pocket",
+        "sous_titre": "Extension Légende des Océans d'Argent, selon The Pokémon Company."
+      },
+      "sources": [
+        "https://www.pokemon.com/fr/actualites/jcc-pokemon-pocket-legende-des-oceans-dargent-bientot-disponible"
+      ]
+    },
+    {
+      "id": "2026-12-10-communaute",
+      "jour": "2026-12-10",
+      "pilier": "communaute",
+      "licence": "pokemon",
+      "twitter": {
+        "texte": "Ta famille : « Tu veux quoi pour Noël ? »\n\nToi : le nom de la carte, l'extension, le numéro, la version exacte.\n\nTa famille : « Un booster, ça ira ? » 🫠\n\nQuelle carte est sur ta liste cette année ? 👇\n\n#PokemonTCG"
+      },
+      "instagram": {
+        "texte": "La liste au Père Noël d'un collectionneur Pokémon 🎄\n\nOn te demande ce que tu veux pour Noël.\nTu réponds avec précision : le nom de la carte, l'extension, le numéro, la version.\nTu envoies même une photo, pour être sûr.\n\nEt la réponse tombe : « Un booster, ça ira ? » 🫠\n\nAllez, dis-nous tout en commentaire 👇\nQuelle carte est sur ta liste cette année ?\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#pokemontcg #cartespokemon #pokemon #noel"
+      },
+      "visuel": {
+        "type": "texte",
+        "etiquette": "Humour",
+        "titre": "« Un booster, ça ira ? »",
+        "sous_titre": "La liste au Père Noël d'un collectionneur, version précise."
+      }
+    },
+    {
+      "id": "2026-12-13-coulisses",
+      "jour": "2026-12-13",
+      "pilier": "coulisses",
+      "licence": "mixte",
+      "twitter": {
+        "texte": "Notre agent IA code beaucoup. Mais pour une commande sensible, il demande.\n\nDans Discord, un message et deux boutons : Autoriser ou Refuser. Personne ne répond en 5 minutes ? C'est refusé.\n\nL'IA propose, l'humain décide.\n\nCarte 10/20 #buildinpublic #IA"
+      },
+      "instagram": {
+        "texte": "Une IA qui code, oui. Une IA qui décide seule, non. 🚪\n\nNotre agent écrit du code toute la journée. Mais dès qu'il veut lancer une commande sensible, il s'arrête et demande. Dans notre fil Discord apparaît un message avec deux boutons : Autoriser ou Refuser.\n\nSi personne ne répond en cinq minutes, la réponse est non. Par défaut, rien de sensible ne part tout seul.\n\nC'est important pour nous : demain, ce sont tes cartes et ton argent qui passeront par cette plateforme.\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#buildinpublic #tcg #cartesacollectionner #startupfrancaise"
+      },
+      "visuel": {
+        "type": "bip",
+        "numero": 10,
+        "total": 20,
+        "rarete": "commune",
+        "nom": "La porte",
+        "titre": "Une IA qui code, oui. Une IA qui décide seule, non.",
+        "sous_titre": "Chaque commande sensible attend un clic humain.",
+        "effet": "Une commande sensible ne part jamais sans le clic d'un humain.",
+        "illustration": {
+          "gabarit": "plan",
+          "etapes": [
+            "L'agent veut agir",
+            "Autoriser ou refuser ?",
+            "Sans réponse : refusé"
+          ],
+          "porte": 1
+        }
+      }
+    }
+  ]
+}
