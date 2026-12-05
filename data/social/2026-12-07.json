@@ -20,7 +20,12 @@
       },
       "sources": [
         "https://api.tcgdex.net/v2/fr/cards/me06-138"
-      ]
+      ],
+      "buffer": {
+        "twitter": "6b141e3fd6128a66acafb89c",
+        "instagram": "6b141e3f13cbf22499f6d023",
+        "facebook": "6b141e3f2a341611cd649355"
+      }
     },
     {
       "id": "2026-12-08-actu",
@@ -41,7 +46,12 @@
       },
       "sources": [
         "https://www.pokemon.com/fr/actualites/jcc-pokemon-pocket-legende-des-oceans-dargent-bientot-disponible"
-      ]
+      ],
+      "buffer": {
+        "twitter": "6b141e40b72dcf877c3b8ece",
+        "instagram": "6b141e4113cbf22499f6d0b2",
+        "facebook": "6b141e41a0f36ef161e525a5"
+      }
     },
     {
       "id": "2026-12-10-communaute",
@@ -59,6 +69,11 @@
         "etiquette": "Humour",
         "titre": "« Un booster, ça ira ? »",
         "sous_titre": "La liste au Père Noël d'un collectionneur, version précise."
+      },
+      "buffer": {
+        "twitter": "6b141e4113cbf22499f6d14e",
+        "instagram": "6b141e42d6128a66acafb996",
+        "facebook": "6b141e42b72dcf877c3b8f76"
       }
     },
     {
@@ -90,6 +105,11 @@
           ],
           "porte": 1
         }
+      },
+      "buffer": {
+        "twitter": "6b141e43d6128a66acafb9da",
+        "instagram": "6b141e432a341611cd6494c2",
+        "facebook": "6b141e4313cbf22499f6d1db"
       }
     }
   ]
