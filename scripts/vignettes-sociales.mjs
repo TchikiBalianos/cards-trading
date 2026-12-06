@@ -229,12 +229,16 @@ for (const a of articles) {
 
   const ia = aDejaUneVignette(a.slug, presentes) ? null : await fondIA(a.slug, a.fm.category, aFaire);
 
+  /* Les lignes ne s'écrivent qu'une fois les deux formats rendus : un journal ne doit pas
+     annoncer un fond IA que le repli vient de remplacer. */
   const rendre = async (fonds) => {
+    const lignes = [];
     for (const [i, format] of aFaire.entries()) {
       await vignette(a.slug, a.fm, format, fonds?.fonds[i]);
       const habillage = fonds ? `fond IA ${fonds.scene}` : `motif ${choisirMotif(graineDe(a.slug))}`;
-      console.log(`✅ ${nomVignette(a.slug, a.fm.vignetteVersion, format.suffixe)} (${format.largeur}×${format.hauteur}) ${habillage}`);
+      lignes.push(`✅ ${nomVignette(a.slug, a.fm.vignetteVersion, format.suffixe)} (${format.largeur}×${format.hauteur}) ${habillage}`);
     }
+    for (const ligne of lignes) console.log(ligne);
   };
 
   /* Le fond IA ne doit jamais empêcher la vignette : si son rendu échoue, les deux
