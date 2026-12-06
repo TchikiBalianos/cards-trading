@@ -16,6 +16,14 @@ La relecture reste humaine : le script ne touche à aucune branche
 `blog/*`. Programmer un article, c'est le fusionner sur `main` en
 brouillon avec la bonne `pubDate`.
 
+**Fond des vignettes** : la vignette d'un nouvel article reçoit une image d'ambiance
+générée par IA (Cloudflare Workers AI, secrets `CLOUDFLARE_ACCOUNT_ID` et
+`CLOUDFLARE_API_TOKEN` passés à la seule étape « Générer les vignettes sociales »).
+Toute panne retombe sur le motif SVG avec un avertissement dans le journal, sans
+bloquer la publication : un passage vert ne dit donc pas que l'image IA est sortie,
+chercher « fond IA » ou « fond IA indisponible » dans le journal de l'étape. Détail et
+rejet d'une image ratée : `docs/posts-sociaux.md`, « Fonds des visuels ».
+
 > **Pourquoi ce n'est plus une tâche planifiée de l'app Claude Desktop.**
 > Celles-ci ne tournent que si l'app est ouverte. Le 4 septembre 2026, la
 > tâche armée pour 08h30 a démarré à 15h02, soit après `annonce-discord`
@@ -103,7 +111,8 @@ fusion ; l'implémentation complète est gardée sous le tag `archive/alerte-rel
 **Vignette d'un article corrigé** (30 octobre 2026) : quand un correctif change le titre ou le chapô,
 ajouter `vignetteVersion: 2` au frontmatter puis lancer `node scripts/vignettes-sociales.mjs`, sans
 `--force`. La vignette prend le suffixe `-v2` (`nomVignette`, `scripts/lib/vignette-article.mjs`), la
-page du blog la reprend, et l'ancienne reste en place. Les relais et la newsletter gardent la vignette
+page du blog la reprend, et l'ancienne reste en place. Elle porte le motif SVG, même si l'originale
+avait un fond IA : seul un article sans aucune vignette en reçoit un. Les relais et la newsletter gardent la vignette
 d'origine : ils ne concernent que les articles pas encore annoncés. `updatedDate` alimente le
 `dateModified` de la page et la mention « Mis à jour le ».
 

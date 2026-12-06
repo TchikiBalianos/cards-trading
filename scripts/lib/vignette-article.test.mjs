@@ -1,6 +1,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { nomVignette } from './vignette-article.mjs';
+import { nomVignette, aDejaUneVignette } from './vignette-article.mjs';
+
+test('un article est nouveau tant qu\'il n\'a aucune vignette', () => {
+  assert.equal(aDejaUneVignette('mon-article', []), false);
+  /* Un autre article dont le nom commence ou finit pareil ne compte pas. */
+  assert.equal(aDejaUneVignette('mon-article', ['mon-article-2026.png', 'un-mon-article.png', 'mon-article.jpg', 'semaine']), false);
+});
+
+test('n\'importe quelle version ou format fait d\'un article un article déjà illustré', () => {
+  for (const fichier of ['mon-article.png', 'mon-article-og.png', 'mon-article-v2.png', 'mon-article-v12-og.png']) {
+    assert.equal(aDejaUneVignette('mon-article', [fichier]), true, fichier);
+  }
+});
 
 test('sans version, le nom reste celui de toujours', () => {
   assert.equal(nomVignette('mon-article', undefined), 'mon-article.png');

@@ -78,8 +78,15 @@ jobs:
 
       # Instagram et TikTok refusent un post sans média : sans vignette,
       # l'article sortirait mais son relais social échouerait.
+      #
+      # Les deux secrets Cloudflare servent au fond d'ambiance IA des NOUVEAUX
+      # articles. Secret absent, quota, HTTP 500 ou filtre : le script retombe
+      # sur le motif SVG avec un avertissement, il ne bloque pas la publication.
       - name: Générer les vignettes sociales
         if: steps.publication.outputs.publies != '0' && !inputs.controle_seul
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: node scripts/vignettes-sociales.mjs
 
       - name: Contrôler le build
