@@ -66,22 +66,28 @@ Pour les vendeurs, la période des avant-premières de fin janvier est tradition
 
 ## Questions fréquentes
 
-**Quand sort l'extension Poings Fluides ?**
+### Quand sort l'extension Poings Fluides ?
+
 Le 6 février 2027 en boutique, selon le communiqué officiel de The Pokémon Company International, avec une version numérique disponible deux jours plus tôt, le 4 février, sur l'application JCC Pokémon Live.
 
-**Quels sont les Pokémon vedettes de cette extension ?**
+### Quels sont les Pokémon vedettes de cette extension ?
+
 Méga-Lucario Z, mis en avant sur les visuels officiels, accompagné de Méga-Carchacrok Z, Méga-Absol Z et Méga-Floréclat.
 
-**Qu'est-ce qu'une carte « illustration rare » (AR) et « illustration spéciale rare » (ALT) ?**
+### Qu'est-ce qu'une carte « illustration rare » (AR) et « illustration spéciale rare » (ALT) ?
+
 Ce sont des catégories de rareté très recherchées par les collectionneurs, repérables par une ou deux étoiles dorées sur la carte. Poings Fluides en annonce respectivement 11 et 6, selon le communiqué officiel.
 
-**Comment participer aux avant-premières de Poings Fluides ?**
+### Comment participer aux avant-premières de Poings Fluides ?
+
 Des tournois Play! Pokémon débutent le 23 janvier 2027 dans les magasins indépendants participants. Le format exact du kit d'avant-première n'a pas encore été précisé par l'éditeur.
 
-**Peut-on jouer à Poings Fluides sans acheter de cartes physiques ?**
+### Peut-on jouer à Poings Fluides sans acheter de cartes physiques ?
+
 Oui, via l'application JCC Pokémon Live (iOS, Android, macOS, Windows), où l'extension sera jouable dès le 4 février 2027.
 
-**Combien de cartes contient l'extension au total ?**
+### Combien de cartes contient l'extension au total ?
+
 Le communiqué officiel ne donne pas de chiffre total. Selon le site spécialisé Pokekalos, elle compterait plus de 110 cartes, mais ce chiffre reste à confirmer par une source officielle.
 
 ## Découvrez les autres articles du moment
