@@ -40,7 +40,7 @@ import { fileURLToPath } from 'node:url';
 import { BLEU, FOND, ETIQUETTES, COULEURS, echapper, decouper } from './lib/charte.mjs';
 import { motif, choisirMotif, hachage } from './lib/motifs.mjs';
 import { nomVignette, aDejaUneVignette } from './lib/vignette-article.mjs';
-import { creerFondIA, voiles } from './lib/fond-ia.mjs';
+import { creerFondIA, masquer, voiles } from './lib/fond-ia.mjs';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DOSSIER_BLOG = join(RACINE, 'src', 'content', 'blog');
@@ -85,6 +85,11 @@ const FORMATS = [
   { suffixe: '', largeur: 1080, hauteur: 1080, maxLignesTitre: 5, maxLignesChapo: 3 },
   { suffixe: '-og', largeur: 1200, hauteur: 630, maxLignesTitre: 3, maxLignesChapo: 2 },
 ];
+
+/* Le grain d'une photo fait peser un PNG plein de 0,8 à 1,3 Mo (mesuré le 6 décembre 2026
+   sur trois vignettes) ; réduit à une palette, 0,2 à 0,3 Mo, sans bande visible sous les
+   voiles. Réservé aux fonds IA : le motif garde son encodage, donc ses octets. */
+const PNG_PHOTO = { compressionLevel: 9, palette: true, quality: 95, effort: 7 };
 
 /* Graine dérivée du slug : la même vignette régénérée donne le même fond,
    deux articles différents en donnent deux. Sans ça, chaque exécution
@@ -193,7 +198,7 @@ async function vignette(slug, fm, format, fond) {
     : sharp(Buffer.from(svg)).composite([logo]);
 
   await toile
-    .png({ compressionLevel: 9 })
+    .png(fond ? PNG_PHOTO : { compressionLevel: 9 })
     .toFile(join(SORTIE, nomVignette(slug, fm.vignetteVersion, suffixe)));
 }
 
@@ -224,12 +229,24 @@ for (const a of articles) {
 
   const ia = aDejaUneVignette(a.slug, presentes) ? null : await fondIA(a.slug, a.fm.category, aFaire);
 
-  for (const [i, format] of aFaire.entries()) {
-    await vignette(a.slug, a.fm, format, ia?.fonds[i]);
-    const habillage = ia ? `fond IA ${ia.scene}` : `motif ${choisirMotif(graineDe(a.slug))}`;
-    console.log(`✅ ${nomVignette(a.slug, a.fm.vignetteVersion, format.suffixe)} (${format.largeur}×${format.hauteur}) ${habillage}`);
-    faites++;
+  const rendre = async (fonds) => {
+    for (const [i, format] of aFaire.entries()) {
+      await vignette(a.slug, a.fm, format, fonds?.fonds[i]);
+      const habillage = fonds ? `fond IA ${fonds.scene}` : `motif ${choisirMotif(graineDe(a.slug))}`;
+      console.log(`✅ ${nomVignette(a.slug, a.fm.vignetteVersion, format.suffixe)} (${format.largeur}×${format.hauteur}) ${habillage}`);
+    }
+  };
+
+  /* Le fond IA ne doit jamais empêcher la vignette : si son rendu échoue, les deux
+     formats sont refaits au motif (ils n'existent pas encore côté public). */
+  try {
+    await rendre(ia);
+  } catch (e) {
+    if (!ia) throw e;
+    console.log(`::warning::${a.slug} : rendu avec le fond IA impossible (${masquer(e?.message ?? e)}), motif SVG à la place.`);
+    await rendre(null);
   }
+  faites += aFaire.length;
 }
 
 console.log(

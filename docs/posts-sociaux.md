@@ -138,8 +138,12 @@ La vignette d'article étant jointe aux relais (`annonce-buffer.mjs`), l'image y
   vignette d'origine : un relais pas encore parti l'emportera.
 - **Aperçu** sur des articles publiés, sans toucher à `public/`, images dans l'artefact
   `images-ia-test` (l'image d'une vraie publication sera générée à nouveau) :
-  `gh workflow run essai-images-ia.yml -f slugs=<slug1>,<slug2>`. En local, sans les
-  secrets, `--slug` avec `VIGNETTES_SORTIE` rend le motif.
+  `gh workflow run essai-images-ia.yml -f slugs=<slug1>,<slug2>`. Il puise dans les mêmes
+  10 000 neurones par jour que la publication : pas d'aperçu de quatre articles avant celle
+  du jour, qui prendrait le motif sur un 429. Avec `essai` coché, il rend le motif sans appel.
+  En local, sans les secrets, `--slug` avec `VIGNETTES_SORTIE` rend le motif.
+- **Poids** : le PNG d'un fond IA est réduit à une palette (0,2 à 0,3 Mo au lieu de
+  0,8 à 1,3 Mo) ; celui d'un motif ne change pas.
 
 ⚠️ **Ne jamais `--force` sur l'existant.** Régénérer une vignette publiée change l'image
 sous la même URL, alors que `/assets/` est servi en cache immuable d'un an : personne ne

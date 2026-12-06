@@ -11,6 +11,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
 import { promisify } from 'node:util';
 import sharp from 'sharp';
 
@@ -18,6 +19,7 @@ const lancer = promisify(execFile);
 const RACINE = fileURLToPath(new URL('../..', import.meta.url));
 const SCRIPT = join(RACINE, 'scripts', 'vignettes-sociales.mjs');
 const BLOG = join(RACINE, 'src', 'content', 'blog');
+const SHARP = pathToFileURL(createRequire(import.meta.url).resolve('sharp')).href;
 
 /* Un article publié quelconque : le test ne dépend pas d'un slug précis. */
 const SLUG = readdirSync(BLOG)
@@ -25,8 +27,18 @@ const SLUG = readdirSync(BLOG)
   .replace(/\.mdx?$/, '');
 const FICHIERS = [`${SLUG}-og.png`, `${SLUG}.png`];
 
+/* FAUX_RENDU_KO : l'encodage d'une image à palette échoue, comme si le rendu du fond IA
+   tombait en panne après coup. */
 const FAUX_RESEAU = `
 import { appendFileSync, readFileSync } from 'node:fs';
+import sharp from '${SHARP}';
+if (process.env.FAUX_RENDU_KO) {
+  const png = sharp.prototype.png;
+  sharp.prototype.png = function (options) {
+    if (options?.palette) throw new Error('palette indisponible');
+    return png.call(this, options);
+  };
+}
 globalThis.fetch = async (url) => {
   appendFileSync(process.env.FAUX_APPELS, 'appel\\n');
   if (process.env.FAUX_IMAGE) {
@@ -51,14 +63,16 @@ async function banc(corps) {
       .composite([{ input: { create: { width: 200, height: 200, channels: 3, background: '#004000' } }, left: 0, top: 0 }])
       .png().toFile(image);
 
-    const generer = async ({ secrets = true, photo = false, args = [`--slug=${SLUG}`] } = {}) => {
+    const generer = async ({ secrets = true, photo = false, renduKo = false, args = [`--slug=${SLUG}`] } = {}) => {
       const env = { ...process.env, VIGNETTES_SORTIE: sortie, FAUX_APPELS: journalAppels };
       delete env.CLOUDFLARE_ACCOUNT_ID;
       delete env.CLOUDFLARE_API_TOKEN;
       delete env.CLOUDFLARE_MODELE;
       delete env.FAUX_IMAGE;
+      delete env.FAUX_RENDU_KO;
       if (secrets) Object.assign(env, { CLOUDFLARE_ACCOUNT_ID: 'compte-secret-123', CLOUDFLARE_API_TOKEN: 'jeton-secret-456' });
       if (photo) env.FAUX_IMAGE = image;
+      if (renduKo) env.FAUX_RENDU_KO = '1';
       const { stdout } = await lancer(process.execPath, ['--import', pathToFileURL(reseau).href, SCRIPT, ...args], { env });
       return stdout;
     };
@@ -84,7 +98,19 @@ test('nouvel article : une image IA, posée sous les deux formats', () => banc(a
   for (const fichier of FICHIERS) {
     const c = await couleur(fichier);
     assert.ok(c.v > 90 && c.v > c.r + 50 && c.v > c.b + 50, `${fichier} : ${JSON.stringify(c)}`);
+    /* Palette : c'est elle qui ramène une photo de plus d'un mégaoctet à quelques centaines de ko. */
+    assert.equal((await sharp(join(sortie, fichier)).metadata()).paletteBitDepth, 8, fichier);
   }
+}));
+
+test('le rendu du fond IA tombe en panne : les deux formats reviennent au motif, sans erreur', () => banc(async ({ sortie, generer, appels }) => {
+  const journal = await generer({ photo: true, renduKo: true });
+  assert.equal(await appels(), 1);
+  assert.deepEqual((await readdir(sortie)).sort(), FICHIERS);
+  assert.match(journal, /::warning::.*rendu avec le fond IA impossible \(palette indisponible\).*motif SVG/);
+  assert.equal(journal.match(/ motif [a-z]+/g)?.length, 2);
+  assert.doesNotMatch(journal, /✅ .* fond IA /);
+  for (const fichier of FICHIERS) assert.equal((await sharp(join(sortie, fichier)).metadata()).paletteBitDepth, undefined, fichier);
 }));
 
 test('HTTP 500 : le passage réussit, sur le motif, avec un avertissement sans secret', () => banc(async ({ sortie, generer, appels }) => {

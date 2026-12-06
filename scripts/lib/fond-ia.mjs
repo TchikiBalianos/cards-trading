@@ -22,8 +22,10 @@ import { FOURNISSEURS, genererImage, secretsManquants } from './image-ia.mjs';
 import { styleAvecAccent, verifierScenes } from './essai-images.mjs';
 import { hachage } from './motifs.mjs';
 
-/* Une image coûte environ 1 364 neurones sur 10 000 gratuits par jour, soit 7 images :
-   4 par passage laissent de quoi rejouer un essai le même jour. */
+/* Une image coûte environ 1 364 neurones sur 10 000 gratuits par jour, soit 7 images.
+   Quatre par passage laissent de la marge à une relance, mais pas à un aperçu de quatre
+   articles (essai-images-ia.yml) lancé avant la publication du jour : celle-ci recevrait
+   un 429 et prendrait le motif. */
 export const MAX_IMAGES_PAR_PASSAGE = 4;
 export const DELAI_MS = 60_000;
 

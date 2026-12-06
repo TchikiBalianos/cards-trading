@@ -9,7 +9,9 @@
 # Aperçu des vignettes d'articles : avec `slugs`, ce passage rend à la place les
 # vignettes réelles de ces articles publiés, fond IA compris (4 images au plus),
 # dans le même artefact et jamais dans public/. Les images d'une publication sont
-# générées à nouveau : l'aperçu montre le style, pas l'image qui sortira.
+# générées à nouveau : l'aperçu montre le style, pas l'image qui sortira. Il puise dans
+# les mêmes 10 000 neurones par jour que la publication : pas d'aperçu de quatre articles
+# avant celle du jour.
 #
 # Secrets (Settings > Secrets and variables > Actions) :
 #   GEMINI_API_KEY          déjà présent. Facturé à l'image : avec l'accès gratuit,
@@ -94,11 +96,12 @@ jobs:
             node scripts/essai-images-ia.mjs "${ARGS[@]}"
           fi
 
+      # Essai à blanc : les secrets sont vidés, le script rend le motif sans appeler l'API.
       - name: Aperçu des vignettes d'articles
-        if: ${{ inputs.slugs != '' && !inputs.essai }}
+        if: ${{ inputs.slugs != '' }}
         env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ !inputs.essai && secrets.CLOUDFLARE_ACCOUNT_ID || '' }}
+          CLOUDFLARE_API_TOKEN: ${{ !inputs.essai && secrets.CLOUDFLARE_API_TOKEN || '' }}
           VIGNETTES_SORTIE: images-ia-test
           SLUGS: ${{ inputs.slugs }}
         run: node scripts/vignettes-sociales.mjs --slug="$SLUGS"
