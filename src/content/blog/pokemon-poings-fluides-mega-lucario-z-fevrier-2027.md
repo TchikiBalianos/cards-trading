@@ -6,7 +6,7 @@ category: "pokemon"
 tags: ["pokemon", "poings-fluides", "mega-evolution", "mega-lucario", "avant-premiere"]
 author: "Cards Trading"
 heroImage: "/assets/img/logo-pokemon.png"
-draft: true
+draft: false
 ---
 
 <!-- sommaire -->
