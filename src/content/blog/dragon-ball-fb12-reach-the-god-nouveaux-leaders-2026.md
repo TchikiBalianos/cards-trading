@@ -6,7 +6,7 @@ category: "dragon-ball"
 tags: ["dragon-ball", "fusion-world", "fb12", "reach-the-god", "leaders", "meta"]
 author: "Cards Trading"
 heroImage: "/assets/img/logo-dbz.png"
-draft: true
+draft: false
 ---
 
 <!-- sommaire -->
