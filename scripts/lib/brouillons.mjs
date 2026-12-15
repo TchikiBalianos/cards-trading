@@ -98,7 +98,7 @@ export function texteInstagram(post) {
    fil, même longueur. Seule différence, un lien y est cliquable : « lien du site
    en bio » devient le lien lui-même. */
 export function texteFacebook(post) {
-  return texteInstagram(post).replace(/lien du site en bio\s*🔗?/gi, `👉 ${SITE}`);
+  return texteInstagram(post).replace(/lien du site en bio\s*🔗?/gi, `👉 ${SITE}/?utm_source=facebook#beta`);
 }
 
 /* Facebook affiche le visuel portrait d'Instagram. Un visuel refait après
