@@ -1,0 +1,90 @@
+{
+  "semaine": "2026-12-14",
+  "posts": [
+    {
+      "id": "2026-12-17-communaute",
+      "jour": "2026-12-17",
+      "pilier": "communaute",
+      "licence": "pokemon",
+      "twitter": {
+        "texte": "📦 Débat du jeudi : un coffret Pokémon sous le sapin.\n\n🅰️ Tu l'ouvres le soir même\n🅱️ Tu le gardes scellé\n\nRéponds A ou B 👇\nLe débat continue sur notre Discord : https://discord.gg/f4eYUWK\n\n#PokemonTCG"
+      },
+      "instagram": {
+        "texte": "📦 Débat du jeudi\n\nUn coffret Pokémon t'attend sous le sapin.\n\n🅰️ Tu l'ouvres le soir même, parce que les cartes sont faites pour être vues\n🅱️ Tu le gardes scellé, parce qu'un scellé se bonifie\n\nPas de mauvaise réponse, mais on veut tes arguments.\nA ou B en commentaire 👇\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#pokemontcg #cartespokemon #collectionneur #tcg"
+      },
+      "visuel": {
+        "type": "texte",
+        "etiquette": "Débat du jeudi",
+        "titre": "Ouvrir ou garder scellé ?",
+        "sous_titre": "Un coffret Pokémon sous le sapin : A, tu l'ouvres. B, tu le gardes."
+      }
+    },
+    {
+      "id": "2026-12-18-calendrier",
+      "jour": "2026-12-18",
+      "pilier": "calendrier",
+      "licence": "mixte",
+      "twitter": {
+        "heure": "10:50",
+        "texte": "📅 À noter avant le printemps :\n\n18/12 : FB12 Dragon Ball en anglais\n23/01 : avant-premières Poings Fluides\n06/02 : sortie de Poings Fluides\n05/03 : OP-19 en France\n\nLe détail sur le blog : https://cards-trading.com/blog/pokemon-poings-fluides-mega-lucario-z-fevrier-2027/?utm_source=x"
+      },
+      "instagram": {
+        "heure": "15:00",
+        "texte": "📅 Le calendrier à garder sous la main\n\n• 18 décembre : FB12 -Reach the God- sort en anglais (Dragon Ball Fusion World)\n• 23 janvier : avant-premières de Poings Fluides (Pokémon)\n• 29 janvier : Pokémon Day 2027 Collection aux États-Unis\n• 6 février : sortie de Poings Fluides, avec Méga-Lucario Z\n• 5 mars : OP-19 sort en France (One Piece)\n\nDates annoncées par les éditeurs, à suivre sur notre blog.\nLaquelle tu attends le plus ? 👇\n\nEnregistre ce post pour ne rien rater 📌\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#pokemontcg #onepiececardgame #dragonballsupercardgame #tcg"
+      },
+      "visuel": {
+        "type": "texte",
+        "etiquette": "À noter",
+        "titre": "Les sorties TCG jusqu'au printemps",
+        "sous_titre": "Dragon Ball, Pokémon, One Piece : les dates annoncées par les éditeurs."
+      },
+      "sources": [
+        "https://cards-trading.com/blog/dragon-ball-fb12-reach-the-god-nouveaux-leaders-2026/",
+        "https://cards-trading.com/blog/pokemon-poings-fluides-mega-lucario-z-fevrier-2027/",
+        "https://cards-trading.com/blog/op19-egghead-vegapunk-booster-devoile-2026/",
+        "https://cards-trading.com/blog/pokemon-day-2027-collection-annonce-usa/"
+      ]
+    },
+    {
+      "id": "2026-12-19-guide",
+      "jour": "2026-12-19",
+      "pilier": "guide",
+      "licence": "mixte",
+      "twitter": {
+        "heure": "10:50",
+        "texte": "🎁 Des cartes à Noël ? Le bon geste dès l'ouverture :\n\n1. Pochette tout de suite\n2. Toploader pour les plus belles\n3. Classeur à l'abri du soleil\n4. Jamais d'élastique\n\nEt pour vendre tes doubles, 0 % de commission pendant la bêta : https://cards-trading.com/?utm_source=x#beta"
+      },
+      "instagram": {
+        "heure": "15:00",
+        "texte": "🎁 Tu vas recevoir des cartes à Noël ? Le bon geste dès l'ouverture\n\n1. Une pochette tout de suite, avant de les faire passer de main en main.\n2. Un toploader (étui rigide) pour les plus belles.\n3. Un classeur rangé à l'abri du soleil et de l'humidité.\n4. Jamais d'élastique autour d'un paquet de cartes : il marque les bords.\n5. Les doubles à part, prêts à être échangés ou vendus.\n\nPour les vendre, la bêta Cards-Trading arrive avec 0 % de commission pendant toute sa durée.\n\nEnregistre ce post pour le 25 📌\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#cartespokemon #onepiecetcg #collectionneur #tcg"
+      },
+      "visuel": {
+        "type": "texte",
+        "etiquette": "Le bon geste",
+        "titre": "Protéger les cartes reçues à Noël",
+        "sous_titre": "Pochette, toploader, classeur, et jamais d'élastique."
+      },
+      "sources": [
+        "https://cards-trading.com/"
+      ]
+    },
+    {
+      "id": "2026-12-20-coulisses",
+      "jour": "2026-12-20",
+      "pilier": "coulisses",
+      "licence": "mixte",
+      "twitter": {
+        "texte": "🛠️ On construit Cards-Trading, et c'est toi qui choisis.\n\nLe plus important pour vendre tes cartes ?\n1️⃣ Des frais bas\n2️⃣ Un paiement protégé\n3️⃣ Un catalogue en français\n\nVote 1, 2 ou 3 en réponse 👇\nBêta : https://cards-trading.com/?utm_source=x#beta\n\n#buildinpublic"
+      },
+      "instagram": {
+        "texte": "🛠️ Coulisses : on construit Cards-Trading avec toi\n\nQuand tu vends une carte en ligne, qu'est-ce qui compte le plus pour toi ?\n\n1️⃣ Des frais bas\n2️⃣ Un paiement protégé, pour l'acheteur comme pour le vendeur\n3️⃣ Un catalogue qui parle français, avec les noms que tu utilises vraiment\n\nRéponds 1, 2 ou 3 en commentaire 👇\nVos réponses orientent ce qu'on peaufine en premier pour la bêta.\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#buildinpublic #tcg #cartesacollectionner #startupfrancaise"
+      },
+      "visuel": {
+        "type": "texte",
+        "etiquette": "Coulisses",
+        "titre": "Tu choisis, on construit",
+        "sous_titre": "Frais bas, paiement protégé ou catalogue en français : qu’est-ce qui compte le plus ?"
+      }
+    }
+  ]
+}

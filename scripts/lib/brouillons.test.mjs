@@ -194,7 +194,7 @@ test('la signature « 100 % TCG » n\'est pas un pourcentage à sourcer', () => 
 test('Facebook reprend la légende Instagram avec un vrai lien, et son visuel portrait', () => {
   const d = bon();
   const p = d.posts[0];
-  assert.equal(texteFacebook(p), 'Et toi, ta plus belle surprise en ouverture ?\n\n👉 https://cards-trading.com\n\n#pokemontcg #cartespokemon #tcg');
+  assert.equal(texteFacebook(p), 'Et toi, ta plus belle surprise en ouverture ?\n\n👉 https://cards-trading.com/?utm_source=facebook#beta\n\n#pokemontcg #cartespokemon #tcg');
   const e = construireEnvoi(p, 'facebook', '2026-10-01T09:30:00.000Z');
   assert.deepEqual(e.metadata, { facebook: { type: 'post' } });
   assert.equal(e.image, urlVisuel(p, 'instagram'));
