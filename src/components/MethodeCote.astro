@@ -1,0 +1,29 @@
+---
+/* Méthode de la cote, décrite d'après scripts/cote-hebdo.mjs.
+   ⚠️ À tenir à jour si un garde-fou de ce script change. */
+---
+
+<section class="prose cotes-methode">
+  <h2>Comment la cote est calculée</h2>
+  <p>
+    Les prix viennent de Cardmarket, en euros, lus via l’API publique TCGdex.
+    La cote d’une carte est la tendance Cardmarket du jour ; la hausse la
+    compare à sa moyenne des 30 derniers jours.
+  </p>
+  <ul>
+    <li>Une source vieille de plus de 4 jours est refusée : pas de classement plutôt qu’un classement périmé.</li>
+    <li>Depuis le 19 septembre 2026, seules les cartes cotées 10 € ou plus entrent au classement.</li>
+    <li>Une hausse isolée que la moyenne sur 7 jours ne confirme pas est écartée.</li>
+    <li>Le classement est publié tel quel chaque semaine, puis archivé ici sans retouche.</li>
+  </ul>
+  <p>
+    Une cote est un indicateur de marché, pas un prix de vente garanti.
+  </p>
+</section>
+
+<style>
+  .cotes-methode {
+    max-width: 760px;
+    margin: 48px auto 0;
+  }
+</style>

@@ -26,6 +26,9 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     author: z.string().default('Cards Trading'),
     draft: z.boolean().default(false),
+    /* Force l'encart de fin d'article quand le classement automatique
+       (scripts/lib/appel-waitlist.mjs) se trompe de type. */
+    appel: z.enum(['debutant', 'valeur', 'joueur', 'sortie', 'general']).optional(),
   }),
 });
 

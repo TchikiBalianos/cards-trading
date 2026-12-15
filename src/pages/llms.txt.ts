@@ -47,6 +47,8 @@ export const GET: APIRoute = async () => {
     `- [Accueil et inscription à la bêta](${SITE}/): présentation, comparatif`,
     '  avec les plateformes existantes, questions fréquentes, formulaire.',
     `- [Blog](${SITE}/blog/): actualité et analyse des marchés TCG.`,
+    `- [Cote des cartes Pokémon](${SITE}/cotes/): top des hausses hebdomadaire,`,
+    '  relevé sur Cardmarket (EUR), daté et archivé semaine par semaine.',
     `- [Conditions générales](${SITE}/cgu.html)`,
     `- [Mentions légales](${SITE}/mentions-legales.html)`,
     '',

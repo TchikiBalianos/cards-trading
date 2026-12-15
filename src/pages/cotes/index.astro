@@ -1,0 +1,95 @@
+---
+/*
+  /cotes/ : la cote hebdomadaire en page lisible et datée.
+
+  Vise « cote carte pokémon », « prix carte pokémon cette semaine » et les
+  moteurs de réponse (ChatGPT, Perplexity, Copilot), qui citent du texte
+  daté et sourcé, jamais une image.
+*/
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import TableauPodium from '../../components/TableauPodium.astro';
+import MethodeCote from '../../components/MethodeCote.astro';
+import AppelWaitlist from '../../components/AppelWaitlist.astro';
+import { semainesPokemon, dateLongue, phraseResume } from '../../lib/cotes.js';
+
+const semaines = semainesPokemon();
+const [derniere] = semaines;
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'Cote hebdomadaire des cartes Pokémon : top des hausses',
+  description:
+    'Chaque semaine, les cartes Pokémon dont la cote Cardmarket (EUR) a le plus monté par rapport à leur moyenne sur 30 jours.',
+  url: 'https://cards-trading.com/cotes/',
+  inLanguage: 'fr',
+  isAccessibleForFree: true,
+  creator: { '@type': 'Organization', name: 'Cards Trading', url: 'https://cards-trading.com' },
+  temporalCoverage: `${semaines.at(-1).date}/${derniere.date}`,
+  dateModified: derniere.date,
+  variableMeasured: ['Cote Cardmarket (tendance, EUR)', 'Moyenne 30 jours (EUR)', 'Hausse (%)'],
+  hasPart: semaines.map((s) => ({
+    '@type': 'Dataset',
+    name: `Top des hausses Pokémon du ${dateLongue(s.date)} (${s.marcheLibelle})`,
+    url: `https://cards-trading.com/cotes/pokemon/${s.slug}/`,
+    datePublished: s.date,
+  })),
+});
+---
+
+<BlogLayout
+  title="Cote des cartes Pokémon : le top des hausses de la semaine"
+  description={`Les cartes Pokémon dont la cote Cardmarket monte le plus, chaque semaine. Dernier relevé : ${dateLongue(derniere.date)}.`}
+>
+  <script type="application/ld+json" set:html={jsonLd} />
+
+  <section class="blog-hero">
+    <h1>Cote des cartes Pokémon</h1>
+    <p>Le top des hausses de la semaine, relevé sur Cardmarket et archivé chaque semaine.</p>
+  </section>
+
+  <article class="blog-article cotes-page cotes-index">
+    <section class="prose">
+      <h2>Dernier relevé : {dateLongue(derniere.date)} ({derniere.marcheLibelle})</h2>
+      <p>{phraseResume(derniere)}</p>
+    </section>
+
+    <TableauPodium podium={derniere.podium} />
+    <p class="cotes-lien">
+      <a href={`/cotes/pokemon/${derniere.slug}/`}>Page détaillée de cette semaine</a>
+    </p>
+
+    <section class="prose">
+      <h2>Toutes les semaines</h2>
+      <ul class="cotes-archives">
+        {semaines.map((s) => (
+          <li>
+            <a href={`/cotes/pokemon/${s.slug}/`}>
+              {dateLongue(s.date)} ({s.marcheLibelle})
+            </a>
+            : {s.podium[0].affichage}, +{s.podium[0].variation} %
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <MethodeCote />
+    <AppelWaitlist type="valeur" jeu="Pokémon" lienSecondaire={false} />
+  </article>
+</BlogLayout>
+
+<style>
+  .cotes-page {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .cotes-index {
+    padding-top: 20px;
+  }
+  .cotes-lien {
+    margin: 0 0 40px;
+  }
+  .cotes-lien a {
+    color: #2997ff;
+  }
+</style>

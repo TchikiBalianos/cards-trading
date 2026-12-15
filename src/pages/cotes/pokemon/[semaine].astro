@@ -1,0 +1,100 @@
+---
+/*
+  Une page par podium hebdomadaire publié, datée et sourcée.
+  Elle ne recalcule rien : voir src/lib/cotes.js.
+*/
+import BlogLayout from '../../../layouts/BlogLayout.astro';
+import TableauPodium from '../../../components/TableauPodium.astro';
+import MethodeCote from '../../../components/MethodeCote.astro';
+import AppelWaitlist from '../../../components/AppelWaitlist.astro';
+import { semainesPokemon, dateLongue, phraseResume, euros } from '../../../lib/cotes.js';
+
+export function getStaticPaths() {
+  const semaines = semainesPokemon();
+  return semaines.map((s, i) => ({
+    params: { semaine: s.slug },
+    props: { s, plusRecente: semaines[i - 1] ?? null, plusAncienne: semaines[i + 1] ?? null },
+  }));
+}
+
+const { s, plusRecente, plusAncienne } = Astro.props;
+const titre = `Cote Pokémon : top des hausses du ${dateLongue(s.date)} (${s.marcheLibelle})`;
+const url = `https://cards-trading.com/cotes/pokemon/${s.slug}/`;
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: titre,
+  description: phraseResume(s),
+  url,
+  inLanguage: 'fr',
+  isAccessibleForFree: true,
+  datePublished: s.date,
+  temporalCoverage: s.date,
+  creator: { '@type': 'Organization', name: 'Cards Trading', url: 'https://cards-trading.com' },
+  isPartOf: { '@type': 'Dataset', url: 'https://cards-trading.com/cotes/' },
+  variableMeasured: ['Cote Cardmarket (tendance, EUR)', 'Moyenne 30 jours (EUR)', 'Hausse (%)'],
+});
+---
+
+<BlogLayout title={titre} description={phraseResume(s)}>
+  <script type="application/ld+json" set:html={jsonLd} />
+
+  <article class="blog-article cotes-page">
+    <header class="blog-article-header">
+      <span class="blog-card-category">Cote Pokémon</span>
+      <h1>{titre}</h1>
+      <div class="blog-article-meta">
+        <span>Par Cards Trading</span>
+        <span>&middot;</span>
+        <time datetime={s.date}>{dateLongue(s.date)}</time>
+      </div>
+    </header>
+
+    <section class="prose">
+      <p>{phraseResume(s)}</p>
+    </section>
+
+    <TableauPodium podium={s.podium} />
+
+    <section class="prose">
+      <h2>Le podium en détail</h2>
+      <ul>
+        {s.podium.map((c, i) => (
+          <li>
+            <strong>{i + 1}. {c.affichage}</strong>
+            {c.set && <> ({c.set})</>} : {euros(c.actuel)} contre {euros(c.reference)} en moyenne sur 30 jours,
+            soit +{c.variation} %.
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <nav class="cotes-nav" aria-label="Autres semaines">
+      {plusAncienne && <a href={`/cotes/pokemon/${plusAncienne.slug}/`}>← {dateLongue(plusAncienne.date)}</a>}
+      <a href="/cotes/">Toutes les semaines</a>
+      {plusRecente && <a href={`/cotes/pokemon/${plusRecente.slug}/`}>{dateLongue(plusRecente.date)} →</a>}
+    </nav>
+
+    <MethodeCote />
+    <AppelWaitlist type="valeur" jeu="Pokémon" lienSecondaire={false} />
+  </article>
+</BlogLayout>
+
+<style>
+  .cotes-page {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .cotes-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 40px 0 0;
+    font-size: 14px;
+  }
+  .cotes-nav a {
+    color: #2997ff;
+  }
+</style>
