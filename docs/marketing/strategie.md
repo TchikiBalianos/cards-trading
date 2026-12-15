@@ -1,7 +1,7 @@
 # Stratégie marketing et communication organique
 
-*Rédigée le 4 décembre 2026, à faire valider par Julian. Document vivant : chaque conversation du projet
-« Cards-Trading marketing » le relit avant de travailler et y consigne ses décisions dans le journal en bas de page.*
+*Rédigée le 4 décembre 2026, validée par Julian le 15 décembre 2026. Document vivant : chaque fil du projet
+Claude « Cards Trading » le relit avant de travailler et y consigne ses décisions dans le journal en bas de page.*
 
 ⚠️ **Dépôt public.** Ici, jamais de chiffre de trafic ou d'inscrits, jamais de nom, email ou téléphone d'un contact,
 ambassadeur ou influenceur. Ces données vivent dans un tableur privé (Google Drive), hors du dépôt.
@@ -31,17 +31,17 @@ Ambassadeur, vendeur Whatnot ──► lien ?utm_source= ─┘                 
 
 Deux leviers à effet durable (SEO, GEO) et deux leviers à effet immédiat (réseaux, réseau humain), reliés par Discord.
 
-## 3. Les quatre chantiers, une conversation chacun
+## 3. Les quatre chantiers, un fil chacun
 
-| Chantier | Rôle | Sortie attendue | Prompt de démarrage |
+| Chantier | Rôle | Sortie attendue | Tâche du fil |
 |---|---|---|---|
-| **A. Blog, SEO et GEO** | Faire venir du trafic organique qualifié et le convertir | Articles, pages hub, balisage, audit mensuel | `demarrage-conversations.md` § A |
+| **A. Blog, SEO et GEO** | Faire venir du trafic organique qualifié et le convertir | Articles, pages hub, balisage, audit mensuel | `prompts-chantiers.md` § A |
 | **B. Réseaux via Buffer** | Diversifier et améliorer les posts X, Instagram, Facebook | Semaine de brouillons Buffer, bilan hebdo | § B |
 | **C. Discord** | Faire venir, faire rester, faire échanger | Structure de salons, automatisations, animation | § C |
 | **D. Reach et partenariats** | Ambassadeurs, vendeurs pro, influenceurs, cold email, opérations | Programme ambassadeur, séquences, suivi | § D |
 
-Chaque conversation reste dans son couloir. Quand une décision touche un autre chantier, elle l'écrit dans le journal
-(section 9) plutôt que de faire le travail de l'autre.
+Chaque fil reste dans son couloir. Quand une décision touche un autre chantier, elle l'écrit dans le journal
+(section 10) plutôt que de faire le travail de l'autre.
 
 ## 4. Chantier A : Blog, SEO et GEO
 
@@ -79,7 +79,7 @@ rédaction et de sources : `docs/blog-redaction.md`. On ne casse rien, on ajoute
 et de qualité. Le circuit actuel (`docs/posts-sociaux.md`) reste la base technique ; c'est la ligne éditoriale
 qui change.
 
-**Mix de licences proposé** (à valider, remplace le 70 / 30 Pokémon / One Piece) :
+**Mix de licences** (validé le 15 décembre 2026, remplace le 70 / 30 Pokémon / One Piece) :
 
 | Part | Contenu |
 |---|---|
@@ -99,6 +99,10 @@ qui change.
 | Entertainment | humour TCG, références pop culture, anniversaires de sets, rétro |
 | Coulisses | Build in Public (cartes « Set de base »), décision produit soumise au vote |
 
+⚠️ Le 70 / 30 est encore **codé** dans `scripts/lib/semaine-sociale.mjs` (choix de la licence du mardi et du
+jeudi) et écrit dans `docs/posts-sociaux.md`. Le nouveau mix ne s'applique qu'une fois ces deux fichiers modifiés,
+dans le fil B, tests compris.
+
 **Règles qui s'ajoutent à celles de `docs/posts-sociaux.md`**
 - Jamais deux semaines de suite le même format au même créneau.
 - Au moins **deux posts d'engagement par semaine** (une question qui appelle une réponse courte).
@@ -106,8 +110,8 @@ qui change.
 - Toujours en brouillon daté : Julian relit et programme dans Buffer.
 
 **Contraintes connues** : plan Buffer gratuit (3 canaux, 10 posts programmés à la fois), TikTok hors périmètre
-(compte personnel de Julian), pas de temps réel. Si la nouvelle cadence bute sur la limite de 10, chiffrer le
-passage à une offre payante avant de rogner le contenu.
+(compte personnel de Julian), pas de temps réel. Décision : on reste sur le plan gratuit. Si la nouvelle cadence
+bute sur la limite de 10, chiffrer le passage à une offre payante avant de rogner le contenu.
 
 ## 6. Chantier C : Discord, la communauté avant la marketplace
 
@@ -137,23 +141,26 @@ webhooks ; leurs règles (jamais de nouvelle tentative automatique) restent en v
 - Avertissement clair que Cards-Trading n'est pas partie aux échanges avant l'ouverture de la marketplace.
 - Ce que l'on observe dans ces salons (frictions, demandes, fraudes) nourrit directement le MVP.
 
-**Automatisations** : webhooks planifiés par GitHub Actions (le plan Vercel Hobby n'a plus de cron libre) ; un bot
-interactif (commandes, rôles, modération) est un chantier à part, à décider avec Julian (hébergement, jeton).
+**Automatisations** : d'abord des webhooks planifiés par GitHub Actions (le plan Vercel Hobby n'a plus de cron
+libre). Un bot interactif (commandes, rôles, modération) vient plus tard, quand les webhooks ne suffisent plus,
+et reste à décider avec Julian (hébergement, jeton).
 
 ## 7. Chantier D : Reach, ambassadeurs, partenariats
 
 **Programme ambassadeur** (vendeurs Whatnot, vendeurs pro, créateurs)
-- Ce qu'on offre : accès anticipé, avantage au lancement (à définir par Julian, jamais promis sans son accord),
+- Ce qu'on offre : accès anticipé, avantage au lancement (**pas encore défini** : Julian le fixe, rien n'est promis
+  avant),
   badge et rôle Discord, mise en avant sur nos réseaux.
 - Ce qu'on demande : parler de Cards-Trading à leur audience avec leur lien personnel, remonter des bons plans,
   tester la bêta.
 - Chaque ambassadeur a un lien `?utm_source=amb-<pseudo>` : ses inscriptions se comptent toutes seules.
+  Le pseudo s'écrit en minuscules, avec seulement des lettres sans accent, des chiffres et des tirets.
 
 **Cold email et prospection**
 - Viser des professionnels (boutiques, vendeurs pro) sur une adresse professionnelle, message lié à leur activité,
   désinscription en un clic : c'est le cadre admis en France pour la prospection B2B. Pas de cold email vers des
   particuliers sans consentement.
-- Envoyer depuis un sous-domaine dédié, jamais depuis le domaine des emails d'inscription (protéger leur délivrabilité).
+- Validé sur le principe le 15 décembre 2026. Envoyer depuis un sous-domaine dédié, jamais depuis le domaine des emails d'inscription (protéger leur délivrabilité).
 - Suivi des contacts dans un tableur privé, jamais dans le dépôt.
 
 **Opérations et concours** : un règlement écrit à chaque concours, sans obligation d'achat ; partenaires boutiques
@@ -170,9 +177,14 @@ pour des lots ; co-lives avec des vendeurs Whatnot.
 | Partenaire / opération | `part-<nom>` / `op-<nom>-<aaaamm>` |
 | Cold email | `email-<campagne>` |
 
+La provenance est nettoyée avant d'aller en base (`provenanceVisiteur` dans `public/index.html`, jumelle dans
+`BlogLayout.astro`, puis `api/submit-form.js`) : passage en minuscules, puis suppression de tout caractère autre
+que `a-z`, `0-9`, `.`, `-` et `:` (le `_` saute aussi), coupure à 60 caractères. `amb-Jean_Doe` devient donc `amb-jeandoe` :
+toujours écrire les valeurs déjà nettoyées.
+
 ## 8. Rituels
 
-| Quand | Quoi | Conversation |
+| Quand | Quoi | Fil |
 |---|---|---|
 | Lundi | bilan de la semaine passée : inscriptions par provenance, posts qui ont marché | B (puis journal) |
 | Mardi, vendredi | articles (routines existantes) | A |
@@ -180,10 +192,29 @@ pour des lots ; co-lives avec des vendeurs Whatnot.
 | 1er du mois | audit SEO / GEO, articles à rafraîchir | A |
 | Mensuel | point communauté Discord et ambassadeurs | C, D |
 
-Les chiffres de ces bilans restent dans les conversations ou le tableur privé, **jamais dans ce fichier**.
+Les chiffres de ces bilans restent dans les fils ou le tableur privé, **jamais dans ce fichier**.
 
-## 9. Journal des décisions
+## 9. Règles communes à tous les fils
+
+- Réseaux : toujours des **brouillons datés** dans Buffer. Julian relit et programme. Ne programmer ou publier
+  directement que s'il le demande pour ce post précis.
+- Articles : `draft: true` sur une branche `blog/*`, pull request, jamais de push sur `main`.
+- Emails à des tiers, messages Discord, posts publics : jamais sans le feu vert de Julian.
+- Aucun chiffre, prix, cote ou date de sortie sans source lue en entier (`docs/blog-redaction.md`).
+- Ton : un collectionneur qui parle à des collectionneurs. Tutoiement, vocabulaire des fans (AR, ALT, GOLD,
+  scellé, pull, display), humour bienveillant, zéro jargon marketing, aucun tiret long. On ne dénigre ni les
+  joueurs, ni les boutiques, ni les autres plateformes.
+- Mesurer par les inscriptions par provenance, pas par les vanity metrics. Tout lien diffusé porte un `utm_source`.
+
+## 10. Journal des décisions
 
 Une ligne par décision, datée, avec le chantier. Le plus récent en haut.
 
+- 2026-12-15 · tous · Stratégie validée par Julian. Le travail passe dans le projet Claude « Cards Trading »,
+  un fil par chantier ; les anciennes sessions (pilotage MVP, périmètre, réseaux sociaux V2) livrent un résumé
+  de reprise au coordinateur.
+- 2026-12-15 · B · Mix 45 / 20 / 20 / 15 adopté (reste à coder dans `semaine-sociale.mjs`). Buffer reste en gratuit.
+- 2026-12-15 · C · Webhooks GitHub Actions d'abord, bot interactif plus tard.
+- 2026-12-15 · D · Cold email B2B depuis un sous-domaine dédié validé sur le principe. Avantage ambassadeur
+  au lancement encore à fixer par Julian.
 - 2026-12-04 · tous · Création du projet cloud « Cards-Trading marketing » et de cette stratégie, à valider par Julian.

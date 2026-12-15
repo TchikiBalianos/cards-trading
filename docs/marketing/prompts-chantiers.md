@@ -1,9 +1,10 @@
-# Prompts de démarrage des conversations du projet
+# Tâches des fils de chantier
 
-*Un prompt par conversation cloud, à coller comme premier message. Chaque conversation s'ouvre sur le dépôt
-`TchikiBalianos/cards-trading`.*
+*Une tâche par fil du projet Claude « Cards Trading ». Le coordinateur ouvre le fil avec ce texte, éventuellement
+complété par le résumé de reprise d'une ancienne session. Chaque fil travaille sur le dépôt
+`TchikiBalianos/cards-trading` et suit les règles communes de `strategie.md` (section 9).*
 
-Ordre conseillé : **B** d'abord (les posts de la semaine du 7 décembre en dépendent), puis **A**, **C**, **D**.
+Ordre conseillé : **B** d'abord (c'est lui qui alimente les posts de chaque semaine), puis **A**, **C**, **D**.
 
 ⚠️ Trois routines tournent aujourd'hui en tâches Desktop sur l'ordi de Julian : `social-cards-trading-semaine`,
 `blog-cards-trading-article-hebdo` et `blog-cards-trading-article-secondaire`. Leur passage en tâches planifiées
@@ -55,12 +56,15 @@ communauté) et une meilleure qualité d'écriture.
 
 Dans cette première session :
 1. Diagnostic : avec le connecteur Buffer, sors les statistiques des 60 derniers jours par réseau
-   et dis-moi quels formats ont marché et lesquels non. Les chiffres restent dans la conversation,
+   et dis-moi quels formats ont marché et lesquels non. Les chiffres restent dans le fil,
    jamais dans le dépôt.
 2. Propose une grille éditoriale renouvelée : mix de licences, banque de formats, rotation pour ne
    jamais répéter le même format deux semaines de suite, au moins deux posts d'engagement par semaine.
-   Dis-moi ce qu'il faut changer dans scripts/lib/semaine-sociale.mjs et la validation.
-3. Écris la semaine du lundi 7 décembre 2026 avec cette grille : textes X, Instagram et Facebook,
+   Le mix 45 / 20 / 20 / 15 est validé : modifie scripts/lib/semaine-sociale.mjs, ses tests et
+   docs/posts-sociaux.md pour l'appliquer, sur une branche avec pull request.
+3. Vérifie quelles semaines ont déjà des brouillons dans Buffer et un fichier dans data/social/
+   (la semaine du 14 décembre 2026 n'en avait pas au 15 décembre), puis écris la prochaine semaine
+   à venir avec cette grille : textes X, Instagram et Facebook,
    sources pour tout chiffre, type de visuel. Montre-la-moi avant de créer quoi que ce soit.
 4. Une fois validée : brouillons datés dans Buffer (jamais programmés), via le circuit existant
    (data/social/<lundi>.json puis brouillons-sociaux.yml) ou directement par le connecteur pour
@@ -68,7 +72,7 @@ Dans cette première session :
 5. La routine du samedi tourne en tâche Desktop sur mon ordi : je vais te coller ses consignes.
    Prépare son équivalent en tâche planifiée cloud, sans l'activer avant mon feu vert.
 
-Vérifie le plan Buffer gratuit (10 posts programmés au plus) face à la nouvelle cadence.
+On reste sur le plan Buffer gratuit (10 posts programmés au plus) : préviens-moi si la cadence bute dessus.
 ```
 
 ---
