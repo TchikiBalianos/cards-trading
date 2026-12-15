@@ -1,0 +1,99 @@
+---
+import { euros } from '../lib/cotes.js';
+
+interface Props {
+  podium: any[];
+}
+const { podium } = Astro.props;
+---
+
+<div class="cotes-tableau">
+  <table>
+    <caption class="sr-only">Top des hausses de la semaine</caption>
+    <thead>
+      <tr>
+        <th scope="col">Rang</th>
+        <th scope="col">Carte</th>
+        <th scope="col">Extension</th>
+        <th scope="col">Cote</th>
+        <th scope="col">Moyenne 30 j</th>
+        <th scope="col">Hausse</th>
+      </tr>
+    </thead>
+    <tbody>
+      {podium.map((c, i) => (
+        <tr>
+          <td>{i + 1}</td>
+          <td>
+            {c.image && <img src={c.image} alt="" width="40" height="56" loading="lazy" />}
+            <span>{c.affichage}</span>
+            {c.rarity && <small> · {c.rarity}</small>}
+          </td>
+          <td>{c.set ?? ''}</td>
+          <td>{euros(c.actuel)}</td>
+          <td>{euros(c.reference)}</td>
+          <td class="cotes-hausse">+{c.variation}&nbsp;%</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .cotes-tableau {
+    overflow-x: auto;
+    margin: 24px 0;
+  }
+  .cotes-tableau table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .cotes-tableau th,
+  .cotes-tableau td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--ct-border);
+    text-align: left;
+    vertical-align: middle;
+  }
+  .cotes-tableau th {
+    color: var(--ct-text-muted);
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .cotes-tableau td img {
+    vertical-align: middle;
+    margin-right: 10px;
+    border-radius: 4px;
+  }
+  .cotes-tableau small {
+    color: var(--ct-text-muted);
+  }
+  .cotes-hausse {
+    color: #3ddc97;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  /* Téléphone : la colonne Extension (souvent en japonais) et la vignette
+     poussaient la hausse hors de l'écran. L'extension reste dans la liste
+     « Le podium en détail » sous le tableau. */
+  @media (max-width: 600px) {
+    .cotes-tableau th:nth-child(3),
+    .cotes-tableau td:nth-child(3),
+    .cotes-tableau td img {
+      display: none;
+    }
+    .cotes-tableau th,
+    .cotes-tableau td {
+      padding: 8px 6px;
+      font-size: 14px;
+    }
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+</style>
