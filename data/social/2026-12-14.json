@@ -17,6 +17,11 @@
         "etiquette": "Débat du jeudi",
         "titre": "Ouvrir ou garder scellé ?",
         "sous_titre": "Un coffret Pokémon sous le sapin : A, tu l'ouvres. B, tu le gardes."
+      },
+      "buffer": {
+        "twitter": "6b21c782cb7ccd93779d5237",
+        "instagram": "6b21c78371a67a0ed8d451c1",
+        "facebook": "6b21c78371a67a0ed8d451c2"
       }
     },
     {
@@ -43,7 +48,12 @@
         "https://cards-trading.com/blog/pokemon-poings-fluides-mega-lucario-z-fevrier-2027/",
         "https://cards-trading.com/blog/op19-egghead-vegapunk-booster-devoile-2026/",
         "https://cards-trading.com/blog/pokemon-day-2027-collection-annonce-usa/"
-      ]
+      ],
+      "buffer": {
+        "twitter": "6b21c78447f497f3275e33c1",
+        "instagram": "6b21c785fd8f7c921cd5226d",
+        "facebook": "6b21c7857c4af8f7e6ac05c2"
+      }
     },
     {
       "id": "2026-12-19-guide",
@@ -66,7 +76,12 @@
       },
       "sources": [
         "https://cards-trading.com/"
-      ]
+      ],
+      "buffer": {
+        "twitter": "6b21c786cb7ccd93779d53e7",
+        "instagram": "6b21c787807eb274112e4d28",
+        "facebook": "6b21c787fd8f7c921cd5226f"
+      }
     },
     {
       "id": "2026-12-20-coulisses",
@@ -84,6 +99,11 @@
         "etiquette": "Coulisses",
         "titre": "Tu choisis, on construit",
         "sous_titre": "Frais bas, paiement protégé ou catalogue en français : qu’est-ce qui compte le plus ?"
+      },
+      "buffer": {
+        "twitter": "6b21c78847f497f3275e3428",
+        "instagram": "6b21c78871a67a0ed8d4536e",
+        "facebook": "6b21c788807eb274112e4eb7"
       }
     }
   ]

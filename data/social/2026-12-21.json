@@ -17,6 +17,11 @@
         "etiquette": "Bilan 2026",
         "titre": "Ta pire ouverture de l'année",
         "sous_titre": "En une phrase, en commentaire."
+      },
+      "buffer": {
+        "twitter": "6b21c78acb7ccd93779d5595",
+        "instagram": "6b21c78a807eb274112e4eee",
+        "facebook": "6b21c78acb7ccd93779d5596"
       }
     },
     {
@@ -38,7 +43,12 @@
       },
       "sources": [
         "https://fr.onepiece-cardgame.com/products/op19.html"
-      ]
+      ],
+      "buffer": {
+        "twitter": "6b21c78b807eb274112e4ef3",
+        "instagram": "6b21c78cfd8f7c921cd524eb",
+        "facebook": "6b21c78ccb7ccd93779d559d"
+      }
     },
     {
       "id": "2026-12-23-actu",
@@ -61,7 +71,12 @@
       },
       "sources": [
         "https://cards-trading.com/blog/yugioh-glorieux-vainqueurs-decembre-2026/"
-      ]
+      ],
+      "buffer": {
+        "twitter": "6b21c78d7c4af8f7e6ac0aad",
+        "instagram": "6b21c78d47f497f3275e38e2",
+        "facebook": "6b21c78efd8f7c921cd52569"
+      }
     },
     {
       "id": "2026-12-24-communaute",
@@ -79,6 +94,11 @@
         "etiquette": "Veille de Noël",
         "titre": "Une seule carte sous le sapin",
         "sous_titre": "Laquelle ? Réponds en commentaire."
+      },
+      "buffer": {
+        "twitter": "6b21c78f47f497f3275e3b6d",
+        "instagram": "6b21c78f71a67a0ed8d45655",
+        "facebook": "6b21c79047f497f3275e3b6e"
       }
     },
     {
@@ -102,7 +122,12 @@
       },
       "sources": [
         "https://cards-trading.com/"
-      ]
+      ],
+      "buffer": {
+        "twitter": "6b21c7907c4af8f7e6ac0cb1",
+        "instagram": "6b21c79171a67a0ed8d45728",
+        "facebook": "6b21c791807eb274112e4ff9"
+      }
     },
     {
       "id": "2026-12-26-guide",
@@ -125,7 +150,12 @@
       },
       "sources": [
         "https://cards-trading.com/"
-      ]
+      ],
+      "buffer": {
+        "twitter": "6b21c79271a67a0ed8d45734",
+        "instagram": "6b21c792807eb274112e4ffa",
+        "facebook": "6b21c792807eb274112e4ffb"
+      }
     }
   ]
 }
