@@ -2,8 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   heureParisVersIso, jourParis, lundiDe, ajouterJours, planEditorial,
-  repartition, analyser, decrire,
+  analyser, decrire,
 } from './semaine-sociale.mjs';
+import { semaineNo, planSemaine, AUTRES } from '../prochain-article.mjs';
 
 test('heure d\'été : 10h20 à Paris = 08h20 UTC (valeur relue dans Buffer)', () => {
   assert.equal(heureParisVersIso('2026-10-01', '10:20'), '2026-10-01T08:20:00.000Z');
@@ -26,11 +27,11 @@ test('lundiDe et ajouterJours', () => {
   assert.equal(ajouterJours('2026-09-30', 3), '2026-10-03');
 });
 
-test('planEditorial : semaine ancrée One Piece, le mardi et le jeudi passent en Pokémon', () => {
+test('planEditorial : semaine ancrée One Piece, le mardi passe en Pokémon et le jeudi en autre TCG', () => {
   const p = planEditorial('2026-09-28');
   assert.deepEqual(p.map((c) => c.jour), ['2026-09-28', '2026-09-29', '2026-10-01', '2026-10-04']);
   assert.deepEqual(p.map((c) => c.pilier), ['cote', 'actu', 'communaute', 'coulisses']);
-  assert.deepEqual(p.map((c) => c.licence), ['pokemon', 'pokemon', 'pokemon', 'mixte']);
+  assert.deepEqual(p.map((c) => c.licence), ['pokemon', 'pokemon', 'yugioh', 'mixte']);
   assert.equal(p[2].creneaux.twitter, '2026-10-01T08:20:00.000Z');
 });
 
@@ -39,11 +40,31 @@ test('planEditorial : semaine ancrée Pokémon, le mardi et le jeudi passent en 
   assert.deepEqual(p.map((c) => c.licence), ['pokemon', 'one-piece', 'one-piece', 'mixte']);
 });
 
-test('sur deux semaines, Pokémon reste majoritaire et One Piece pèse environ un tiers', () => {
-  const posts = [...planEditorial('2026-09-28'), ...planEditorial('2026-10-05')].filter((c) => c.licence !== 'mixte');
-  const r = repartition(posts);
-  assert.equal(r.pokemon, 4);
-  assert.equal(r['one-piece'], 2);
+test('le jeudi « autre TCG » diffère toujours de l’article du vendredi', () => {
+  for (let i = 0; i < 20; i++) {
+    const lundi = ajouterJours('2026-09-28', 7 * i);
+    const n = semaineNo(new Date(`${lundi}T00:00:00Z`));
+    const plan = planSemaine(n);
+    if (plan.articles[0].categorie !== 'one-piece') continue;
+    const jeudi = planEditorial(lundi)[2].licence;
+    assert.ok(AUTRES.includes(jeudi), jeudi);
+    assert.notEqual(jeudi, plan.articles[1].categorie);
+  }
+});
+
+test('mix 45/20/20/15 : sur deux semaines, relais compris, chaque part reste à 3 points près', () => {
+  const semaine = (lundi) => {
+    const plan = planSemaine(semaineNo(new Date(`${lundi}T00:00:00Z`)));
+    const relais = [plan.articles[0].categorie, 'pokemon', plan.articles[1].categorie]; // mercredi, vendredi (cotes), samedi
+    return [...planEditorial(lundi).map((c) => c.licence), ...relais];
+  };
+  const tout = [...semaine('2026-09-28'), ...semaine('2026-10-05')];
+  const part = (f) => (100 * tout.filter(f).length) / tout.length;
+  assert.equal(tout.length, 14);
+  assert.ok(Math.abs(part((l) => l === 'pokemon') - 45) <= 3);
+  assert.ok(Math.abs(part((l) => l === 'one-piece') - 20) <= 3);
+  assert.ok(Math.abs(part((l) => AUTRES.includes(l)) - 20) <= 3);
+  assert.ok(Math.abs(part((l) => l === 'mixte') - 15) <= 3);
 });
 
 const MAINTENANT = '2026-09-29T14:00:00Z'; // mardi

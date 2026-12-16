@@ -11,7 +11,7 @@
   Le lundi, le mardi, le jeudi et le dimanche appartiennent donc à l'éditorial.
 */
 
-import { semaineNo, planSemaine } from '../prochain-article.mjs';
+import { semaineNo, planSemaine, AUTRES } from '../prochain-article.mjs';
 
 export const FUSEAU = 'Europe/Paris';
 
@@ -86,17 +86,27 @@ export function lundiDe(jour) {
 /* ── Plan éditorial ────────────────────────────────────────── */
 
 /*
-  La licence du mardi est l'OPPOSÉE de l'article de blog du mardi, et le jeudi
-  reprend la même : sur deux semaines, Pokémon garde environ 70 % des posts
-  éditoriaux et One Piece le reste, sans qu'aucun état ne soit stocké.
+  Mix de licences validé par Julian le 15 décembre 2026 (docs/marketing/strategie.md) :
+  ~45 % Pokémon, ~20 % One Piece, ~20 % autres TCG, ~15 % transverse (« mixte »).
+  Il se lit sur la semaine ENTIÈRE, relais compris : lundi cote Pokémon, mercredi
+  relais de l'article du mardi (Pokémon ou One Piece, une semaine sur deux),
+  vendredi top des cotes (Pokémon par défaut), samedi relais de l'article « autre TCG » du vendredi,
+  dimanche coulisses (mixte). Le mardi et le jeudi corrigent le reste :
+    semaine ancrée Pokémon   mardi One Piece, jeudi One Piece
+    semaine ancrée One Piece mardi Pokémon,   jeudi un autre TCG
+  Sur deux semaines (14 posts, cotes comptées Pokémon) : Pokémon 6, One Piece 3,
+  autres 3, mixte 2, soit 43 / 21 / 21 / 14 %. Le jeudi « autre TCG » n'est jamais celui de
+  l'article du vendredi de la même semaine. Aucun état stocké.
 */
 export function planEditorial(lundi) {
-  const ancre = planSemaine(semaineNo(new Date(`${lundi}T00:00:00Z`))).articles[0].categorie;
-  const autre = ancre === 'pokemon' ? 'one-piece' : 'pokemon';
+  const n = semaineNo(new Date(`${lundi}T00:00:00Z`));
+  const ancre = planSemaine(n).articles[0].categorie;
+  const mardi = ancre === 'pokemon' ? 'one-piece' : 'pokemon';
+  const jeudi = ancre === 'pokemon' ? 'one-piece' : AUTRES[(((n + 2) % AUTRES.length) + AUTRES.length) % AUTRES.length];
   return [
     { jour: ajouterJours(lundi, 0), pilier: 'cote', licence: 'pokemon' },
-    { jour: ajouterJours(lundi, 1), pilier: 'actu', licence: autre },
-    { jour: ajouterJours(lundi, 3), pilier: 'communaute', licence: autre },
+    { jour: ajouterJours(lundi, 1), pilier: 'actu', licence: mardi },
+    { jour: ajouterJours(lundi, 3), pilier: 'communaute', licence: jeudi },
     { jour: ajouterJours(lundi, 6), pilier: 'coulisses', licence: 'mixte' },
   ].map((c) => ({
     ...c,

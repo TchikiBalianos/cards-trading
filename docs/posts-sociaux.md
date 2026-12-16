@@ -8,7 +8,8 @@ qui se charge seul sur les scripts Buffer.
 ## Posts éditoriaux X et Instagram : un par jour, validés dans Buffer
 
 Depuis le 29 septembre 2026, les réseaux ne se limitent plus au relais des articles.
-Un post par réseau et par jour, cible **Pokémon 70 % / One Piece 30 %**, inspirée de
+Un post par réseau et par jour, mix **Pokémon ~45 % / One Piece ~20 % / autres TCG ~20 % / transverse ~15 %**
+(validé le 15 décembre 2026, relais compris, codé dans `planEditorial`), inspirée de
 @ActuPokemon7 (actu, cotes, humour) et @pokeitem_ (build in public).
 
 **Grille.** Les relais automatiques tiennent le mercredi (article du mardi), le vendredi
@@ -18,8 +19,8 @@ calculés par `planEditorial` dans `scripts/lib/semaine-sociale.mjs` :
 | Jour | Pilier | Licence |
 |---|---|---|
 | Lundi | « Ça vaut combien ? » (cote sourcée) | Pokémon |
-| Mardi | Actu (révélation, calendrier, anecdote) | inverse de l'article du mardi |
-| Jeudi | Humour et communauté | inverse de l'article du mardi |
+| Mardi | Actu (révélation, calendrier, anecdote) | One Piece si l'article du mardi est Pokémon, sinon Pokémon |
+| Jeudi | Humour et communauté | One Piece si l'article du mardi est Pokémon, sinon un autre TCG (jamais celui de l'article du vendredi) |
 | Dimanche | Coulisses (build in public) | mixte |
 
 Créneaux : X 10h20, Instagram 11h30 (heure de Paris, converties par `Intl`, le

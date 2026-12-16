@@ -23,7 +23,7 @@ import { pathToFileURL } from 'node:url';
 const REF = Date.UTC(2026, 6, 27); // lundi 27 juillet 2026
 const SEMAINE = 604800000;
 
-const AUTRES = ['magic', 'yugioh', 'lorcana', 'dragon-ball', 'star-wars'];
+export const AUTRES = ['magic', 'yugioh', 'lorcana', 'dragon-ball', 'star-wars'];
 
 const LIBELLE = {
   pokemon: 'Pokémon', 'one-piece': 'One Piece', magic: 'Magic: The Gathering',
