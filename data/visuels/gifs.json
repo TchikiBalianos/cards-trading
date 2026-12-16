@@ -1,0 +1,91 @@
+{
+  "_lisez_moi": "Bibliothèque de gifs et de boucles, classée par émotion. Deux familles : nos boucles maison (fabriquées par script, aucun droit de tiers, à privilégier) et des gifs Pixabay (licence Pixabay Content License : usage commercial permis, crédit facultatif, pas de revente du gif seul, retirer logos et marques). Chaque gif Pixabay a été ouvert sur sa page le 16 décembre 2026 : auteur, licence, absence de mention « AI generated ». On garde des liens (dépôt public) ; le fichier est téléchargé au rendu, jamais relié en direct depuis un post. Exclus : GIPHY et Tenor (les extraits de séries, films et animés restent aux ayants droit, et les conditions de Tenor interdisent tout usage commercial), les gifs marqués « AI generated » (aucune mention IA dans nos posts, voir l'essai du label IA), tout gif montrant une personne reconnaissable. Sur Instagram, un gif ne passe pas en post : utiliser la boucle MP4 en reel.",
+  "verifie_le": "2026-12-16",
+  "source_recommandee": {
+    "nom": "Pixabay",
+    "licence": "Pixabay Content License",
+    "page_licence": "https://pixabay.com/service/license/",
+    "faq": "https://pixabay.com/service/faq/",
+    "resume": "Gratuit pour un usage commercial ou non, sans attribution obligatoire. Interdit : vendre ou distribuer le contenu seul, sans modification ; présenter une marque ou une personne de façon trompeuse. Conseillé : retirer logos et marques visibles.",
+    "credit": "facultatif ; quand on crédite : « {auteur} / Pixabay »"
+  },
+  "boucles_maison": [
+    { "id": "compteur-cote", "emotions": ["hype", "argent"], "etat": "maquette", "fichiers": ["data/visuels/maquettes/boucle-cote-x.gif", "data/visuels/maquettes/boucle-cote-x.mp4", "data/visuels/maquettes/boucle-cote-reel.mp4"], "description": "La cote défile de la moyenne 30 j à la cote du jour, le badge de hausse s'allume, un reflet holo passe sur la carte. 5 s." },
+    { "id": "reflet-holo", "emotions": ["pull-de-reve"], "etat": "dans compteur-cote", "description": "Balayage de lumière sur la carte à l'honneur, seul, pour une chase card ou une carte du jour." },
+    { "id": "avant-apres", "emotions": ["choc"], "etat": "à faire", "description": "Deux états qui alternent : prix de sortie, prix du jour." },
+    { "id": "compte-a-rebours", "emotions": ["attente"], "etat": "à faire", "description": "J-3, J-2, J-1 avant une sortie datée (source de la date obligatoire)." },
+    { "id": "tirage", "emotions": ["suspense"], "etat": "à faire", "description": "Trois cartes face cachée qui se retournent, pour un « devine la carte »." }
+  ],
+  "emotions": {
+    "hype": {
+      "quand": "Pull de rêve, annonce attendue, carte qui flambe",
+      "gifs": [
+        { "id": "chien-excite", "page": "https://pixabay.com/gifs/dog-pet-happy-excited-excitement-15436/", "apercu": "https://cdn.pixabay.com/animation/2024/10/19/10/39/10-39-33-45_512.gif", "auteur": "Placidplace", "taille": "988×704" },
+        { "id": "ours-danse", "page": "https://pixabay.com/gifs/bear-happy-dance-excited-brown-bear-134/", "apercu": "https://cdn.pixabay.com/animation/2022/07/30/22/36/22-36-26-289_512.gif", "auteur": "JenDigitalArt", "taille": "871×1080" },
+        { "id": "coeur-saute", "page": "https://pixabay.com/gifs/heart-red-love-jump-happy-excited-29001/", "apercu": "https://cdn.pixabay.com/animation/2026/11/04/21/25/21-25-37-877_512.gif", "auteur": "MXJ_files", "taille": "1300×1300" }
+      ]
+    },
+    "deception": {
+      "quand": "Booster vide, centrage raté, rupture de stock",
+      "gifs": [
+        { "id": "emoji-triste", "page": "https://pixabay.com/gifs/emoji-smiley-sad-face-dejected-1554/", "apercu": "https://cdn.pixabay.com/animation/2022/11/01/09/21/09-21-24-793_512.gif", "auteur": "Winterflower", "taille": "500×500" },
+        { "id": "coeur-brise", "page": "https://pixabay.com/gifs/broken-heart-sad-love-wavy-torn-23035/", "apercu": "https://cdn.pixabay.com/animation/2025/09/29/07/50/07-50-50-70_512.gif", "auteur": "MXJ_files", "taille": "1200×1200" }
+      ]
+    },
+    "choc": {
+      "quand": "Prix inattendu, révélation, carte secrète",
+      "gifs": [
+        { "id": "emoji-wow", "page": "https://pixabay.com/gifs/emoji-smiley-wow-amazed-surprised-1556/", "apercu": "https://cdn.pixabay.com/animation/2022/11/01/09/21/09-21-26-133_512.gif", "auteur": "Winterflower", "taille": "500×500" },
+        { "id": "wow-exclamation", "page": "https://pixabay.com/gifs/wow-astonishment-exclamation-29/", "apercu": "https://cdn.pixabay.com/animation/2022/07/28/16/56/16-56-24-200_512.gif", "auteur": "ykaiavu", "taille": "1000×1000" }
+      ]
+    },
+    "colere": {
+      "quand": "Scalpers, prix gonflés, réassort raté (jamais contre une personne ou une boutique nommée)",
+      "gifs": [
+        { "id": "emoji-rage", "page": "https://pixabay.com/gifs/emoji-smiley-angry-face-upset-1553/", "apercu": "https://cdn.pixabay.com/animation/2022/11/01/09/21/09-21-23-436_512.gif", "auteur": "Winterflower", "taille": "500×500" },
+        { "id": "colere-cafe", "page": "https://pixabay.com/gifs/angry-lol-cute-working-coffee-2498/", "apercu": "https://cdn.pixabay.com/animation/2022/12/05/15/23/15-23-06-837_512.gif", "auteur": "u_mey4kjj5ww", "taille": "360×360" }
+      ]
+    },
+    "argent": {
+      "quand": "Cote qui monte, bonne affaire, frais de vente",
+      "gifs": [
+        { "id": "pieces-volent", "page": "https://pixabay.com/gifs/money-flying-coin-wealth-reach-12223/", "apercu": "https://cdn.pixabay.com/animation/2024/04/22/03/12/03-12-23-178_512.gif", "auteur": "Mohamed_hassan", "taille": "512×512" },
+        { "id": "courbe-marche", "page": "https://pixabay.com/gifs/money-finance-economy-stocks-2717/", "apercu": "https://cdn.pixabay.com/animation/2022/12/20/08/57/08-57-10-171_512.gif", "auteur": "Oliver_Onwit", "taille": "1500×1500" }
+      ]
+    },
+    "ca-chauffe": {
+      "quand": "Extension qui part vite, carte très demandée",
+      "gifs": [
+        { "id": "flamme", "page": "https://pixabay.com/gifs/fire-burn-heat-flame-burning-17010/", "apercu": "https://cdn.pixabay.com/animation/2025/01/01/18/41/18-41-35-839_512.gif", "auteur": "Placidplace", "taille": "904×602" }
+      ]
+    },
+    "celebration": {
+      "quand": "Sortie, anniversaire, cap franchi par la commu",
+      "gifs": [
+        { "id": "feu-artifice", "page": "https://pixabay.com/gifs/fire-works-fireworks-pyrotechnics-25093/", "apercu": "https://cdn.pixabay.com/animation/2025/12/17/17/47/17-47-17-705_512.gif", "auteur": "Placidplace", "taille": "1280×720" }
+      ]
+    },
+    "attente": {
+      "quand": "Précommandes, sortie qui approche, colis attendu",
+      "gifs": [
+        { "id": "chrono", "page": "https://pixabay.com/gifs/timer-time-clock-stopwatch-22416/", "apercu": "https://cdn.pixabay.com/animation/2025/09/04/18/42/18-42-48-362_512.gif", "auteur": "agp_studios", "taille": "800×800" }
+      ]
+    },
+    "ironie": {
+      "quand": "Bravo au scalper, « merci » pour la rupture",
+      "gifs": [
+        { "id": "applaudit-ironique", "page": "https://pixabay.com/gifs/clap-clapping-sarcastic-sarcasm-18962/", "apercu": "https://cdn.pixabay.com/animation/2025/03/13/19/19/19-19-04-750_512.gif", "auteur": "Placidplace", "taille": "1014×702" }
+      ]
+    },
+    "hesitation": {
+      "quand": "Ouvrir ou garder scellé, vendre ou attendre, sondage",
+      "gifs": [
+        { "id": "bonhomme-question", "page": "https://pixabay.com/gifs/question-think-ask-stick-figure-22277/", "apercu": "https://cdn.pixabay.com/animation/2025/08/28/16/02/16-02-13-780_512.gif", "auteur": "Tilixia-Summer", "taille": "1024×1024" },
+        { "id": "ampoule-idee", "page": "https://pixabay.com/gifs/lightbulb-idea-light-swing-think-15980/", "apercu": "https://cdn.pixabay.com/animation/2024/11/16/14/15/14-15-39-3_512.gif", "auteur": "Mohamed_hassan", "taille": "512×512" }
+      ]
+    }
+  },
+  "ecartes": [
+    { "page": "https://pixabay.com/gifs/money-bag-wealth-fortune-gold-14140/", "motif": "marqué « AI generated » sur Pixabay" }
+  ]
+}

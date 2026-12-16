@@ -1,0 +1,68 @@
+# Maquettes des nouveaux modèles de visuels (avant / après de cote, carrousel,
+# boucle de 5 s) : scripts/maquettes-visuels.mjs, sorties dans data/visuels/maquettes/.
+#
+# Tourne ici parce que les scans viennent de assets.tcgdex.net, que l'agent
+# GitHub joint et qu'un conteneur de session Claude ne joint pas toujours.
+#
+# - Push sur une branche claude/** qui touche le script : rend et committe les
+#   maquettes sur CETTE branche (jamais sur main).
+# - Lancement manuel : sur main, rend seulement et dépose les fichiers en
+#   artefact « maquettes-visuels », sans rien committer.
+
+name: Maquettes des visuels
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'scripts/maquettes-visuels.mjs'
+      - '.github/workflows/maquettes-visuels.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maquettes-visuels-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rendre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # `sharp` arrive avec Astro.
+      - name: Installer les dépendances
+        run: npm ci --omit=dev --ignore-scripts=false
+
+      - name: Rendre les maquettes
+        run: |
+          ffmpeg -version | head -1
+          node scripts/maquettes-visuels.mjs
+          ls -la data/visuels/maquettes/
+
+      - name: Committer sur la branche de travail
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: |
+          if [ -z "$(git status --porcelain -- data/visuels/maquettes/)" ]; then
+            echo "Maquettes inchangées."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/visuels/maquettes/
+          git commit -m "chore(visuels): maquettes rendues avec les scans TCGdex"
+          git push origin HEAD:${{ github.ref_name }}
+
+      - name: Déposer en artefact (main)
+        if: ${{ github.ref == 'refs/heads/main' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: maquettes-visuels
+          path: data/visuels/maquettes/
