@@ -11,7 +11,7 @@
       "id": "2026-10-01-communaute",                // jour + pilier
       "jour": "2026-10-01",
       "pilier": "communaute",                       // cote | actu | communaute | coulisses
-      "licence": "pokemon",                         // pokemon | one-piece | mixte
+      "licence": "pokemon",                         // pokemon | one-piece | magic | yugioh | lorcana | dragon-ball | star-wars | mixte
       "twitter":   { "texte": "...", "citation": "https://x.com/…/status/…" },
       "instagram": { "texte": "..." },
       "visuel": { "type": "texte|carte|photo", ... },
@@ -23,9 +23,10 @@
 
 import { PILIERS, lundiDe, ajouterJours, jourParis } from './semaine-sociale.mjs';
 import { verifierSpec } from './visuel-spec.mjs';
+import { AUTRES } from '../prochain-article.mjs';
 import { ecartsDeLexique } from './lexique.mjs';
 
-export const LICENCES = ['pokemon', 'one-piece', 'mixte'];
+export const LICENCES = ['pokemon', 'one-piece', ...AUTRES, 'mixte'];
 export const SITE = 'https://cards-trading.com';
 const MAX_X = 280;
 const MAX_INSTAGRAM = 2200;

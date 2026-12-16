@@ -99,9 +99,9 @@ qui change.
 | Entertainment | humour TCG, références pop culture, anniversaires de sets, rétro |
 | Coulisses | Build in Public (cartes « Set de base »), décision produit soumise au vote |
 
-⚠️ Le 70 / 30 est encore **codé** dans `scripts/lib/semaine-sociale.mjs` (choix de la licence du mardi et du
-jeudi) et écrit dans `docs/posts-sociaux.md`. Le nouveau mix ne s'applique qu'une fois ces deux fichiers modifiés,
-dans le fil B, tests compris.
+Le mix est codé dans `planEditorial` (`scripts/lib/semaine-sociale.mjs`, 16 décembre 2026) : sur deux semaines,
+relais compris, 43 / 21 / 21 / 14 %. Les fichiers de semaine acceptent désormais `licence` = un autre TCG
+(`magic`, `yugioh`, `lorcana`, `dragon-ball`, `star-wars`), avec sa couleur d'accent sur le visuel.
 
 **Règles qui s'ajoutent à celles de `docs/posts-sociaux.md`**
 - Jamais deux semaines de suite le même format au même créneau.
@@ -210,6 +210,10 @@ Les chiffres de ces bilans restent dans les fils ou le tableur privé, **jamais 
 
 Une ligne par décision, datée, avec le chantier. Le plus récent en haut.
 
+- 2026-12-16 · B · Feu vert permanent de Julian : pour la com (posts, réseaux, blog, landing, système de
+  publication), Claude fusionne lui-même ses PR et le tient au courant. Cap fixé : un pipeline de com autonome,
+  piloté par un agent orchestrateur qui s'améliore seul ; Julian valide les plans pendant la construction.
+  Inspiration de style : Pokéitem, Actu Pokémon 7, Actu Gengar. Mix 45 / 20 / 20 / 15 codé.
 - 2026-12-15 · tous · Stratégie validée par Julian. Le travail passe dans le projet Claude « Cards Trading »,
   un fil par chantier ; les anciennes sessions (pilotage MVP, périmètre, réseaux sociaux V2) livrent un résumé
   de reprise au coordinateur.
