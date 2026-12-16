@@ -75,6 +75,16 @@ une branche `claude/**` qui touche le script committe les maquettes sur cette br
 main sur `main`, il les dépose en artefact sans rien committer. Hors réseau, `SCAN_ESSAI=<png>`
 remplace les scans par une image locale pour régler la mise en page.
 
+## Essai du gif vers X via Buffer (16 décembre 2026)
+
+Le connecteur Buffer de Claude ne téléverse toujours pas (« requires additional permissions »).
+L'essai est donc passé par la clé du dépôt (`essai-gif-buffer.yml`, même client que le circuit) :
+`boucle-cote-x.gif` (800×450, 5 s, 340 Ko) envoyé par URL dans un **brouillon X** daté du
+15 janvier 2027, jamais programmé. Buffer l'accepte et le garde en `image/gif`. Ce qui reste à
+voir : l'animation une fois publiée sur X, qu'un brouillon ne montre pas. Pour la production, le
+gif doit être servi depuis `public/assets/social/` comme les autres visuels (une URL de branche
+GitHub n'est pas faite pour durer). Brouillon à supprimer dans Buffer après coup d'œil.
+
 Ce sont des maquettes : le circuit des posts (`brouillons-sociaux.yml`) ne joint encore qu'une
 image par post. Brancher le carrousel et la vidéo demande de faire évoluer `visuel-social.mjs` et
 le relais Buffer (phase 2 du plan de com).
