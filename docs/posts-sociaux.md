@@ -66,6 +66,8 @@ relecture signale tout écart (`points_de_vigilance`, lexique partagé dans `lex
 ligne après chaque fin de phrase au moment de l'envoi à Buffer, sans toucher aux listes
 numérotées, aux abréviations ni aux citations.
 
+**Bibliothèque de visuels** (`data/visuels/README.md`, 16 décembre 2026) : quel visuel pour quel post, sources de scans par licence et leurs conditions (`sources-cartes.json`), gifs Pixabay par émotion et boucles maison (`gifs.json`), maquettes avant / après, carrousel et boucle de cote. Une carte nommée dans le texte impose le scan de cette carte.
+
 **Vivier de photos** (`data/visuels/vivier.json`, 22 octobre 2026) : le catalogue des photos
 réutilisables pour un visuel `photo`, avec auteur, licence, page source et sujets. Le dépôt
 étant public, il ne garde que des liens. Trois licences admises, contrôlées par

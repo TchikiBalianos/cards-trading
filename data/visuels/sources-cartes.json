@@ -1,0 +1,98 @@
+{
+  "_lisez_moi": "Sources de scans de cartes, une par licence, avec leurs conditions d'usage lues à la source le 16 décembre 2026. Le dépôt est public : on n'y garde que des liens et des modèles d'URL, le scan est téléchargé au rendu (comme scripts/lib/visuel-social.mjs). Règle de choix : un post qui nomme une carte montre le scan de CETTE carte (nom, numéro, extension, langue, version). Règles communes à toutes les licences : carte entière, jamais rognée sur le nom de l'illustrateur ni sur le copyright ; jamais déformée, floutée, recolorée ; notre logo à côté de la carte, jamais posé dessus ; l'illustrateur crédité sur le visuel ; rien qui laisse croire que Cards-Trading a créé la carte ou est partenaire de l'éditeur. Statut : « en-service » = déjà utilisé par le circuit ; « utilisable » = conditions compatibles avec un usage éditorial (cote, actu, top) ; « bloque » = pas de source sûre, aucun scan en attendant ; « a-trancher » = dépend de la décision 4 du plan de com (visuels officiels des éditeurs), à ne pas utiliser avant l'accord de Julian.",
+  "verifie_le": "2026-12-16",
+  "licences": [
+    {
+      "licence": "pokemon",
+      "statut": "en-service",
+      "source": "TCGdex",
+      "modele_url": "https://assets.tcgdex.net/{langue}/{serie}/{extension}/{numero}/high.png",
+      "exemple": "https://assets.tcgdex.net/fr/me/me01/178/high.png",
+      "langues": ["fr", "en", "de", "it", "es", "pt", "ja"],
+      "format": "PNG 600×825 (high), fond transparent ; webp conseillé pour le web, jpg déconseillé (fond noir)",
+      "conditions": "Aucune licence d'image publiée : la FAQ et la page Assets de TCGdex ne disent rien de l'usage des images. Images © Pokémon / Nintendo / Creatures / GAME FREAK. The Pokémon Company ne publie pas de politique de contenu de fans.",
+      "usage_admis": "Usage éditorial : cote, top des hausses, chase card, actu. Déjà utilisé par le modèle « carte » et les cotes du jeudi.",
+      "credit": "illus. {illustrateur} · scan TCGdex",
+      "pages": ["https://tcgdex.dev/assets", "https://tcgdex.dev/faq"]
+    },
+    {
+      "licence": "magic",
+      "statut": "a-trancher",
+      "source": "Scryfall",
+      "modele_url": "https://api.scryfall.com/cards/named?exact={nom}&format=image&version=png",
+      "exemple": "champ image_uris.png d'un objet Card de l'API",
+      "langues": ["en", "fr (selon impression)"],
+      "format": "PNG 745×1040 (png), JPG large 672×936 ; art_crop pour l'illustration seule",
+      "conditions": "Scryfall : ne pas masquer, rogner ni couper le copyright ou le nom de l'artiste ; ne pas déformer, flouter, accentuer, désaturer ni recolorer ; ne pas ajouter de filigrane, tampon ou logo sur l'image ; ne pas laisser croire qu'un autre que Wizards of the Coast a créé la carte ; un art_crop exige l'artiste et le copyright ailleurs sur le visuel. Données gratuites pour du contenu communautaire, jamais derrière un paywall, 50 à 100 ms entre deux requêtes. Wizards Fan Content Policy : contenu gratuit, et mention « unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. »",
+      "usage_admis": "Usage éditorial seulement, jamais dans une publicité. Cards-Trading étant une marketplace commerciale, un post qui vend le service sort du cadre « fan content » : à trancher avec la décision 4.",
+      "credit": "illus. {artiste} · © Wizards of the Coast · scan Scryfall",
+      "pages": ["https://scryfall.com/docs/api/images", "https://scryfall.com/docs/api", "https://company.wizards.com/en/legal/fancontentpolicy"]
+    },
+    {
+      "licence": "yugioh",
+      "statut": "a-trancher",
+      "source": "YGOPRODeck",
+      "modele_url": "https://images.ygoprodeck.com/images/cards/{id}.jpg",
+      "exemple": "https://images.ygoprodeck.com/images/cards/27551.jpg",
+      "langues": ["en"],
+      "format": "JPG pleine taille, petite (cards_small) et illustration seule (cards_cropped)",
+      "conditions": "Télécharger chaque image UNE fois et l'héberger soi-même : le lien direct répété vaut un bannissement de l'adresse IP. 20 requêtes par seconde au plus, sinon blocage d'une heure. Scans en anglais seulement. Images © 4K Media / Konami Digital Entertainment, site non affilié.",
+      "usage_admis": "Usage éditorial, scan anglais faute de mieux. Le circuit télécharge déjà au rendu : rester sous la limite, ne jamais servir l'URL ygoprodeck dans un post.",
+      "credit": "© Konami · scan YGOPRODeck",
+      "pages": ["https://ygoprodeck.com/api-guide/"]
+    },
+    {
+      "licence": "one-piece",
+      "statut": "bloque",
+      "source": "aucune source sûre",
+      "candidats": [
+        { "nom": "Liste officielle Bandai", "url": "https://en.onepiece-cardgame.com/cardlist/", "constat": "Pied de page : « All images, text and data on this website may not be reproduced without permission »." },
+        { "nom": "optcgapi.com", "url": "https://optcgapi.com/about", "constat": "Déjà utilisé pour les PRIX de la cote One Piece (scripts/cote-one-piece.mjs). Données récupérées sur le web, aucune condition sur les images." }
+      ],
+      "conditions": "L'avis de Bandai du 10 juillet 2026 sur la propriété intellectuelle vise les contrefaçons et les produits non autorisés, pas les posts. Aucune base n'autorise explicitement la reprise des scans.",
+      "usage_admis": "Aucun scan One Piece tant que Julian n'a pas tranché la décision 4. En attendant : visuel « texte » ou relevé de cote sans scan, photo du vivier (rajput-luffy : figurine, pas une carte).",
+      "pages": ["https://en.onepiece-cardgame.com/news/02_382.html"]
+    },
+    {
+      "licence": "lorcana",
+      "statut": "bloque",
+      "source": "à trouver",
+      "candidats": [
+        { "nom": "Lorcast", "url": "https://lorcast.com", "constat": "API publique de cartes avec images ; conditions d'usage non lues (page introuvable le 16/12/2026)." }
+      ],
+      "conditions": "Le Community Code de Ravensburger ne dit rien des images ; il renvoie à la Marketing Materials Policy et aux conditions du programme boutiques, non publiques.",
+      "usage_admis": "Aucun scan avant d'avoir lu les conditions de Lorcast et l'accord de Julian (décision 4).",
+      "pages": ["https://cdn.ravensburger.com/lorcana/community-code-en"]
+    },
+    {
+      "licence": "dragon-ball",
+      "statut": "bloque",
+      "source": "aucune source sûre",
+      "candidats": [
+        { "nom": "Liste officielle Fusion World", "url": "https://dbs-cardgame.com/fw/en/introduction", "constat": "Site Bandai, mêmes réserves que One Piece." },
+        { "nom": "TCG API (Spellmark)", "url": "https://tcgapi-site.pages.dev/games/dragon-ball-super-fusion-world", "constat": "Prix seulement, pas d'images annoncées." }
+      ],
+      "usage_admis": "Aucun scan avant la décision 4.",
+      "pages": []
+    },
+    {
+      "licence": "riftbound",
+      "statut": "a-trancher",
+      "source": "Riot API (clé d'application)",
+      "conditions": "Riot fournit les illustrations de Riftbound par son API, avec une clé propre à l'application ou une licence écrite, et seulement ces images-là. Legal Jibber Jabber : usage communautaire non commercial ; une entreprise ou un projet commercial exige une licence écrite ou un projet API conforme ; mention de la section 6 (« Riot Games does not endorse or sponsor this project ») ; ni logo ni marque Riot.",
+      "usage_admis": "Pas de scan sans clé Riot ni accord de Julian. À ouvrir seulement si Riftbound monte dans le mix éditorial.",
+      "pages": ["https://developer.riotgames.com/docs/riftbound", "https://riotgames.com/legal-jibber-jabber"]
+    },
+    {
+      "licence": "star-wars",
+      "statut": "bloque",
+      "source": "aucune source sûre",
+      "candidats": [
+        { "nom": "OpenSWU/data", "url": "https://github.com/OpenSWU/data", "constat": "Code GPL, base ODbL ; rien sur les illustrations de Fantasy Flight Games." }
+      ],
+      "conditions": "Politique de communauté d'Asmodee (Fantasy Flight Games) : créations de fans non commerciales, mention de non-affiliation, copyright près de toute illustration ; propriété Lucasfilm en plus, sous ses propres règles.",
+      "usage_admis": "Hors catalogue du lancement (décision du 29 août 2026) : pas de scan.",
+      "pages": ["https://www.zmangames.com/en/more/ip-policy/"]
+    }
+  ]
+}
