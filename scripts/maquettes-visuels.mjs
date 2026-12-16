@@ -14,7 +14,7 @@
 
   Sorties dans data/visuels/maquettes/. Le scan est téléchargé au rendu : le script
   tourne sur l'agent GitHub (maquettes-visuels.yml), où assets.tcgdex.net répond.
-  Une boucle demande ffmpeg (présent sur ubuntu-latest).
+  Une boucle demande ffmpeg (installé par le workflow).
 */
 
 import { readFile, mkdir, rm } from 'node:fs/promises';
