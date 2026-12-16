@@ -1,0 +1,34 @@
+# Essai : un gif animé passe-t-il de Buffer à X ? Crée un seul BROUILLON sur X
+# (jamais programmé) et affiche ce que Buffer en a gardé. Ne publie rien.
+# Supprimer le brouillon dans Buffer après l'essai.
+
+name: Essai gif vers X (brouillon)
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "URL publique du .gif"
+        required: true
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'scripts/essai-gif-buffer.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Créer le brouillon
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          URL_GIF: ${{ inputs.url || format('https://raw.githubusercontent.com/{0}/{1}/data/visuels/maquettes/boucle-cote-x.gif', github.repository, github.sha) }}
+        run: node scripts/essai-gif-buffer.mjs "$URL_GIF"
