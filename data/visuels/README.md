@@ -43,10 +43,14 @@ visuels de produits ne couvre pas ces scans.
 ni déformée, ni floutée, ni recolorée ; notre logo à côté de la carte, jamais dessus ;
 l'illustrateur crédité sur le visuel ; rien qui laisse croire à un partenariat avec l'éditeur.
 
-## Gifs : Pixabay, et surtout nos boucles
+## Gifs : nos boucles, GIPHY et Pixabay
 
-Les gifs de réaction des comptes TCG viennent d'animés et de séries : leurs droits restent aux
-ayants droit, et les conditions de Tenor interdisent l'usage commercial. Nous n'en prenons pas.
+Les gifs de réaction des comptes TCG viennent d'animés et de séries, surtout via GIPHY. **GIPHY est
+admis depuis le 17 décembre 2026** (décision de Julian) sur X et Facebook, avec les règles de
+`gifs.json` (`giphy`) : chaîne officielle de l'ayant droit de préférence, page du gif dans les
+`sources` du post, retrait dès la première réclamation. Ses conditions visent un usage « personnel
+et non commercial » ; Julian estime que Cards-Trading, sans société ni chiffre d'affaires, reste dans
+ce cadre. Tenor reste exclu : ses conditions interdisent l'usage commercial et son API a fermé.
 
 Pixabay (Pixabay Content License) permet l'usage commercial sans crédit obligatoire, interdit la
 revente du gif seul et conseille de retirer logos et marques. `gifs.json` en retient 18, ouverts un

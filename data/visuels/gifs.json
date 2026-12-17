@@ -1,5 +1,5 @@
 {
-  "_lisez_moi": "Bibliothèque de gifs et de boucles, classée par émotion. Deux familles : nos boucles maison (fabriquées par script, aucun droit de tiers, à privilégier) et des gifs Pixabay (licence Pixabay Content License : usage commercial permis, crédit facultatif, pas de revente du gif seul, retirer logos et marques). Chaque gif Pixabay a été ouvert sur sa page le 16 décembre 2026 : auteur, licence, absence de mention « AI generated ». On garde des liens (dépôt public) ; le fichier est téléchargé au rendu, jamais relié en direct depuis un post. Exclus : GIPHY et Tenor (les extraits de séries, films et animés restent aux ayants droit, et les conditions de Tenor interdisent tout usage commercial), les gifs marqués « AI generated » (aucune mention IA dans nos posts, voir l'essai du label IA), tout gif montrant une personne reconnaissable. Sur Instagram, un gif ne passe pas en post : utiliser la boucle MP4 en reel.",
+  "_lisez_moi": "Bibliothèque de gifs et de boucles, classée par émotion. Deux familles : nos boucles maison (fabriquées par script, aucun droit de tiers, à privilégier) et des gifs Pixabay (licence Pixabay Content License : usage commercial permis, crédit facultatif, pas de revente du gif seul, retirer logos et marques). Chaque gif Pixabay a été ouvert sur sa page le 16 décembre 2026 : auteur, licence, absence de mention « AI generated ». On garde des liens (dépôt public) ; le fichier est téléchargé au rendu, jamais relié en direct depuis un post. GIPHY admis depuis le 17 décembre 2026 sur décision de Julian, avec les règles de « giphy » ci-dessous. Exclus : Tenor (ses conditions interdisent tout usage commercial et son API a fermé le 30/06/2026), les gifs marqués « AI generated » (aucune mention IA dans nos posts, voir l'essai du label IA), tout gif montrant une personne reconnaissable. Sur Instagram, un gif ne passe pas en post : utiliser la boucle MP4 en reel.",
   "verifie_le": "2026-12-16",
   "source_recommandee": {
     "nom": "Pixabay",
@@ -8,6 +8,20 @@
     "faq": "https://pixabay.com/service/faq/",
     "resume": "Gratuit pour un usage commercial ou non, sans attribution obligatoire. Interdit : vendre ou distribuer le contenu seul, sans modification ; présenter une marque ou une personne de façon trompeuse. Conseillé : retirer logos et marques visibles.",
     "credit": "facultatif ; quand on crédite : « {auteur} / Pixabay »"
+  },
+  "giphy": {
+    "admis_le": "2026-12-17",
+    "decision": "Julian : Cards-Trading n'a ni société ni chiffre d'affaires ni marque déposée, on reste dans le cadre des conditions de GIPHY. Les comptes de référence utilisent ces gifs de réaction.",
+    "conditions": "Conditions d'utilisation GIPHY (en vigueur depuis le 8 avril 2024) : contenu pour un usage « personnel et non commercial », pas d'exploitation commerciale. Les extraits restent la propriété de leurs ayants droit (réclamations DMCA). Risque accepté : le retrait d'un post sur réclamation.",
+    "page_conditions": "https://support.giphy.com/hc/en-us/articles/360020027752-GIPHY-User-Terms-of-Service",
+    "regles": [
+      "X et Facebook seulement : Buffer n'envoie pas de gif sur Instagram (boucle MP4 en reel à la place).",
+      "Une boucle maison d'abord quand elle dit la même chose ; GIPHY pour la réaction, l'humour, le mème.",
+      "De préférence la chaîne officielle vérifiée de l'ayant droit quand elle existe.",
+      "Jamais le logo d'une autre marque en vedette, rien qui laisse croire à un partenariat, rien de marqué « AI generated ».",
+      "Le lien de la page GIPHY du gif va dans « sources » du post.",
+      "Retrait du post dès la première réclamation, sans discussion."
+    ]
   },
   "boucles_maison": [
     { "id": "compteur-cote", "emotions": ["hype", "argent"], "etat": "maquette", "fichiers": ["data/visuels/maquettes/boucle-cote-x.gif", "data/visuels/maquettes/boucle-cote-x.mp4", "data/visuels/maquettes/boucle-cote-reel.mp4"], "description": "La cote défile de la moyenne 30 j à la cote du jour, le badge de hausse s'allume, un reflet holo passe sur la carte. 5 s." },
