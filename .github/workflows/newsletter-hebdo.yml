@@ -1,7 +1,9 @@
-# Compose le digest hebdomadaire et crée un BROUILLON Resend Broadcast.
+# Compose le digest hebdomadaire et crée un Resend Broadcast.
 #
-# N'envoie jamais rien tout seul — voir scripts/newsletter-hebdo.mjs pour
-# le détail. Julian relit dans le dashboard Resend et clique envoyer.
+# Le cron du samedi le PROGRAMME pour dimanche 10 h (Paris), annulable
+# jusque-là dans le dashboard Resend (décision de Julian, 17/12/2026).
+# Un lancement manuel crée par défaut un simple brouillon (champ `envoi`).
+# Détail : scripts/newsletter-hebdo.mjs.
 #
 # Cadence : samedi, après les deux articles de la semaine (mardi
 # obligatoire, vendredi optionnel) ET après le passage de cote-hebdo le
@@ -22,6 +24,11 @@ on:
         description: "Rattrapage : inclure les articles mis en ligne depuis cette date (AAAA-MM-JJ). Vide = depuis le dernier digest envoyé."
         required: false
         default: ''
+      envoi:
+        description: "brouillon : rien ne part sans clic Send. programme : envoi dimanche 10h (Paris), annulable."
+        type: choice
+        options: [brouillon, programme]
+        default: brouillon
 
 jobs:
   digest:
@@ -48,4 +55,5 @@ jobs:
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           NEWSLETTER_DEPUIS: ${{ inputs.depuis }}
+          NEWSLETTER_ENVOI: ${{ github.event_name == 'schedule' && 'programme' || inputs.envoi }}
         run: node scripts/newsletter-hebdo.mjs

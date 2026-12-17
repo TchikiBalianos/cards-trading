@@ -1,10 +1,16 @@
 /**
- * Compose le digest hebdomadaire et crée un BROUILLON Resend Broadcast.
+ * Compose le digest hebdomadaire et crée un Resend Broadcast.
  *
- * N'envoie jamais rien tout seul. C'est la différence assumée avec
- * Discord/Buffer : un post social raté se supprime, un email déjà
- * délivré ne se rattrape pas. Julian relit dans le dashboard Resend et
- * clique envoyer lui-même.
+ * Deux modes (NEWSLETTER_ENVOI) :
+ *   - `programme` (le cron du samedi) : le broadcast est PROGRAMMÉ pour
+ *     dimanche 10 h, heure de Paris, et reste annulable jusque-là depuis le
+ *     dashboard Resend (« Cancel » le ramène en brouillon). Décision de
+ *     Julian du 17 décembre 2026 : depuis octobre, 6 brouillons sur 10
+ *     avaient été remplacés sans jamais partir. Un email délivré ne se
+ *     rattrape pas : la notification sur contact@ arrive à la création,
+ *     au moins 4 h avant l'envoi.
+ *   - `brouillon` (défaut d'un lancement manuel) : brouillon inerte,
+ *     Julian clique « Send » lui-même.
  *
  * Contenu : les articles mis en ligne depuis le dernier digest envoyé
  * (entre 7 et 21 jours, voir scripts/lib/newsletter.mjs ; frontmatter,
@@ -37,7 +43,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { Resend } from 'resend';
-import { debutFenetre, dernierDigestEnvoye, dansLaFenetre, dateEffective, podiumRecent } from './lib/newsletter.mjs';
+import {
+  debutFenetre, dernierDigestEnvoye, dansLaFenetre, dateEffective, podiumRecent, dimancheDixHeuresParis,
+} from './lib/newsletter.mjs';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DOSSIER_BLOG = join(RACINE, 'src', 'content', 'blog');
@@ -50,6 +58,7 @@ const SITE = 'https://cards-trading.com';
 const API_RESEND = 'https://api.resend.com';
 
 const SEC = process.argv.includes('--dry-run');
+const PROGRAMME = process.env.NEWSLETTER_ENVOI === 'programme';
 
 const CATEGORY_LABELS = {
   pokemon: 'Pokemon', magic: 'Magic', 'one-piece': 'One Piece',
@@ -147,6 +156,11 @@ function podiumDeLaSemaine() {
 }
 
 const euros = (n) => n.toFixed(2).replace('.', ',') + ' €';
+/* « dimanche 20 décembre à 10 h » */
+const horaireParis = (t) =>
+  new Date(t).toLocaleString('fr-FR', {
+    timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit',
+  }).replace(/(\d{2}):(\d{2})$/, (_, h, m) => `${+h} h${m === '00' ? '' : ` ${m}`}`);
 
 /* Toujours la plage complète (« du X au Y »), jamais la seule date de
    début isolée : un objet d'email affichant juste « semaine du 19 août »
@@ -426,8 +440,36 @@ async function listeBroadcasts() {
   return j.data || [];
 }
 
+/* Brouillons ET digests programmés pas encore partis : sans ça, un
+   rattrapage manuel en mode programmé suivi du cron du samedi enverrait
+   deux digests le même dimanche. */
 async function brouillonsPrecedents() {
-  return (await listeBroadcasts()).filter((b) => b.status === 'draft' && b.name?.startsWith(PREFIXE_NOM));
+  return (await listeBroadcasts()).filter(
+    (b) => ['draft', 'scheduled'].includes(b.status) && b.name?.startsWith(PREFIXE_NOM),
+  );
+}
+
+/* Un broadcast programmé revient en brouillon (et peut alors être
+   supprimé) : POST /broadcasts/{id}/cancel. */
+async function annulerProgramme(id) {
+  const r = await fetch(`${API_RESEND}/broadcasts/${id}/cancel`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
+  });
+  if (!r.ok) throw new Error(`annulation du digest programmé ${id} échouée : HTTP ${r.status}`);
+}
+
+async function programmerEnvoi(id, quand) {
+  const r = await fetch(`${API_RESEND}/broadcasts/${id}/send`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ scheduled_at: new Date(quand).toISOString() }),
+  });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error(`programmation échouée : HTTP ${r.status} — ${JSON.stringify(j)}`);
 }
 
 async function supprimerBrouillon(id) {
@@ -455,8 +497,8 @@ async function creerBrouillon({ segmentId, sujet, html, texte, previewText }) {
       html,
       text: texte,
       preview_text: previewText,
-      /* Volontairement PAS de `send: true`. Le brouillon reste inerte
-         tant que Julian ne l'envoie pas lui-même depuis le dashboard. */
+      /* Jamais `send: true` ici : la programmation est une étape à part
+         (programmerEnvoi), faite seulement en mode `programme`. */
     }),
   });
   const j = await r.json().catch(() => null);
@@ -539,6 +581,7 @@ const segmentId = await segmentDiffusion();
 
 const anciens = await brouillonsPrecedents();
 for (const b of anciens) {
+  if (b.status === 'scheduled') await annulerProgramme(b.id);
   await supprimerBrouillon(b.id);
   console.log(`Brouillon précédent remplacé : ${b.name} (${b.id})`);
 }
@@ -546,6 +589,22 @@ for (const b of anciens) {
 const broadcastId = await creerBrouillon({ segmentId, sujet, html, texte, previewText });
 const urlBrouillon = `https://resend.com/broadcasts/${broadcastId}`;
 console.log(`✅ Brouillon créé : ${urlBrouillon}`);
+
+/* Programmation : si elle échoue, le brouillon reste et la notification
+   le dit, plutôt qu'un run rouge sans rien. */
+let envoiPrevu = null;
+let erreurProgrammation = null;
+if (PROGRAMME) {
+  const quand = dimancheDixHeuresParis();
+  try {
+    await programmerEnvoi(broadcastId, quand);
+    envoiPrevu = quand;
+    console.log(`📅 Envoi programmé le ${new Date(quand).toISOString()} (${horaireParis(quand)}, heure de Paris).`);
+  } catch (e) {
+    erreurProgrammation = e.message;
+    console.log(`::warning::${e.message}. Le digest reste en brouillon.`);
+  }
+}
 
 /*
   Notification à contact@cards-trading.com plutôt qu'une adresse
@@ -557,22 +616,27 @@ try {
   const { error } = await resend.emails.send({
     from: 'Cards Trading <contact@cards-trading.com>',
     to: ['contact@cards-trading.com'],
-    subject: `📬 Digest hebdo prêt à relire — ${articles.length} article(s)${podiumEntry ? ', tendances incluses' : ''}`,
+    subject: envoiPrevu
+      ? `📅 Digest programmé ${horaireParis(envoiPrevu)} : ${articles.length} article(s)${podiumEntry ? ', tendances incluses' : ''}`
+      : `📬 Digest hebdo prêt à relire : ${articles.length} article(s)${podiumEntry ? ', tendances incluses' : ''}`,
     html: `
 <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px">
-  <h2 style="color:#2997ff;margin:0 0 16px">📬 Le digest de la semaine est prêt</h2>
+  <h2 style="color:#2997ff;margin:0 0 16px">${envoiPrevu ? '📅 Le digest de la semaine est programmé' : '📬 Le digest de la semaine est prêt'}</h2>
   <p style="font-size:15px;line-height:1.6;color:#333">
     ${articles.length} article(s)${podiumEntry ? ` et les tendances de prix du ${podiumEntry.date}` : ', sans tendances de prix cette semaine'}.
-    Rien n'est envoyé tant que vous ne cliquez pas sur « Send » dans le dashboard.
+    ${envoiPrevu
+      ? `Il partira automatiquement ${echapper(horaireParis(envoiPrevu))} (heure de Paris). Pour l'arrêter, ouvrez-le et cliquez sur « Cancel » : il revient en brouillon.`
+      : "Rien n'est envoyé tant que vous ne cliquez pas sur « Send » dans le dashboard."}
+    ${erreurProgrammation ? `<br><strong style="color:#b45309">⚠️ La programmation a échoué (${echapper(erreurProgrammation)}) : il est resté en brouillon.</strong>` : ''}
   </p>
   ${sansReference.length ? `<p style="font-size:13px;line-height:1.5;color:#b45309">
     ⚠️ ${sansReference.length} carte(s) du podium sans code d'extension ni numéro (${sansReference.map((c) => echapper(c.id)).join(', ')}) : l'email n'affiche que leur extension.
   </p>` : ''}
   ${anciens.length ? `<p style="font-size:13px;line-height:1.5;color:#888">
-    ${anciens.length} brouillon(s) précédent(s) jamais envoyé(s) ont été remplacés par celui-ci.
+    ${anciens.length} digest(s) précédent(s) jamais envoyé(s) ont été remplacés par celui-ci.
   </p>` : ''}
   <p style="margin:24px 0">
-    <a href="${urlBrouillon}" style="background:#2997ff;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:bold">Relire le brouillon</a>
+    <a href="${urlBrouillon}" style="background:#2997ff;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:bold">${envoiPrevu ? 'Relire ou annuler' : 'Relire le brouillon'}</a>
   </p>
 </div>`,
   });
