@@ -11,7 +11,7 @@
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { ecartsDeLexique } from './lexique.mjs';
+import { ecartsDeLexique, ecartsDePosture } from './lexique.mjs';
 
 /** Catégories acceptées par src/content.config.ts. Une valeur hors liste casse le build. */
 export const CATEGORIES = [
@@ -105,6 +105,8 @@ export function points_de_vigilance(article) {
   if (article.champs.category === 'pokemon') {
     for (const e of ecartsDeLexique(article.corps, { explicationsPermises: true })) points.push(`lexique : ${e}`);
   }
+
+  for (const e of ecartsDePosture(article.corps)) points.push(`posture : ${e}`);
 
   const mots = article.corps.trim().split(/\s+/).length;
   if (mots < 900) points.push(`article court (${mots} mots)`);

@@ -251,6 +251,14 @@ test('lexique des raretés : ALT, AR et GOLD, jamais les noms officiels', () => 
   assert.ok(erreursDe(d).some((e) => /lexique : .*AR /.test(e)));
 });
 
+test('posture : jamais « scalper » envers les revendeurs, nos futurs vendeurs', () => {
+  const d = bon();
+  d.posts[0].instagram.texte += '\n\nLes scalpers ont tout raflé.';
+  assert.ok(erreursDe(d).some((e) => /posture : « scalpers »/.test(e)));
+  d.posts[0].instagram.texte = d.posts[0].instagram.texte.replace('Les scalpers ont tout raflé.', 'Rupture le jour de la sortie.');
+  assert.ok(!erreursDe(d).some((e) => /posture/.test(e)));
+});
+
 test('le prix et son symbole restent sur la même ligne du visuel', () => {
   const lignes = decouper('Méga-Dracaufeu X-ex : 707 €', 40, 560);
   assert.ok(lignes.every((l) => l !== '€'), JSON.stringify(lignes));

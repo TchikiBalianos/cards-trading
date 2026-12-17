@@ -80,6 +80,12 @@ test('une categorie hors enumeration reste refusee', () => {
   assert.ok(m.some((d) => /hors énumération/.test(d)));
 });
 
+test('posture : « scalper » signalé dans un article, quelle que soit la licence', () => {
+  const posture = (corps, cat) => points_de_vigilance(article(corps, cat)).filter((p) => p.startsWith('posture'));
+  assert.equal(posture('Une marketplace pensée pour les collectionneurs, pas pour les scalpers.', 'one-piece').length, 1);
+  assert.deepEqual(posture('Bandai teste la reconnaissance faciale contre le scalping.', 'one-piece'), []);
+});
+
 test('lexique des raretés : signalé dans un article Pokémon, sauf en explication après le terme des fans', () => {
   const lexique = (corps, cat) => points_de_vigilance(article(corps, cat)).filter((p) => p.startsWith('lexique'));
   assert.equal(lexique('Six cartes en illustration spéciale rare.').length, 1);

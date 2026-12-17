@@ -24,7 +24,7 @@
 import { PILIERS, lundiDe, ajouterJours, jourParis } from './semaine-sociale.mjs';
 import { verifierSpec } from './visuel-spec.mjs';
 import { AUTRES } from '../prochain-article.mjs';
-import { ecartsDeLexique } from './lexique.mjs';
+import { ecartsDeLexique, ecartsDePosture } from './lexique.mjs';
 
 export const LICENCES = ['pokemon', 'one-piece', ...AUTRES, 'mixte'];
 export const SITE = 'https://cards-trading.com';
@@ -166,6 +166,7 @@ export function valider(donnees, { maintenant } = {}) {
     if (/[\u2014\u2013]/.test(tout)) err(post, 'tiret long interdit (virgule, deux-points ou parenthèses à la place)');
     const visible = `${tout}\n${post.visuel ? `${post.visuel.titre || ''}\n${post.visuel.sous_titre || ''}` : ''}`;
     for (const e of ecartsDeLexique(visible)) err(post, `lexique : ${e}`);
+    for (const e of ecartsDePosture(visible)) err(post, `posture : ${e}`);
 
     /* Règle de Julian (22/09/2026) : un chiffre n'entre que s'il a été lu à sa
        source et attribué. Un prix ou un pourcentage sans source est refusé. */

@@ -92,4 +92,4 @@ Via la transparence : profils vendeurs vérifiés et notés, historique de trans
 
 Le scalping n'est pas un problème neuf, mais la réponse choisie par Bandai et Pokémon marque un tournant : la biométrie s'invite désormais dans la chasse aux revendeurs, avec ses promesses d'efficacité et ses zones d'ombre sur la vie privée. Pour les collectionneurs français, ce débat reste largement japonais pour l'instant — mais la question de fond, elle, est universelle : comment garantir un accès équitable aux cartes au prix normal, sans transformer chaque achat en contrôle d'identité.
 
-**Cards-Trading.com** mise sur la confiance entre vendeurs et acheteurs plutôt que sur la surveillance — [rejoignez la liste d'attente de la beta](https://cards-trading.com/#beta) pour découvrir une marketplace pensée pour les collectionneurs, pas pour les scalpers.
+**Cards-Trading.com** mise sur la confiance entre vendeurs et acheteurs plutôt que sur la surveillance — [rejoignez la liste d'attente de la beta](https://cards-trading.com/#beta) pour découvrir une marketplace pensée pour les collectionneurs, qu'ils achètent ou qu'ils vendent.
