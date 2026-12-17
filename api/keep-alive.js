@@ -19,6 +19,8 @@
  *
  * Le 1er de chaque mois (jour UTC), il envoie aussi le rapport mensuel de
  * santé décrit plus bas. `?rapport=1` en envoie un à la demande, pour tester.
+ * Le lundi (jour UTC), il envoie le bilan hebdo des inscriptions par
+ * provenance ; `?bilan=1` en envoie un à la demande.
  */
 
 import { createClient } from '@supabase/supabase-js';
@@ -26,13 +28,29 @@ import { Resend } from 'resend';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+/*
+  Clé utilisée : service_role si elle est configurée, sinon anon.
+
+  Les fonctions de comptage (beta_stats, beta_stats_mois_precedent,
+  beta_provenance_hebdo) sont SECURITY DEFINER. Tant qu'anon peut les
+  exécuter, n'importe qui muni de la clé anon lit les chiffres d'inscription.
+  Décision du 17/12/2026 : les réserver à service_role, dont la clé ne vit que
+  dans les variables Vercel (SUPABASE_SERVICE_ROLE_KEY), jamais côté client.
+
+  Le repli sur anon garde le ping anti-pause vivant si la variable manque :
+  une base en pause coûte bien plus cher qu'un compteur illisible. Une fois
+  les droits anon retirés, ce repli verrait les RPC échouer et l'alerte
+  partirait, ce qui est le bon signal.
+*/
+const cleServeur = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
+const roleCle = process.env.SUPABASE_SERVICE_ROLE_KEY ? 'service_role' : 'anon';
+
 let supabase = null;
 try {
-  if (process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY) {
-    supabase = createClient(
-      process.env.SUPABASE_URL,
-      process.env.SUPABASE_ANON_KEY
-    );
+  if (process.env.SUPABASE_URL && cleServeur) {
+    supabase = createClient(process.env.SUPABASE_URL, cleServeur, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
   }
 } catch (e) {
   console.error('[keep-alive] createClient a échoué:', e.message);
@@ -237,7 +255,7 @@ export function composerRapportMensuel({ stats, mensuel, maintenant = new Date()
     : `<div style="background:#fff3cd;border-left:4px solid #e65100;padding:14px 18px;border-radius:4px;margin-bottom:24px;color:#663c00">
     <strong>⚠️ Compteurs illisibles</strong><br>
     La base répond, mais la fonction <code>beta_stats()</code> n'a rien renvoyé.
-    Vérifie qu'elle existe et que le rôle <code>anon</code> a le droit de l'exécuter :<br>
+    Vérifie qu'elle existe, que le rôle <code>service_role</code> a le droit de l'exécuter et que <code>SUPABASE_SERVICE_ROLE_KEY</code> est bien définie dans Vercel :<br>
     <span style="font-size:13px">SQL Editor → <code>select public.beta_stats();</code></span>
   </div>`;
 
@@ -283,7 +301,7 @@ export function composerRapportMensuel({ stats, mensuel, maintenant = new Date()
 export async function envoyerRapport(
   { sujet, html },
   cle,
-  { fetchImpl = fetch, cleApi = process.env.RESEND_API_KEY } = {}
+  { fetchImpl = fetch, cleApi = process.env.RESEND_API_KEY, libelle = 'rapport mensuel' } = {}
 ) {
   try {
     const reponse = await fetchImpl('https://api.resend.com/emails', {
@@ -303,17 +321,17 @@ export async function envoyerRapport(
     });
     const corps = await reponse.json().catch(() => ({}));
     if (reponse.ok) {
-      console.log('[keep-alive] rapport mensuel accepté par Resend, id', corps.id, 'clé', cle);
+      console.log(`[keep-alive] ${libelle} accepté par Resend, id`, corps.id, 'clé', cle);
       return 'envoye';
     }
     if (reponse.status === 409) {
-      console.log('[keep-alive] rapport mensuel déjà envoyé (', corps.name || 'doublon', '), rien de plus');
+      console.log(`[keep-alive] ${libelle} déjà envoyé (`, corps.name || 'doublon', '), rien de plus');
       return 'deja_envoye';
     }
-    console.error('[keep-alive] rapport mensuel NON envoyé:', reponse.status, JSON.stringify(corps));
+    console.error(`[keep-alive] ${libelle} NON envoyé:`, reponse.status, JSON.stringify(corps));
     return 'echec';
   } catch (e) {
-    console.error('[keep-alive] rapport mensuel impossible:', e.message);
+    console.error(`[keep-alive] ${libelle} impossible:`, e.message);
     return 'echec';
   }
 }
@@ -338,6 +356,176 @@ async function rapportMensuel(stats, forcer, maintenant) {
   await envoyerRapport(rapport, cleIdempotence(rapport.mois, forcer, maintenant));
 }
 
+/*
+  Bilan hebdomadaire des inscriptions par provenance.
+
+  Envoyé le lundi (jour UTC) à contact@, pour la semaine close du lundi au
+  dimanche à l'heure de Paris. Les comptes viennent de la fonction SQL
+  beta_provenance_hebdo() (définition dans supabase/migrations/), qui exclut
+  les inscriptions de test et regroupe les domaines d'origine en canaux.
+
+  Même règle que le rapport mensuel : appelé plusieurs fois le lundi, il ne
+  part qu'une fois grâce à la clé d'idempotence Resend, et le texte ne dépend
+  que de la semaine close, donc il est identique d'un appel à l'autre.
+  `?bilan=1` en envoie un à la demande, au plus un par heure.
+
+  Aucun chiffre ne transite par la réponse HTTP ni par le dépôt : seulement
+  par l'email.
+*/
+
+const ORDRE_CANAUX = [
+  'Moteurs de recherche', 'Assistants IA', 'Réseaux sociaux',
+  'Autres sites', 'Direct', 'Avant le suivi',
+];
+
+/* Le bilan part le lundi (jour UTC), ou à la demande. */
+export function bilanDu(maintenant, forcer) {
+  return Boolean(forcer) || maintenant.getUTCDay() === 1;
+}
+
+/* Une clé par semaine close ; une clé horaire pour le test à la demande. */
+export function cleBilan(debut, forcer, maintenant) {
+  if (!forcer) return `bilan-provenance/${debut}`;
+  return `bilan-provenance-test/${maintenant.toISOString().slice(0, 13)}`;
+}
+
+/* La source vient d'un paramètre d'URL du visiteur : déjà réduite à
+   [a-z0-9._:-] par submit-form, échappée quand même avant d'aller dans du HTML. */
+function echapper(texte) {
+  return String(texte).replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[c]);
+}
+
+/* « 2026-12-07 » devient « 7 déc. » */
+const MOIS_COURTS = [
+  'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin',
+  'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.',
+];
+function jourCourt(aaaaMmJj) {
+  const [a, m, j] = String(aaaaMmJj || '').split('-').map(Number);
+  if (!a || !(m >= 1 && m <= 12) || !j) return '?';
+  return `${j} ${MOIS_COURTS[m - 1]}`;
+}
+
+/* Compose le sujet et le corps, sans effet de bord. `bilan` est le JSON de
+   beta_provenance_hebdo(), ou null si la fonction a échoué. */
+export function composerBilanProvenance({ bilan, maintenant = new Date() }) {
+  const lisible = Boolean(bilan) && Array.isArray(bilan.lignes)
+    && typeof bilan.debut === 'string' && typeof bilan.fin === 'string';
+
+  if (!lisible) {
+    return {
+      sujet: '⚠️ Cards Trading : bilan hebdo des provenances illisible',
+      html: `
+<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px">
+  <h2 style="color:#e65100;margin:0 0 16px">⚠️ Bilan des provenances indisponible</h2>
+  <p style="font-size:15px;line-height:1.6;color:#333">
+    La base répond, mais la fonction <code>beta_provenance_hebdo()</code> n'a rien renvoyé.
+    Vérifie qu'elle existe, que le rôle <code>service_role</code> a le droit de l'exécuter et que <code>SUPABASE_SERVICE_ROLE_KEY</code> est bien définie dans Vercel :<br>
+    <span style="font-size:13px">SQL Editor → <code>select public.beta_provenance_hebdo();</code></span>
+  </p>
+</div>`,
+      debut: `indisponible-${jourParis(maintenant)}`,
+    };
+  }
+
+  /* Regroupement par canal, dans un ordre fixe pour que deux emails se lisent pareil. */
+  const canaux = new Map();
+  for (const l of bilan.lignes) {
+    const canal = ORDRE_CANAUX.includes(l.canal) ? l.canal : 'Autres sites';
+    if (!canaux.has(canal)) canaux.set(canal, { semaine: 0, precedente: 0, cumul: 0, sources: [] });
+    const c = canaux.get(canal);
+    c.semaine += Number(l.semaine) || 0;
+    c.precedente += Number(l.semaine_precedente) || 0;
+    c.cumul += Number(l.cumul) || 0;
+    c.sources.push(l);
+  }
+
+  let semaine = 0; let precedente = 0; let cumul = 0;
+  for (const c of canaux.values()) { semaine += c.semaine; precedente += c.precedente; cumul += c.cumul; }
+
+  const periode = `${jourCourt(bilan.debut)} au ${jourCourt(bilan.fin)}`;
+  const sujet = `📈 Cards Trading : ${semaine} inscription${semaine > 1 ? 's' : ''} du ${periode}`;
+
+  const cellule = 'padding:6px 8px;border-bottom:1px solid #eee;text-align:right';
+  const lignesHtml = ORDRE_CANAUX.filter((n) => canaux.has(n)).map((nom) => {
+    const c = canaux.get(nom);
+    const detail = c.sources
+      .filter((s) => nom !== 'Direct' && nom !== 'Avant le suivi')
+      .map((s) => `<tr style="color:#777;font-size:13px">
+      <td style="padding:4px 8px 4px 24px;border-bottom:1px solid #f4f4f4">${echapper(s.source)}</td>
+      <td style="${cellule};border-color:#f4f4f4">${Number(s.semaine) || 0}</td>
+      <td style="${cellule};border-color:#f4f4f4">${Number(s.semaine_precedente) || 0}</td>
+      <td style="${cellule};border-color:#f4f4f4">${Number(s.cumul) || 0}</td>
+    </tr>`).join('');
+    return `<tr style="font-weight:600;color:#333">
+      <td style="padding:6px 8px;border-bottom:1px solid #eee">${nom}</td>
+      <td style="${cellule};color:${c.semaine > 0 ? '#2997ff' : '#333'}">${c.semaine}</td>
+      <td style="${cellule}">${c.precedente}</td>
+      <td style="${cellule}">${c.cumul}</td>
+    </tr>${detail}`;
+  }).join('');
+
+  const html = `
+<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px">
+  <h2 style="color:#2997ff;margin:0 0 4px">📈 Inscriptions par provenance</h2>
+  <p style="color:#888;font-size:13px;margin:0 0 24px">Semaine du ${periode} (heure de Paris)</p>
+
+  <div style="display:flex;gap:12px;margin-bottom:24px">
+    <div style="flex:1;background:#f5f8ff;border-radius:8px;padding:16px;text-align:center">
+      <div style="font-size:32px;font-weight:700;color:#2997ff">${semaine}</div>
+      <div style="font-size:13px;color:#666">cette semaine</div>
+    </div>
+    <div style="flex:1;background:#f7f7f7;border-radius:8px;padding:16px;text-align:center">
+      <div style="font-size:32px;font-weight:700;color:#333">${precedente}</div>
+      <div style="font-size:13px;color:#666">semaine précédente</div>
+    </div>
+    <div style="flex:1;background:#f7f7f7;border-radius:8px;padding:16px;text-align:center">
+      <div style="font-size:32px;font-weight:700;color:#333">${cumul}</div>
+      <div style="font-size:13px;color:#666">au total</div>
+    </div>
+  </div>
+
+  <table style="width:100%;border-collapse:collapse;font-size:14px">
+    <thead><tr style="color:#888;font-size:12px;text-transform:uppercase">
+      <th style="text-align:left;padding:6px 8px;border-bottom:2px solid #ddd">Canal</th>
+      <th style="text-align:right;padding:6px 8px;border-bottom:2px solid #ddd">Semaine</th>
+      <th style="text-align:right;padding:6px 8px;border-bottom:2px solid #ddd">Préc.</th>
+      <th style="text-align:right;padding:6px 8px;border-bottom:2px solid #ddd">Cumul</th>
+    </tr></thead>
+    <tbody>${lignesHtml || '<tr><td colspan="4" style="padding:8px;color:#888">Aucune inscription.</td></tr>'}</tbody>
+  </table>
+
+  <p style="font-size:12px;color:#888;margin-top:24px;line-height:1.5">
+    Provenance = utm_source du lien, sinon le site d'où vient le visiteur, sinon « direct ».
+    « Avant le suivi » : inscriptions antérieures à la mesure de la provenance (août 2026).
+    Inscriptions de test exclues. Envoyé chaque lundi par /api/keep-alive.
+  </p>
+</div>`;
+
+  return { sujet, html, debut: bilan.debut };
+}
+
+async function bilanProvenance(forcer, maintenant) {
+  let bilan = null;
+  try {
+    const { data, error } = await supabase.rpc('beta_provenance_hebdo');
+    if (error) {
+      console.error('[keep-alive] bilan des provenances illisible:', JSON.stringify(error));
+    } else {
+      bilan = data;
+    }
+  } catch (e) {
+    console.error('[keep-alive] bilan des provenances impossible:', e.message);
+  }
+
+  const composition = composerBilanProvenance({ bilan, maintenant });
+  await envoyerRapport(composition, cleBilan(composition.debut, forcer, maintenant), {
+    libelle: 'bilan des provenances',
+  });
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -349,7 +537,7 @@ export default async function handler(req, res) {
 
   if (!supabase) {
     console.error('[keep-alive] ÉCHEC — configuration Supabase absente');
-    await alerter('Configuration Supabase absente', 'SUPABASE_URL ou SUPABASE_ANON_KEY manquante dans Vercel');
+    await alerter('Configuration Supabase absente', 'SUPABASE_URL, ou SUPABASE_SERVICE_ROLE_KEY et SUPABASE_ANON_KEY, manquantes dans Vercel');
     return res.status(500).json({ ok: false, reason: 'not_configured' });
   }
 
@@ -370,7 +558,7 @@ export default async function handler(req, res) {
     }
 
     console.log(
-      `[keep-alive] OK — beta_stats exécutée en ${Date.now() - t0}ms` +
+      `[keep-alive] OK — beta_stats exécutée en ${Date.now() - t0}ms (clé ${roleCle})` +
       (stats && typeof stats.total === 'number' ? ` (${stats.total} inscrits)` : '')
     );
 
@@ -382,6 +570,12 @@ export default async function handler(req, res) {
     if (rapportDu(maintenant, forcer)) {
       /* stats déjà chargées par le ping : pas de second aller-retour */
       await rapportMensuel(stats, forcer, maintenant);
+    }
+
+    /* Bilan hebdo des provenances le lundi (jour UTC), ou via ?bilan=1. */
+    const forcerBilan = req.query && req.query.bilan === '1';
+    if (bilanDu(maintenant, forcerBilan)) {
+      await bilanProvenance(forcerBilan, maintenant);
     }
 
     /* On ne renvoie pas le nombre d'inscrits : l'URL est publique. */
