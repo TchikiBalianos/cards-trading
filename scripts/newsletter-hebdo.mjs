@@ -6,7 +6,8 @@
  * délivré ne se rattrape pas. Julian relit dans le dashboard Resend et
  * clique envoyer lui-même.
  *
- * Contenu : les articles publiés dans les 7 derniers jours (frontmatter,
+ * Contenu : les articles mis en ligne depuis le dernier digest envoyé
+ * (entre 7 et 21 jours, voir scripts/lib/newsletter.mjs ; frontmatter,
  * aucune rédaction supplémentaire) + le podium de prix le plus récent
  * archivé par cote-hebdo (déjà passé par ses garde-fous à ce stade, dont un
  * contrôle d'ordre de grandeur contre TCGplayer, voir scripts/cote-hebdo.mjs).
@@ -25,6 +26,7 @@
  *
  *   node scripts/newsletter-hebdo.mjs            # crée le brouillon
  *   node scripts/newsletter-hebdo.mjs --dry-run  # affiche sans rien créer
+ *   NEWSLETTER_DEPUIS=2026-12-05 node ...        # fenêtre imposée (rattrapage)
  *
  * Variables requises : RESEND_API_KEY. Optionnelle : RESEND_SEGMENT_ID
  * (sinon résolu à l'exécution, comme dans api/submit-form.js).
@@ -33,14 +35,19 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { Resend } from 'resend';
+import { debutFenetre, dernierDigestEnvoye, dansLaFenetre, dateEffective, podiumRecent } from './lib/newsletter.mjs';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DOSSIER_BLOG = join(RACINE, 'src', 'content', 'blog');
-const FICHIER_PODIUMS = join(RACINE, 'data', 'cotes', 'podiums-hebdo.json');
+const FICHIERS_PODIUMS = [
+  join(RACINE, 'data', 'cotes', 'podiums-hebdo.json'),
+  /* One Piece, archivé à part depuis le 17 décembre 2026 (publie-cote.mjs). */
+  join(RACINE, 'data', 'cotes', 'podiums-one-piece.json'),
+];
 const SITE = 'https://cards-trading.com';
 const API_RESEND = 'https://api.resend.com';
-const SEPT_JOURS_MS = 7 * 24 * 60 * 60 * 1000;
 
 const SEC = process.argv.includes('--dry-run');
 
@@ -70,37 +77,73 @@ function lireFrontmatter(chemin) {
   return champs;
 }
 
-function articlesDeLaSemaine() {
+/*
+  Date de mise en ligne d'un article : premier commit où le fichier n'est
+  plus `draft: true`. Un article fusionné ou sorti de brouillon après sa
+  `pubDate` serait sinon sauté par le digest (décembre 2026, voir
+  scripts/lib/newsletter.mjs). Clone superficiel ou git absent : null,
+  on retombe sur `pubDate` (le workflow fait un checkout complet).
+*/
+let historiqueGit = null;
+function gitDisponible() {
+  if (historiqueGit !== null) return historiqueGit;
+  try {
+    const superficiel = execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: RACINE, encoding: 'utf8' }).trim();
+    historiqueGit = superficiel === 'false';
+    if (!historiqueGit) console.log('::warning::Clone git superficiel : dates de mise en ligne inconnues, repli sur pubDate.');
+  } catch {
+    historiqueGit = false;
+  }
+  return historiqueGit;
+}
+
+function dateMiseEnLigne(fichier) {
+  if (!gitDisponible()) return null;
+  const chemin = `src/content/blog/${fichier}`;
+  try {
+    const commits = execFileSync('git', ['log', '--reverse', '--format=%H %cI', '--', chemin], { cwd: RACINE, encoding: 'utf8' })
+      .trim().split('\n').filter(Boolean);
+    for (const ligne of commits) {
+      const [hash, date] = ligne.split(' ');
+      let contenu;
+      try {
+        contenu = execFileSync('git', ['show', `${hash}:${chemin}`], { cwd: RACINE, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+      } catch {
+        continue;
+      }
+      const fm = contenu.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] || '';
+      if (!/^draft:\s*["']?true["']?\s*$/m.test(fm)) return new Date(date).getTime();
+    }
+  } catch {
+    /* git indisponible : repli sur pubDate. */
+  }
+  return null;
+}
+
+function articlesDeLaSemaine(debut) {
   const maintenant = Date.now();
   return readdirSync(DOSSIER_BLOG)
     .filter((f) => /\.mdx?$/.test(f))
-    .map((f) => ({ slug: f.replace(/\.mdx?$/, ''), fm: lireFrontmatter(join(DOSSIER_BLOG, f)) }))
+    .map((f) => ({ slug: f.replace(/\.mdx?$/, ''), fichier: f, fm: lireFrontmatter(join(DOSSIER_BLOG, f)) }))
     .filter((a) => a.fm && a.fm.draft !== 'true' && a.fm.title)
-    .filter((a) => {
-      const pub = new Date(a.fm.pubDate).getTime();
-      return pub <= maintenant && maintenant - pub <= SEPT_JOURS_MS;
-    })
-    .sort((a, b) => new Date(a.fm.pubDate) - new Date(b.fm.pubDate));
+    /* Filtre grossier avant git : rien de plus vieux que 6 mois. */
+    .filter((a) => maintenant - new Date(a.fm.pubDate).getTime() <= 180 * 86400000)
+    .map((a) => ({ ...a, miseEnLigne: dateMiseEnLigne(a.fichier) }))
+    .filter((a) => dansLaFenetre({ pubDate: a.fm.pubDate, miseEnLigne: a.miseEnLigne }, debut, maintenant))
+    .sort((a, b) => dateEffective(a.fm.pubDate, a.miseEnLigne) - dateEffective(b.fm.pubDate, b.miseEnLigne));
 }
 
 /* ── 2. Podium de la semaine ───────────────────────────── */
 
 function podiumDeLaSemaine() {
-  if (!existsSync(FICHIER_PODIUMS)) return null;
-  let historique;
-  try {
-    historique = JSON.parse(readFileSync(FICHIER_PODIUMS, 'utf8'));
-  } catch {
-    return null;
-  }
-  if (!Array.isArray(historique) || historique.length === 0) return null;
-  const dernier = historique[historique.length - 1];
-  const ageJours = (Date.now() - new Date(dernier.date).getTime()) / 86400000;
-  /* Plus vieux qu'une semaine : cote-hebdo a probablement raté son
-     passage. Mieux vaut omettre la section que republier une donnée
-     périmée sous une étiquette « de la semaine ». */
-  if (ageJours > 7) return null;
-  return dernier;
+  const historiques = FICHIERS_PODIUMS.filter(existsSync).map((f) => {
+    try {
+      return JSON.parse(readFileSync(f, 'utf8'));
+    } catch {
+      return null;
+    }
+  });
+  return podiumRecent(historiques);
 }
 
 const euros = (n) => n.toFixed(2).replace('.', ',') + ' €';
@@ -111,8 +154,9 @@ const euros = (n) => n.toFixed(2).replace('.', ',') + ' €';
    la semaine ENTIÈRE jusqu'à aujourd'hui. Calculée une seule fois et
    partagée entre l'objet et le corps pour qu'ils ne puissent pas
    diverger. */
+let DEBUT_FENETRE = debutFenetre(null);
 function periodeSemaine() {
-  const debut = new Date(Date.now() - SEPT_JOURS_MS);
+  const debut = new Date(DEBUT_FENETRE);
   const fin = new Date();
   return `${debut.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} au ${fin.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}`;
 }
@@ -188,11 +232,13 @@ function ligneCarte(c) {
 
 function sectionPrix(podiumEntry) {
   if (!podiumEntry || !podiumEntry.podium?.length) return '';
-  const titreMarche = podiumEntry.marche === 'jp' ? 'cartes japonaises' : 'cartes françaises';
+  const titreMarche =
+    podiumEntry.marche === 'op' ? 'One Piece Card Game'
+      : podiumEntry.marche === 'jp' ? 'Pokémon, cartes japonaises' : 'Pokémon, cartes françaises';
   return `
         <tr>
           <td style="padding:32px 28px 4px; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; letter-spacing:0.08em; text-transform:uppercase; color:#6b93c4;">
-            Les hausses de la semaine (Pokémon, ${echapper(titreMarche)})
+            Les hausses de la semaine (${echapper(titreMarche)})
           </td>
         </tr>
         <tr>
@@ -224,6 +270,11 @@ function dateLongue(iso) {
 }
 
 function mentionPrix(podiumEntry) {
+  /* One Piece : historique de 13 jours (optcgapi), converti en euros à la
+     source, même mention que le post du jeudi (publie-cote.mjs). */
+  if (podiumEntry.marche === 'op') {
+    return `Évolution de la cote sur 13 jours, relevée le ${dateLongue(podiumEntry.date)} et convertie en euros.`;
+  }
   return `Écart entre la cote Cardmarket relevée le ${dateLongue(podiumEntry.date)} et la moyenne des ventes sur 30 jours affichée par Cardmarket.`;
 }
 
@@ -252,7 +303,7 @@ function composerHtml(articles, podiumEntry) {
     <td align="center" style="background-color:#1a6dc4; background-image:linear-gradient(135deg,#2997ff,#1a6dc4); padding:32px 24px;" bgcolor="#1a6dc4">
       <table role="presentation" cellpadding="0" cellspacing="0" border="0">
         <tr><td align="center" style="font-family:Arial,Helvetica,sans-serif; font-size:22px; line-height:1.3; font-weight:bold; color:#ffffff;">Le récap de la semaine</td></tr>
-        <tr><td align="center" style="font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:1.5; color:#e6f1ff; padding-top:8px;">Semaine du ${echapper(periode)}</td></tr>
+        <tr><td align="center" style="font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:1.5; color:#e6f1ff; padding-top:8px;">Du ${echapper(periode)}</td></tr>
       </table>
     </td>
   </tr>
@@ -366,13 +417,17 @@ async function segmentDiffusion() {
    toute façon de supprimer un broadcast déjà parti. */
 const PREFIXE_NOM = 'Digest hebdo — ';
 
-async function brouillonsPrecedents() {
+async function listeBroadcasts() {
   const r = await fetch(`${API_RESEND}/broadcasts?limit=50`, {
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
   });
   const j = await r.json().catch(() => null);
   if (!r.ok || !j) throw new Error(`liste des broadcasts introuvable : HTTP ${r.status} — ${JSON.stringify(j)}`);
-  return (j.data || []).filter((b) => b.status === 'draft' && b.name?.startsWith(PREFIXE_NOM));
+  return j.data || [];
+}
+
+async function brouillonsPrecedents() {
+  return (await listeBroadcasts()).filter((b) => b.status === 'draft' && b.name?.startsWith(PREFIXE_NOM));
 }
 
 async function supprimerBrouillon(id) {
@@ -413,7 +468,24 @@ async function creerBrouillon({ segmentId, sujet, html, texte, previewText }) {
 
 /* ── Exécution ─────────────────────────────────────────── */
 
-const articles = articlesDeLaSemaine();
+/* Début de la fenêtre : création du dernier digest envoyé (bornée entre
+   7 et 21 jours). Sans clé (dry-run local) : 7 jours. */
+if (process.env.NEWSLETTER_DEPUIS) {
+  /* Rattrapage manuel (workflow_dispatch, champ « depuis ») : date de
+     début imposée, sans borne, pour reprendre après une panne. */
+  DEBUT_FENETRE = Date.parse(process.env.NEWSLETTER_DEPUIS);
+  if (!Number.isFinite(DEBUT_FENETRE)) {
+    console.error(`::error::NEWSLETTER_DEPUIS illisible : ${process.env.NEWSLETTER_DEPUIS}`);
+    process.exit(1);
+  }
+  console.log(`Fenêtre imposée depuis le ${new Date(DEBUT_FENETRE).toISOString()}.`);
+} else if (process.env.RESEND_API_KEY) {
+  const dernier = dernierDigestEnvoye(await listeBroadcasts(), PREFIXE_NOM);
+  DEBUT_FENETRE = debutFenetre(dernier);
+  console.log(`Dernier digest envoyé : ${dernier ? new Date(dernier).toISOString() : 'inconnu'}. Fenêtre depuis le ${new Date(DEBUT_FENETRE).toISOString()}.`);
+}
+
+const articles = articlesDeLaSemaine(DEBUT_FENETRE);
 const podiumEntry = podiumDeLaSemaine();
 
 /*
@@ -434,13 +506,13 @@ if (sansReference.length) {
 }
 
 if (articles.length === 0 && !podiumEntry) {
-  console.log('Rien à digérer cette semaine (aucun article récent, aucun podium récent). Aucun brouillon créé.');
+  console.log('::warning::Rien à digérer cette semaine (aucun article mis en ligne depuis le dernier digest, aucun podium de moins de 7 jours). Aucun brouillon créé.');
   process.exit(0);
 }
 
 console.log(`${articles.length} article(s) de la semaine, podium ${podiumEntry ? `présent (${podiumEntry.podium.length} carte(s), marché ${podiumEntry.marche})` : 'absent'}.`);
 
-const sujet = `Le récap Cards Trading : semaine du ${periodeSemaine()}`;
+const sujet = `Le récap Cards Trading : du ${periodeSemaine()}`;
 const previewText = articles[0]?.fm.title || 'Les nouveautés de la semaine sur Cards Trading';
 const html = composerHtml(articles, podiumEntry);
 const texte = composerTexte(articles, podiumEntry);
