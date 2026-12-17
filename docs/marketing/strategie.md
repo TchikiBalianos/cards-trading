@@ -215,6 +215,8 @@ Une ligne par décision, datée, avec le chantier. Le plus récent en haut.
 - 2026-12-17 · B · Décisions de Julian sur le guide de style : les visuels génériques de produits TCG
   (packshots, visuels d'annonce) sont admis, repris à leur source et crédités, jamais capturés sur le post d'un
   autre compte (licence `produit` du vivier) ; aucune posture anti-revendeurs, « scalper » banni des posts.
+- 2026-12-17 · B · GIPHY admis par Julian pour les gifs de réaction sur X et Facebook (pas de société ni de chiffre
+  d'affaires) ; règles dans `data/visuels/gifs.json`. Tenor reste exclu.
 - 2026-12-16 · B · Feu vert permanent de Julian : pour la com (posts, réseaux, blog, landing, système de
   publication), Claude fusionne lui-même ses PR et le tient au courant. Cap fixé : un pipeline de com autonome,
   piloté par un agent orchestrateur qui s'améliore seul ; Julian valide les plans pendant la construction.
