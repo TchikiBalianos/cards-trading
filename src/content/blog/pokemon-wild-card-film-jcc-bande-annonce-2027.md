@@ -6,7 +6,7 @@ category: "pokemon"
 tags: ["pokemon", "wild-card", "film", "mimiqui", "jcc-pokemon"]
 author: "Cards Trading"
 heroImage: "/assets/img/logo-pokemon.png"
-draft: true
+draft: false
 ---
 
 <!-- sommaire -->
