@@ -75,9 +75,17 @@ assistants IA, réseaux sociaux, autres sites, direct, avant le suivi) et par do
 à la semaine d'avant, plus le cumul. Ajouté le 17 décembre 2026.
 
 Les comptes viennent de la fonction SQL `beta_provenance_hebdo()` (`supabase/migrations/`), qui exclut
-les inscriptions de test (`@example.com`, nom `TEST`, source `verif-manuelle`). Elle est exécutable par
-`anon`, comme `beta_stats()`, car le serveur n'a que la clé anon : elle ne renvoie que des comptes
-agrégés par domaine, jamais une ligne.
+les inscriptions de test (`@example.com`, nom `TEST`, source `verif-manuelle`).
+
+### Clé service_role : les compteurs ne sont plus lisibles avec la clé anon
+
+Depuis le 17 décembre 2026, `/api/keep-alive` se connecte avec `SUPABASE_SERVICE_ROLE_KEY` (variable
+Vercel, jamais côté client) et retombe sur `SUPABASE_ANON_KEY` si elle manque. Les trois fonctions de
+comptage (`beta_stats`, `beta_stats_mois_precedent`, `beta_provenance_hebdo`) sont SECURITY DEFINER :
+exécutables par `anon`, elles livraient les chiffres d'inscription à quiconque avait la clé anon.
+`stats_reservees_service_role.sql` les réserve à `service_role`. Ordre à respecter : variable Vercel,
+déploiement, log « clé service_role » ou `?bilan=1` reçu, et seulement ensuite la révocation, sinon le
+ping anti-pause échoue. `submit-form` garde la clé anon (INSERT seul).
 
 Même mécanique d'idempotence que le rapport mensuel : clé `bilan-provenance/<lundi de la semaine close>`,
 texte qui ne dépend que de la semaine close. Test à la demande : `GET /api/keep-alive?bilan=1`, au plus

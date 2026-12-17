@@ -28,13 +28,29 @@ import { Resend } from 'resend';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+/*
+  Clé utilisée : service_role si elle est configurée, sinon anon.
+
+  Les fonctions de comptage (beta_stats, beta_stats_mois_precedent,
+  beta_provenance_hebdo) sont SECURITY DEFINER. Tant qu'anon peut les
+  exécuter, n'importe qui muni de la clé anon lit les chiffres d'inscription.
+  Décision du 17/12/2026 : les réserver à service_role, dont la clé ne vit que
+  dans les variables Vercel (SUPABASE_SERVICE_ROLE_KEY), jamais côté client.
+
+  Le repli sur anon garde le ping anti-pause vivant si la variable manque :
+  une base en pause coûte bien plus cher qu'un compteur illisible. Une fois
+  les droits anon retirés, ce repli verrait les RPC échouer et l'alerte
+  partirait, ce qui est le bon signal.
+*/
+const cleServeur = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
+const roleCle = process.env.SUPABASE_SERVICE_ROLE_KEY ? 'service_role' : 'anon';
+
 let supabase = null;
 try {
-  if (process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY) {
-    supabase = createClient(
-      process.env.SUPABASE_URL,
-      process.env.SUPABASE_ANON_KEY
-    );
+  if (process.env.SUPABASE_URL && cleServeur) {
+    supabase = createClient(process.env.SUPABASE_URL, cleServeur, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
   }
 } catch (e) {
   console.error('[keep-alive] createClient a échoué:', e.message);
@@ -239,7 +255,7 @@ export function composerRapportMensuel({ stats, mensuel, maintenant = new Date()
     : `<div style="background:#fff3cd;border-left:4px solid #e65100;padding:14px 18px;border-radius:4px;margin-bottom:24px;color:#663c00">
     <strong>⚠️ Compteurs illisibles</strong><br>
     La base répond, mais la fonction <code>beta_stats()</code> n'a rien renvoyé.
-    Vérifie qu'elle existe et que le rôle <code>anon</code> a le droit de l'exécuter :<br>
+    Vérifie qu'elle existe, que le rôle <code>service_role</code> a le droit de l'exécuter et que <code>SUPABASE_SERVICE_ROLE_KEY</code> est bien définie dans Vercel :<br>
     <span style="font-size:13px">SQL Editor → <code>select public.beta_stats();</code></span>
   </div>`;
 
@@ -406,7 +422,7 @@ export function composerBilanProvenance({ bilan, maintenant = new Date() }) {
   <h2 style="color:#e65100;margin:0 0 16px">⚠️ Bilan des provenances indisponible</h2>
   <p style="font-size:15px;line-height:1.6;color:#333">
     La base répond, mais la fonction <code>beta_provenance_hebdo()</code> n'a rien renvoyé.
-    Vérifie qu'elle existe et que le rôle <code>anon</code> a le droit de l'exécuter :<br>
+    Vérifie qu'elle existe, que le rôle <code>service_role</code> a le droit de l'exécuter et que <code>SUPABASE_SERVICE_ROLE_KEY</code> est bien définie dans Vercel :<br>
     <span style="font-size:13px">SQL Editor → <code>select public.beta_provenance_hebdo();</code></span>
   </p>
 </div>`,
@@ -521,7 +537,7 @@ export default async function handler(req, res) {
 
   if (!supabase) {
     console.error('[keep-alive] ÉCHEC — configuration Supabase absente');
-    await alerter('Configuration Supabase absente', 'SUPABASE_URL ou SUPABASE_ANON_KEY manquante dans Vercel');
+    await alerter('Configuration Supabase absente', 'SUPABASE_URL, ou SUPABASE_SERVICE_ROLE_KEY et SUPABASE_ANON_KEY, manquantes dans Vercel');
     return res.status(500).json({ ok: false, reason: 'not_configured' });
   }
 
@@ -542,7 +558,7 @@ export default async function handler(req, res) {
     }
 
     console.log(
-      `[keep-alive] OK — beta_stats exécutée en ${Date.now() - t0}ms` +
+      `[keep-alive] OK — beta_stats exécutée en ${Date.now() - t0}ms (clé ${roleCle})` +
       (stats && typeof stats.total === 'number' ? ` (${stats.total} inscrits)` : '')
     );
 

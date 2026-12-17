@@ -10,9 +10,9 @@
 --    "lignes": [{"canal": "Moteurs de recherche", "source": "exemple-moteur.test",
 --                "semaine": 3, "semaine_precedente": 1, "cumul": 9}, ...]}
 --
--- SECURITY DEFINER et exécutable par anon, comme beta_stats() : le serveur
--- Vercel n'a que la clé anon. Elle ne renvoie que des comptes agrégés par
--- domaine d'origine, jamais une ligne ni une donnée personnelle.
+-- SECURITY DEFINER. Accordée d'abord à anon comme beta_stats(), puis réservée
+-- à service_role par stats_reservees_service_role.sql. Elle ne renvoie que des
+-- comptes agrégés par domaine d'origine, jamais une ligne ni une donnée personnelle.
 --
 -- Fonction SÉPARÉE de beta_stats(), qui sert au ping anti-pause : on n'y touche pas.
 --
