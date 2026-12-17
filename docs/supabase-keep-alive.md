@@ -66,3 +66,19 @@ Test à la demande : `GET /api/keep-alive?rapport=1` envoie un rapport, au plus 
 
 Le « total » du rapport compte **toutes les soumissions** du formulaire, doublons et tests
 compris : ce n'est pas le nombre de personnes inscrites.
+
+### Bilan hebdo des inscriptions par provenance
+
+Chaque lundi (jour UTC), `/api/keep-alive` envoie aussi à `contact@cards-trading.com` le bilan de la
+semaine close (lundi au dimanche, heure de Paris) : inscriptions par canal (moteurs de recherche,
+assistants IA, réseaux sociaux, autres sites, direct, avant le suivi) et par domaine d'origine, comparées
+à la semaine d'avant, plus le cumul. Ajouté le 17 décembre 2026.
+
+Les comptes viennent de la fonction SQL `beta_provenance_hebdo()` (`supabase/migrations/`), qui exclut
+les inscriptions de test (`@example.com`, nom `TEST`, source `verif-manuelle`). Elle est exécutable par
+`anon`, comme `beta_stats()`, car le serveur n'a que la clé anon : elle ne renvoie que des comptes
+agrégés par domaine, jamais une ligne.
+
+Même mécanique d'idempotence que le rapport mensuel : clé `bilan-provenance/<lundi de la semaine close>`,
+texte qui ne dépend que de la semaine close. Test à la demande : `GET /api/keep-alive?bilan=1`, au plus
+un par heure. Tests hors réseau : `node --test scripts/lib/bilan-provenance.test.mjs`.
