@@ -265,3 +265,21 @@ branche.
 Fichier de configuration généré par Claude Code pour ce poste, qui décrit le dépôt avec des
 affirmations fausses (« aucun remote », « visibilité non vérifiée »). Pas un actif du projet :
 ignoré via `.git/info/exclude`, sans rien changer au dépôt partagé.
+
+## ✅ Newsletter : digest vide du 12 décembre, corrigé le 17 décembre 2026
+
+Le digest du samedi 12 décembre n'a rien créé (« aucun article récent, aucun podium récent »)
+alors que deux articles étaient sortis depuis le dernier digest et qu'un top One Piece avait été
+publié le jeudi. Trois causes :
+
+- **Fenêtre calée sur `pubDate`.** Poings Fluides (pubDate 1er décembre, en ligne le 6 après la
+  correction de sa FAQ) et FB12 Reach the God (pubDate 5 décembre, fusionné le 9) n'étaient pas
+  en ligne le samedi 5 et avaient plus de 7 jours le samedi 12 : aucun abonné ne les a reçus.
+  La fenêtre se compte désormais sur la date de **mise en ligne** (premier commit sans
+  `draft: true`, d'où `fetch-depth: 0` dans le workflow) et part du **dernier digest envoyé**,
+  bornée entre 7 et 21 jours (`scripts/lib/newsletter.mjs`, testé).
+- **Podium One Piece jamais archivé.** Un jeudi One Piece laissait le samedi sans tendances.
+  Archivé à part dans `data/cotes/podiums-one-piece.json` (pas dans `podiums-hebdo.json`, qui
+  alimente les pages `/cotes/` Pokémon et les garde-fous Pokémon).
+- **Brouillons jamais envoyés.** Depuis octobre, 6 brouillons sur 10 ont été remplacés sans
+  partir. Rattrapage possible : `workflow_dispatch` avec le champ `depuis` (AAAA-MM-JJ).

@@ -88,9 +88,9 @@ if (PHASE !== 'publier' && !SEC) {
   } catch {
     /* Fichier absent ou illisible : premier passage, on continue. */
   }
-  /* Le marché One Piece n'est pas archivé (la newsletter le présenterait
-     comme Pokémon) : sa vignette du jour, committée avant toute
-     publication, est la seule trace qu'un top est déjà parti. Depuis le
+  /* Le marché One Piece est archivé à part (podiums-one-piece.json, non
+     lu ici) : sa vignette du jour, committée avant toute publication,
+     est la trace commune qu'un top est déjà parti. Depuis le
      repli d'un marché sur l'autre (13 octobre 2026), un jeudi Pokémon peut
      publier du One Piece. */
   let vignettes = [];
@@ -576,11 +576,20 @@ if (SEC) {
   Placé APRÈS le dry-run (on ne veut pas polluer l'historique d'un essai)
   et indépendamment du succès Discord/Buffer : le digest du samedi doit
   pouvoir afficher les tendances même si les réseaux sociaux ont eu un
-  raté ce jeudi-là. Uniquement le marché EUR — 'op' (One Piece, dollars)
-  est hors de ce que lit la newsletter.
+  raté ce jeudi-là.
+
+  One Piece a son PROPRE fichier (podiums-one-piece.json) depuis le
+  17 décembre 2026. Avant, il n'était pas archivé du tout : un jeudi One
+  Piece laissait le digest du samedi sans tendances, et celui du
+  12 décembre 2026 n'a rien créé du tout (« aucun podium récent »). Pas
+  dans podiums-hebdo.json : ce fichier alimente les pages /cotes/ Pokémon
+  du blog (src/lib/cotes.js), le garde-fou anti-doublon ci-dessus et la
+  détection de cote figée de cote-hebdo.mjs, tous propres à Pokémon.
 */
-if (MARCHE !== 'op') {
-  const FICHIER_PODIUMS = join(RACINE, 'data', 'cotes', 'podiums-hebdo.json');
+{
+  const FICHIER_PODIUMS = join(
+    RACINE, 'data', 'cotes', MARCHE === 'op' ? 'podiums-one-piece.json' : 'podiums-hebdo.json',
+  );
   let historique = [];
   try {
     historique = JSON.parse(readFileSync(FICHIER_PODIUMS, 'utf8'));

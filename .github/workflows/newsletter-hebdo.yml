@@ -17,6 +17,11 @@ on:
     # 11:37 UTC = 13:37 à Paris en été.
     - cron: '37 11 * * 6'
   workflow_dispatch:
+    inputs:
+      depuis:
+        description: "Rattrapage : inclure les articles mis en ligne depuis cette date (AAAA-MM-JJ). Vide = depuis le dernier digest envoyé."
+        required: false
+        default: ''
 
 jobs:
   digest:
@@ -26,6 +31,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Historique complet : la date de MISE EN LIGNE d'un article se lit
+          # dans git (premier commit sans `draft: true`). En clone superficiel
+          # le script retombe sur `pubDate` et rate les articles fusionnés en
+          # retard, comme ceux de décembre 2026.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -36,4 +47,5 @@ jobs:
       - name: Créer le brouillon
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          NEWSLETTER_DEPUIS: ${{ inputs.depuis }}
         run: node scripts/newsletter-hebdo.mjs
