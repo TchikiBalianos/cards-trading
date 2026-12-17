@@ -61,3 +61,24 @@ test('podium : rien si tout a plus de 7 jours', () => {
   const pokemon = [{ date: '2026-12-04', marche: 'jp', podium: [{ id: 'a' }] }];
   assert.equal(podiumRecent([pokemon, null], SAMEDI_19), null);
 });
+
+test('envoi programmé : dimanche 10 h à Paris (heure d’hiver)', async () => {
+  const { dimancheDixHeuresParis } = await import('./newsletter.mjs');
+  assert.equal(new Date(dimancheDixHeuresParis(SAMEDI_19)).toISOString(), '2026-12-20T09:00:00.000Z');
+});
+
+test('envoi programmé : dimanche 10 h à Paris (heure d’été)', async () => {
+  const { dimancheDixHeuresParis } = await import('./newsletter.mjs');
+  assert.equal(new Date(dimancheDixHeuresParis(Date.parse('2027-06-12T11:37:00Z'))).toISOString(), '2027-06-13T08:00:00.000Z');
+});
+
+test('envoi programmé : run retardé au dimanche matin, 4 h de délai gardées', async () => {
+  const { dimancheDixHeuresParis } = await import('./newsletter.mjs');
+  const dimanche730 = Date.parse('2026-12-13T06:30:00Z');
+  assert.equal(dimancheDixHeuresParis(dimanche730), dimanche730 + 4 * 3600 * 1000);
+});
+
+test('envoi programmé : run après 10 h le dimanche, dimanche suivant', async () => {
+  const { dimancheDixHeuresParis } = await import('./newsletter.mjs');
+  assert.equal(new Date(dimancheDixHeuresParis(Date.parse('2026-12-20T12:00:00Z'))).toISOString(), '2026-12-27T09:00:00.000Z');
+});

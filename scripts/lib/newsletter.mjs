@@ -93,3 +93,37 @@ export function podiumRecent(historiques, maintenant = Date.now()) {
   }
   return choisi;
 }
+
+/*
+  Envoi programmé (décision de Julian du 17 décembre 2026) : le digest du
+  samedi part le DIMANCHE À 10 H, heure de Paris, et reste annulable
+  jusque-là depuis le dashboard Resend. Si le run du samedi est retardé
+  au point de laisser moins de 4 h avant 10 h dimanche (GitHub a déjà
+  lancé le cron un dimanche à 4 h 14 de Paris), on garde 4 h de délai.
+*/
+export const DELAI_MIN_MS = 4 * 60 * 60 * 1000;
+
+function heureParis(t) {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', weekday: 'short', hour12: false,
+    }).formatToParts(new Date(t)).map((x) => [x.type, x.value]),
+  );
+  return { annee: +p.year, mois: +p.month, jour: +p.day, heure: +p.hour % 24, minute: +p.minute, jourSemaine: p.weekday };
+}
+
+export function dimancheDixHeuresParis(maintenant = Date.now()) {
+  for (let i = 0; i <= 7; i++) {
+    const { annee, mois, jour, jourSemaine } = heureParis(maintenant + i * JOUR_MS);
+    if (jourSemaine !== 'Sun') continue;
+    /* Heure d'hiver (UTC+1) ou d'été (UTC+2) : on garde celle qui tombe
+       à 10 h à Paris. */
+    for (const decalage of [1, 2]) {
+      const t = Date.UTC(annee, mois - 1, jour, 10 - decalage);
+      const h = heureParis(t);
+      if (h.heure === 10 && h.minute === 0 && t > maintenant) return Math.max(t, maintenant + DELAI_MIN_MS);
+    }
+  }
+  return maintenant + DELAI_MIN_MS;
+}

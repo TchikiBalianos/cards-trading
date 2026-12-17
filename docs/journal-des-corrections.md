@@ -283,3 +283,9 @@ publié le jeudi. Trois causes :
   alimente les pages `/cotes/` Pokémon et les garde-fous Pokémon).
 - **Brouillons jamais envoyés.** Depuis octobre, 6 brouillons sur 10 ont été remplacés sans
   partir. Rattrapage possible : `workflow_dispatch` avec le champ `depuis` (AAAA-MM-JJ).
+
+**Suite, même jour : envoi programmé.** Sur décision de Julian, le cron du samedi ne laisse plus
+un brouillon mais **programme** le digest pour dimanche 10 h (Paris), au moins 4 h après la
+création ; « Cancel » dans le dashboard Resend le ramène en brouillon. Un digest programmé non
+parti est annulé puis remplacé par le suivant (pas de double envoi). Lancement manuel : champ
+`envoi` (`brouillon` par défaut, `programme`).
