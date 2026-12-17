@@ -21,10 +21,23 @@ node scripts/prochain-article.mjs 8   # les 8 prochaines semaines
 > l'alternance. **Ne jamais la modifier** : tout le calendrier, passé comme
 > futur, se décalerait.
 
-Deux tâches planifiées rédigent ces articles automatiquement
-(`blog-cards-trading-article-hebdo` et `-secondaire`). Elles écrivent
-toujours `draft: true` et poussent sur une **branche dédiée**, jamais sur
-`main` : la relecture et la fusion restent manuelles.
+Depuis le 17 décembre 2026, une **tâche planifiée cloud** du projet Claude
+(« Blog Cards-Trading : article du mardi et du vendredi », 6 h 41 à Paris)
+rédige ces articles. Elle écrit `draft: true` sur une **branche dédiée**
+`blog/<slug>`, jamais sur `main`, passe les contrôles de publication, puis
+fusionne elle-même sa pull request (feu vert permanent de Julian du
+16 décembre 2026 pour la com), lance `publie-articles` par
+`workflow_dispatch` et supprime la branche une fois l'article publié. Un
+contrôle qui échoue laisse une pull request « [à relire] » non fusionnée.
+
+> **Pourquoi.** Les deux anciennes tâches de l'app Claude Desktop
+> (`blog-cards-trading-article-hebdo` et `-secondaire`) ne tournaient que
+> si le PC était allumé, app ouverte. Aucune n'a rien produit les 8, 11 et
+> 15 décembre 2026 : aucun article entre le 9 et le 17 décembre, sans
+> aucune alerte, puisque rien n'avait échoué. Et les crons GitHub de ce
+> dépôt partaient alors avec 10 à 20 heures de retard (`annonce-discord`
+> du mardi 15 lancé le 16 à 04:18 UTC) : attendre le cron de
+> `publie-articles` aurait sorti chaque article le soir ou la nuit.
 
 Le schéma du frontmatter (`src/content.config.ts`) est strict : une
 catégorie hors de l'énumération casse le build.
