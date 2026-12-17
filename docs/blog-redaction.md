@@ -100,6 +100,14 @@ source, et un message de commit qui affirme un fait sans URL ne prouve rien.
 La fusionner sans revérifier le fait lui-même est ce qui a mis la fausse
 date en ligne.
 
+### Revendeurs : neutres, ce sont nos futurs vendeurs
+
+Décision de Julian, 17 décembre 2026 : aucune posture anti-scalpers. Une marketplace a
+besoin des revendeurs en volume, pour le choix comme pour des prix concurrentiels. Pas de
+moquerie ni de stigmatisation ; « scalper » n'est pas notre mot (signalé en point de
+vigilance par `ecartsDePosture`). Une mesure d'éditeur contre la revente se décrit comme un
+fait, avec ses prix et ses dates, sans prendre parti.
+
 ### Chiffres et prix dans les articles : jamais inventés
 
 Règle de Julian, 22 septembre 2026 : **il est interdit d'inventer un chiffre ou un

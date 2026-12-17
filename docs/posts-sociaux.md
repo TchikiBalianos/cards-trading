@@ -70,11 +70,20 @@ numérotées, aux abréviations ni aux citations.
 
 **Vivier de photos** (`data/visuels/vivier.json`, 22 octobre 2026) : le catalogue des photos
 réutilisables pour un visuel `photo`, avec auteur, licence, page source et sujets. Le dépôt
-étant public, il ne garde que des liens. Trois licences admises, contrôlées par
+étant public, il ne garde que des liens. Quatre licences admises, contrôlées par
 `vivier.test.mjs` : `unsplash`, `propre` (photo de Cards-Trading servie sous
-`public/assets/social/photos/`, sans visage ni donnée personnelle) et `autorisation` (photo
-de la communauté, avec le lien de l'accord écrit dans `preuve`). Les visuels officiels des
-éditeurs n'y entrent pas : leurs kits presse sont réservés à un usage éditorial.
+`public/assets/social/photos/`, sans visage ni donnée personnelle), `autorisation` (photo
+de la communauté, avec le lien de l'accord écrit dans `preuve`) et, depuis le 17 décembre
+2026 (décision de Julian), `produit` : le packshot ou le visuel d'annonce d'un produit TCG
+(ETB, display, coffret, booster), repris **à sa source** (site de l'éditeur, kit presse, fiche
+produit d'un revendeur, lien dans `page`), nommé dans `produit`, crédité à l'éditeur et sans
+retouche. Jamais la capture du post d'un autre compte : `verifierSpec` refuse toute image
+hébergée par un réseau social. Les photos, montages et gabarits des autres comptes restent exclus.
+
+**Posture envers les revendeurs** (17 décembre 2026, décision de Julian) : une marketplace a
+besoin des revendeurs en volume, ce sont nos futurs vendeurs. Ni moquerie ni stigmatisation ;
+on montre des faits et des prix sans prendre parti. `valider` refuse « scalper » et ses
+variantes (`ecartsDePosture`, `scripts/lib/lexique.mjs`).
 
 **Piliers d'appoint** (22 octobre 2026) : `calendrier`, `guide`, `duel` et `retro`, hors de
 la grille de `planEditorial`, pour un post en plus un jour de relais (heure décalée, X

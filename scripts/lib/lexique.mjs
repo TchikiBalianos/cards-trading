@@ -11,6 +11,16 @@ const LEXIQUE_RARETES = [
   [/illustration\s+rare/i, 'AR (une étoile dorée)'],
 ];
 
+/* Posture envers les revendeurs (Julian, 17/12/2026) : une marketplace a besoin
+   des revendeurs en volume, pour le choix comme pour des prix concurrentiels ;
+   ce sont nos futurs vendeurs. Ni moquerie ni stigmatisation : « scalper »
+   n'est pas notre mot, on montre des faits et des prix sans prendre parti.
+   Bloquant dans un post, point de vigilance dans un article. */
+export function ecartsDePosture(texte) {
+  const m = String(texte).match(/\bscalp(?:er|eur|euse)s?\b/i);
+  return m ? [`« ${m[0]} » n'est pas notre mot : les revendeurs sont nos futurs vendeurs, décrire les faits et les prix sans prendre parti`] : [];
+}
+
 /* `explicationsPermises` : dans un article, le nom officiel peut suivre le terme
    des fans entre parenthèses (« ALT (illustration spéciale rare) ») pour le
    lecteur qui le cherche. Un post, trop court pour ça, n'y a pas droit. */

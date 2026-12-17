@@ -20,7 +20,7 @@ Inventaire du 16 décembre 2026, conditions lues à la source ce jour-là.
 | Un top ou un guide | Carrousel Instagram, une carte par diapo | Généré |
 | Une réaction, de l'humour | Une boucle maison d'abord, sinon un gif Pixabay de la bonne émotion | `gifs.json` |
 | Une ambiance (collection, binder) | Photo | `vivier.json` |
-| Un produit ou une extension | Visuel officiel de l'éditeur | **Décision 4 du plan de com, à trancher par Julian** : rien avant |
+| Un produit ou une extension | Packshot ou visuel d'annonce, repris à sa source et crédité (admis depuis le 17/12, décision de Julian) | `vivier.json`, licence `produit` |
 
 ## Scans de cartes : où en est chaque licence
 
@@ -35,8 +35,9 @@ Inventaire du 16 décembre 2026, conditions lues à la source ce jour-là.
 | Riftbound | à trancher | Riot API | Clé d'application ou licence écrite ; usage commercial encadré |
 | Star Wars | bloqué | aucune | Hors catalogue du lancement |
 
-« À trancher » rejoint la décision 4 : Cards-Trading est une marketplace, donc un usage
-commercial, alors que la plupart de ces politiques visent le contenu de fans gratuit.
+« À trancher » : Cards-Trading est une marketplace, donc un usage commercial, alors que la
+plupart de ces politiques visent le contenu de fans gratuit. La décision du 17/12 sur les
+visuels de produits ne couvre pas ces scans.
 
 **Règles communes à tout scan** : carte entière, jamais rognée sur l'illustrateur ni le copyright ;
 ni déformée, ni floutée, ni recolorée ; notre logo à côté de la carte, jamais dessus ;

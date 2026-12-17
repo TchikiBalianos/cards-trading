@@ -28,11 +28,32 @@ export function creditObligatoire(spec) {
   }
 }
 
+/* Réseaux sociaux : aucune image n'est prise sur leurs hôtes. Un visuel produit
+   (packshot, visuel d'annonce) se reprend à la source, site de l'éditeur, kit
+   presse ou fiche produit d'un revendeur, jamais en capturant le post d'un autre
+   compte (décision de Julian, 17/12/2026 : les comptes de référence réutilisent
+   eux-mêmes ces visuels génériques ; leurs photos, montages et gabarits restent
+   exclus). */
+export const HOTES_RESEAUX = [
+  'x.com', 'twitter.com', 'twimg.com', 'instagram.com', 'cdninstagram.com',
+  'facebook.com', 'fbcdn.net', 'threads.net', 'tiktok.com', 'tiktokcdn.com',
+];
+
+export function hebergeSurReseau(adresse) {
+  try {
+    const hote = new URL(adresse).hostname.toLowerCase();
+    return HOTES_RESEAUX.some((h) => hote === h || hote.endsWith(`.${h}`));
+  } catch {
+    return false;
+  }
+}
+
 export function verifierSpec(spec) {
   if (!spec || !TYPES_VISUEL.includes(spec.type)) throw new Error(`Type de visuel inconnu : ${spec && spec.type}`);
   if (spec.type === 'photo' && !spec.credit) throw new Error('Visuel photo sans crédit : refusé (règle : toujours créditer).');
   if (spec.type !== 'photo' && !spec.titre) throw new Error(`Visuel « ${spec.type} » sans titre.`);
   if ((spec.type === 'photo' || spec.type === 'carte') && !spec.image) throw new Error(`Visuel « ${spec.type} » sans image source.`);
   if (spec.image && !/^https:\/\//.test(spec.image)) throw new Error('Image source : lien https attendu.');
+  if (spec.image && hebergeSurReseau(spec.image)) throw new Error('Image prise sur un réseau social : refusée, reprendre le visuel à sa source.');
   if (spec.type === 'bip') verifierBip(spec);
 }

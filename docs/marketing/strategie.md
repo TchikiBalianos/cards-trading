@@ -203,13 +203,18 @@ Les chiffres de ces bilans restent dans les fils ou le tableur privé, **jamais 
 - Aucun chiffre, prix, cote ou date de sortie sans source lue en entier (`docs/blog-redaction.md`).
 - Ton : un collectionneur qui parle à des collectionneurs. Tutoiement, vocabulaire des fans (AR, ALT, GOLD,
   scellé, pull, display), humour bienveillant, zéro jargon marketing, aucun tiret long. On ne dénigre ni les
-  joueurs, ni les boutiques, ni les autres plateformes.
+  joueurs, ni les boutiques, ni les autres plateformes. Ni les revendeurs : ce sont nos futurs vendeurs, et
+  « scalper » n'est pas notre mot (refusé par `valider`, signalé dans un article). Des faits et des prix, sans
+  prendre parti.
 - Mesurer par les inscriptions par provenance, pas par les vanity metrics. Tout lien diffusé porte un `utm_source`.
 
 ## 10. Journal des décisions
 
 Une ligne par décision, datée, avec le chantier. Le plus récent en haut.
 
+- 2026-12-17 · B · Décisions de Julian sur le guide de style : les visuels génériques de produits TCG
+  (packshots, visuels d'annonce) sont admis, repris à leur source et crédités, jamais capturés sur le post d'un
+  autre compte (licence `produit` du vivier) ; aucune posture anti-revendeurs, « scalper » banni des posts.
 - 2026-12-16 · B · Feu vert permanent de Julian : pour la com (posts, réseaux, blog, landing, système de
   publication), Claude fusionne lui-même ses PR et le tient au courant. Cap fixé : un pipeline de com autonome,
   piloté par un agent orchestrateur qui s'améliore seul ; Julian valide les plans pendant la construction.
