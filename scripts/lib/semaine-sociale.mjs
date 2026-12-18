@@ -20,7 +20,12 @@ export const CRENEAUX = { twitter: '10:20', instagram: '11:30' };
 
 /* Le plan gratuit de Buffer plafonne à 10 posts programmés PAR canal. */
 export const QUOTA_BUFFER = 10;
-export const SEUIL_QUOTA = 8;
+/* File tenue à 8 posts programmés par canal (plan de com validé par Julian le
+   18/12/2026) : 2 places restent libres pour les relais automatiques et l'actu.
+   La programmation directe s'arrête à FILE_CIBLE ; le contrôle ne prévient
+   qu'au-delà, quand il ne reste plus qu'une place. */
+export const FILE_CIBLE = 8;
+export const SEUIL_QUOTA = FILE_CIBLE + 1;
 
 export const PILIERS = {
   cote: { libelle: 'Ça vaut combien ?', consigne: 'cote sourcée d’une carte ou d’un produit, jamais de chiffre inventé' },

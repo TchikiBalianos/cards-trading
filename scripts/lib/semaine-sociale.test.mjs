@@ -126,11 +126,13 @@ test('analyser : un jour éditorial sans post est manquant, un mercredi vide ne 
   assert.deepEqual(manquants, ['2026-10-01']);
 });
 
-test('analyser : la file de 8 posts programmés déclenche l\'alerte de quota', () => {
-  const posts = Array.from({ length: 8 }, (_, i) =>
+test('analyser : la file tenue à 8 posts ne déclenche rien, la 9e place déclenche l\'alerte de quota', () => {
+  const file = (n) => Array.from({ length: n }, (_, i) =>
     post(`p${i}`, 'twitter', 'scheduled', heureParisVersIso(ajouterJours('2026-09-30', i), '10:20')));
-  const a = analyser({ posts, maintenant: MAINTENANT, editorial: false, horizonJours: 12 });
-  assert.equal(a.filter((x) => x.type === 'quota').length, 1);
+  const quota = (n) => analyser({ posts: file(n), maintenant: MAINTENANT, editorial: false, horizonJours: 12 })
+    .filter((x) => x.type === 'quota').length;
+  assert.equal(quota(8), 0, 'la cible du plan de com');
+  assert.equal(quota(9), 1);
 });
 
 test('analyser : un post en erreur récent est signalé, un ancien ne l\'est plus', () => {

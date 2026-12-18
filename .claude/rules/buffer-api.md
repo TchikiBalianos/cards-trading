@@ -81,6 +81,9 @@ retirerait l'article de la file et il ne serait jamais annoncé.
 
 ### Pièges de l'API Buffer, éprouvés le 29 septembre 2026
 
+- **Programmation directe depuis le 18/12/2026** : `brouillons-sociaux` programme un post relu
+  « ok » (`modeEnvoi`, `scripts/lib/brouillons.mjs`) et compte d'abord la file du canal
+  (`listerPosts` en `scheduled`, relais compris) pour ne jamais dépasser `FILE_CIBLE`.
 - **Un brouillon daté ne part jamais tout seul.** Il apparaît au calendrier à son
   créneau, mais seul le clic « Schedule Post » (onglet Drafts, vue All Channels ou appli
   mobile) le programme. Un brouillon oublié est donc silencieux : c'est le premier

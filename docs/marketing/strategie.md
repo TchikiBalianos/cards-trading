@@ -212,6 +212,9 @@ Les chiffres de ces bilans restent dans les fils ou le tableur privé, **jamais 
 
 Une ligne par décision, datée, avec le chantier. Le plus récent en haut.
 
+- 2026-12-18 · B · Plan de com autonome validé en entier par Julian. Phase 1 : tâche cloud du samedi (compte
+  Max), relecture automatique, programmation directe d'un post relu « ok », file tenue à 8 posts par canal,
+  email récapitulatif ; interrupteur `data/social/pause`.
 - 2026-12-17 · B · Décisions de Julian sur le guide de style : les visuels génériques de produits TCG
   (packshots, visuels d'annonce) sont admis, repris à leur source et crédités, jamais capturés sur le post d'un
   autre compte (licence `produit` du vivier) ; aucune posture anti-revendeurs, « scalper » banni des posts.

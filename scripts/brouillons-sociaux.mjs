@@ -1,18 +1,22 @@
 /**
- * Prépare dans Buffer les posts éditoriaux d'une semaine, en BROUILLONS DATÉS.
+ * Envoie dans Buffer les posts éditoriaux d'une semaine : PROGRAMMÉS quand c'est
+ * permis, sinon en BROUILLONS DATÉS.
  *
  * Entrée : `data/social/<lundi>.json` (format décrit dans lib/brouillons.mjs),
- * écrit chaque samedi par la routine de rédaction, ou à la main.
+ * écrit chaque samedi par la tâche planifiée cloud, ou à la main.
  *
- * Circuit voulu par Julian (28/09/2026) : les brouillons arrivent dans Buffer
- * avec leur date, il les relit et clique « Schedule Post ». Un brouillon ne
- * part JAMAIS tout seul : c'est le contrôle (semaine-sociale.mjs --controle)
- * qui prévient quand un brouillon daté approche sans avoir été programmé.
+ * Circuit (plan de com validé par Julian le 18/12/2026, qui remplace celui du
+ * 28/09/2026 où tout partait en brouillon) : un post relu « ok » par la relecture
+ * automatique part programmé à son heure, tant que la file du canal reste sous
+ * FILE_CIBLE et que l'interrupteur `data/social/pause` est absent. Les autres
+ * restent en brouillon daté, avec la raison dans l'email : Julian clique
+ * « Schedule Post » s'il est d'accord. Un brouillon ne part JAMAIS tout seul :
+ * le contrôle (semaine-sociale.mjs --controle) prévient quand l'un d'eux approche.
  *
  *   node scripts/brouillons-sociaux.mjs --valider                 # règles seules, aucun réseau
  *   node scripts/brouillons-sociaux.mjs --phase=visuels           # génère les images manquantes
  *   node scripts/brouillons-sociaux.mjs --phase=attendre          # attend que Vercel les serve
- *   node scripts/brouillons-sociaux.mjs --phase=brouillons        # crée les brouillons + email
+ *   node scripts/brouillons-sociaux.mjs --phase=brouillons        # programme ou crée les brouillons + email
  *   node scripts/brouillons-sociaux.mjs --phase=brouillons --dry-run
  *
  * Options : --fichier=data/social/AAAA-MM-JJ.json (sinon tous), --force (visuels)
@@ -24,10 +28,10 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { contexte, listerPosts, creerPost } from './lib/buffer.mjs';
 import {
-  valider, construireEnvoi, fichierVisuel, urlVisuel, texteX, texteInstagram,
+  valider, construireEnvoi, fichierVisuel, urlVisuel, texteX, texteInstagram, modeEnvoi,
 } from './lib/brouillons.mjs';
 import {
-  CRENEAUX, PILIERS, heureParisVersIso, jourParis, ajouterJours, repartition,
+  CRENEAUX, PILIERS, heureParisVersIso, jourParis, ajouterJours, repartition, FILE_CIBLE,
 } from './lib/semaine-sociale.mjs';
 import { envoyerEmail, echapperHtml, gabarit } from './lib/email.mjs';
 
@@ -45,6 +49,8 @@ const PHASE = option('phase');
 const SEC = drapeau('dry-run');
 
 const maintenant = new Date().toISOString();
+/* Interrupteur du plan de com : ce fichier présent, plus rien n'est programmé. */
+const PAUSE = existsSync(join(DOSSIER_DONNEES, 'pause'));
 
 function fichiers() {
   const un = option('fichier');
@@ -163,7 +169,9 @@ if (PHASE === 'brouillons') {
       for (const reseau of RESEAUX) {
         if (post.buffer && post.buffer[reseau]) continue;
         const e = construireEnvoi(post, reseau, heureDe(post, reseau));
-        console.log(`\n[dry-run] ${reseau} · ${post.id} · ${e.dueAt}\n${e.texte}\n(image : ${e.image})`);
+        /* Sans Buffer, la file est inconnue : la décision affichée la suppose vide. */
+        const m = modeEnvoi({ post, pause: PAUSE, enFile: 0, cible: FILE_CIBLE });
+        console.log(`\n[dry-run] ${reseau} · ${post.id} · ${e.dueAt} · ${m.brouillon ? `brouillon (${m.raison})` : 'programmé'}\n${e.texte}\n(image : ${e.image})`);
       }
     }
     process.exit(0);
@@ -177,6 +185,18 @@ if (PHASE === 'brouillons') {
     debut: `${ajouterJours(jours[0], -1)}T00:00:00Z`,
     fin: `${ajouterJours(jours[jours.length - 1], 2)}T00:00:00Z`,
   });
+
+  /* Posts déjà programmés par canal, relais compris : la file ne dépasse jamais
+     FILE_CIBLE par la programmation directe (au-delà, brouillon). */
+  const programmes = await listerPosts({
+    organisation,
+    statuts: ['scheduled'],
+    debut: maintenant,
+    fin: `${ajouterJours(jourParis(maintenant), 120)}T00:00:00Z`,
+  });
+  const enFile = {};
+  for (const p of programmes) enFile[p.channelId] = (enFile[p.channelId] || 0) + 1;
+  if (PAUSE) console.log('⏸️  Interrupteur data/social/pause posé : tout part en brouillon.');
 
   const crees = [];
   const echecs = [];
@@ -196,17 +216,19 @@ if (PHASE === 'brouillons') {
       if (doublon) {
         post.buffer[reseau] = doublon.id;
         enregistrer(lot);
-        console.log(`↩️  ${reseau} · ${post.id} : brouillon déjà présent (${doublon.id}), adopté.`);
+        console.log(`↩️  ${reseau} · ${post.id} : post déjà présent (${doublon.id}, ${doublon.status}), adopté.`);
         continue;
       }
 
+      const mode = modeEnvoi({ post, pause: PAUSE, enFile: enFile[canal] || 0, cible: FILE_CIBLE });
       try {
-        const p = await creerPost({ canal, texte: envoi.texte, image: envoi.image, alt: envoi.alt, dueAt: envoi.dueAt, brouillon: true, metadata: envoi.metadata });
+        const p = await creerPost({ canal, texte: envoi.texte, image: envoi.image, alt: envoi.alt, dueAt: envoi.dueAt, brouillon: mode.brouillon, metadata: envoi.metadata });
         post.buffer[reseau] = p.id;
-        /* Écrit tout de suite : un échec plus loin ne doit pas faire recréer ce brouillon. */
+        /* Écrit tout de suite : un échec plus loin ne doit pas faire recréer ce post. */
         enregistrer(lot);
-        crees.push({ post, reseau, id: p.id, dueAt: envoi.dueAt });
-        console.log(`✅ ${reseau} · ${post.id} : ${p.status} pour le ${p.dueAt}`);
+        if (!mode.brouillon) enFile[canal] = (enFile[canal] || 0) + 1;
+        crees.push({ post, reseau, id: p.id, dueAt: envoi.dueAt, brouillon: mode.brouillon, raison: mode.raison });
+        console.log(`✅ ${reseau} · ${post.id} : ${p.status} pour le ${p.dueAt}${mode.raison ? ` (${mode.raison})` : ''}`);
       } catch (e) {
         console.error(`❌ ${reseau} · ${post.id} : ${e.message}`);
         echecs.push(`${reseau} ${post.id}`);
@@ -216,30 +238,45 @@ if (PHASE === 'brouillons') {
 
   if (crees.length) {
     const jourFr = (j) => new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${j}T12:00:00Z`));
+    const NOMS = { twitter: 'X', instagram: 'Instagram', facebook: 'Facebook' };
     const parPost = new Map();
-    for (const c of crees) parPost.set(c.post.id, c.post);
-    const cartes = [...parPost.values()].map((post) => `<tr><td style="padding:18px 24px;border-bottom:1px solid #232a3a;">
+    for (const c of crees) {
+      if (!parPost.has(c.post.id)) parPost.set(c.post.id, { post: c.post, envois: [] });
+      parPost.get(c.post.id).envois.push(c);
+    }
+    const etat = (c) => (c.brouillon
+      ? `<span style="color:#f5a524;">${NOMS[c.reseau]} : brouillon, ${echapperHtml(c.raison)}</span>`
+      : `<span style="color:#3ecf8e;">${NOMS[c.reseau]} : programmé</span>`);
+    const cartes = [...parPost.values()].map(({ post, envois }) => `<tr><td style="padding:18px 24px;border-bottom:1px solid #232a3a;">
       <div style="font-size:15px;color:#e6ebf5;font-weight:bold;">${echapperHtml(jourFr(post.jour))} · ${echapperHtml(PILIERS[post.pilier].libelle)}</div>
-      <div style="font-size:12px;color:#7c879c;padding:2px 0 10px;">${echapperHtml(post.licence)}</div>
+      <div style="font-size:12px;color:#7c879c;padding:2px 0 6px;">${echapperHtml(post.licence)}</div>
+      <div style="font-size:12px;padding:0 0 10px;">${envois.map(etat).join(' · ')}</div>
       <img src="${urlVisuel(post, 'twitter')}" width="480" style="max-width:100%;border-radius:8px;" alt="">
       <div style="font-size:13px;color:#c9d2e6;padding-top:10px;white-space:pre-wrap;"><b>X</b> : ${echapperHtml(texteX(post))}</div>
       <div style="font-size:13px;color:#c9d2e6;padding-top:8px;white-space:pre-wrap;"><b>Instagram</b> : ${echapperHtml(texteInstagram(post))}</div>
     </td></tr>`).join('');
-    const liens = RESEAUX.filter((r) => canaux[r]).map((r) => `<a href="https://publish.buffer.com/channels/${canaux[r]}/drafts" style="color:#2997ff;">${{ twitter: 'Brouillons X', instagram: 'Brouillons Instagram', facebook: 'Brouillons Facebook' }[r]}</a>`).join(' · ');
+    const nbProg = crees.filter((c) => !c.brouillon).length;
+    const nbBrouillons = crees.length - nbProg;
+    const liens = RESEAUX.filter((r) => canaux[r]).map((r) => `<a href="https://publish.buffer.com/channels/${canaux[r]}/drafts" style="color:#2997ff;">Brouillons ${NOMS[r]}</a>`).join(' · ');
+    const aFaire = nbBrouillons
+      ? `<b>À faire :</b> ${nbBrouillons} brouillon${nbBrouillons > 1 ? 's' : ''} ne partira pas sans toi. Lis la raison ci-dessus, corrige si besoin, puis clique <b>Schedule Post</b> dans l'onglet Drafts de Buffer. Tu seras prévenu si l'un d'eux approche sans avoir été programmé.<br><br>${liens}<br><br>`
+      : '<b>Rien à faire :</b> tout part seul à son heure.<br><br>';
     const corps = `${cartes}<tr><td style="padding:18px 24px;font-size:13px;color:#c9d2e6;line-height:1.6;">
-      <b>À faire :</b> ouvre l'onglet Drafts de Buffer, relis, puis clique <b>Schedule Post</b> sur chaque brouillon (ou dans la vue All Channels, ou sur mobile).
-      Un brouillon <b>ne part pas tout seul</b>. Tu seras prévenu si l'un d'eux approche sans avoir été programmé.<br><br>${liens}
+      ${aFaire}Pour retenir un post programmé, déprogramme-le ou supprime-le dans Buffer avant son heure. Pour tout suspendre, dis-le dans le fil de la com : un fichier <code>data/social/pause</code> renvoie tout en brouillon.
     </td></tr>`;
-    const sujet = `${crees.length} brouillon${crees.length > 1 ? 's' : ''} à programmer dans Buffer`;
-    const texte = `${sujet}\n\n${[...parPost.values()].map((p) => `- ${jourFr(p.jour)} (${PILIERS[p.pilier].libelle})`).join('\n')}\n\nBuffer, onglet Drafts : Schedule Post sur chacun.`;
-    await envoyerEmail({ sujet, texte, html: gabarit({ titre: 'Posts de la semaine à valider', couleur: '#2997ff', corps }) });
+    const morceaux = [];
+    if (nbProg) morceaux.push(`${nbProg} post${nbProg > 1 ? 's' : ''} programmé${nbProg > 1 ? 's' : ''}`);
+    if (nbBrouillons) morceaux.push(`${nbBrouillons} brouillon${nbBrouillons > 1 ? 's' : ''} à relire`);
+    const sujet = `Buffer : ${morceaux.join(', ')}`;
+    const texte = `${sujet}\n\n${[...parPost.values()].map(({ post, envois }) => `- ${jourFr(post.jour)} (${PILIERS[post.pilier].libelle}) : ${envois.map((c) => `${NOMS[c.reseau]} ${c.brouillon ? `brouillon, ${c.raison}` : 'programmé'}`).join(' ; ')}`).join('\n')}\n\n${nbBrouillons ? 'Buffer, onglet Drafts : Schedule Post sur chaque brouillon que tu valides.' : 'Rien à faire, tout part seul.'}`;
+    await envoyerEmail({ sujet, texte, html: gabarit({ titre: nbBrouillons ? 'Posts de la semaine : à relire en partie' : 'Posts de la semaine programmés', couleur: nbBrouillons ? '#f5a524' : '#3ecf8e', corps }) });
   }
 
   if (echecs.length) {
     console.error(`::error::Échec sur : ${echecs.join(', ')}`);
     process.exit(1);
   }
-  console.log(`${crees.length} brouillon(s) créé(s).`);
+  console.log(`${crees.filter((c) => !c.brouillon).length} post(s) programmé(s), ${crees.filter((c) => c.brouillon).length} brouillon(s).`);
   process.exit(0);
 }
 
