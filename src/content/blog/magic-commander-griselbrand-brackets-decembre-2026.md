@@ -6,7 +6,7 @@ category: "magic"
 tags: ["magic", "commander", "griselbrand", "brackets", "game-changers"]
 author: "Cards Trading"
 heroImage: "/assets/img/logo-magic.png"
-draft: true
+draft: false
 ---
 
 <!-- sommaire -->
