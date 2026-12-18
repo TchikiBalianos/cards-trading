@@ -30,8 +30,6 @@ Le 14 décembre 2026, Wizards of the Coast a débanni **Griselbrand** et **Sylva
 
 Pour un joueur de Commander, c'est une mise à jour importante. Pour un collectionneur, c'est surtout un rappel : une décision de format peut faire bouger la demande sur des cartes anciennes, dans un sens comme dans l'autre.
 
-Cet article ne parle que de cette mise à jour du 14 décembre. Les extensions de 2027, elles, auront leur propre article.
-
 ## Griselbrand, « le débannissement le plus risqué »
 
 Griselbrand est un démon légendaire à huit manas, sorti dans *Avacyn Restored*. Son pouvoir tient en une ligne : payer 7 points de vie pour piocher sept cartes, autant de fois que la vie le permet. Selon l'annonce officielle, la carte a été imprimée en mai 2012 et « bannie à peine un mois plus tard, en juin de la même année ».
