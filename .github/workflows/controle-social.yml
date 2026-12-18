@@ -6,9 +6,10 @@
 #     il ne partira pas sans le clic « Schedule Post », c'est le piège du circuit
 #     « validation dans Buffer » ;
 #   - un jour éditorial (lundi, mardi, jeudi, dimanche) sans post ;
-#   - deux posts le même jour sur un réseau ;
+#   - le même post deux fois le même jour sur un réseau (deux posts différents,
+#     comme le jeudi le post éditorial et le relais de la cote, sont normaux) ;
 #   - un post en erreur dans Buffer ;
-#   - une file qui approche des 10 posts du plan gratuit ;
+#   - une file pleine (10 posts programmés, le plafond du plan gratuit) ;
 #   - le samedi et le dimanche : le fichier de la semaine suivante absent, seul
 #     signe que la routine de rédaction n'a pas tourné (rien n'aura échoué).
 #

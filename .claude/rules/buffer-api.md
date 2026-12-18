@@ -90,10 +90,12 @@ retirerait l'article de la file et il ne serait jamais annoncé.
   contrôle de `controle-social` (brouillon daté de demain, ou déjà passé).
 - **`editPost` refuse de changer une date seule** : « Post must have either text or
   media ». Il faut renvoyer le contenu. C'est pourquoi il n'existe pas de rééquilibrage
-  automatique d'un relais tombé le même jour qu'un post éditorial : le contrôle le signale
-  (« doublon »), Julian déplace le post dans Buffer.
+  automatique d'un relais tombé le même jour qu'un post éditorial. Depuis le 18/12/2026,
+  ce n'est plus une anomalie : deux posts différents le même jour sont admis, le contrôle
+  ne signale comme « doublon » que le même texte deux fois (un post créé deux fois).
 - **Plan gratuit : 10 posts programmés par canal**, brouillons illimités. Au-delà, les
-  relais automatiques répondent `LimitReachedError`. Le contrôle alerte dès 8.
+  relais automatiques répondent `LimitReachedError`. La programmation directe s'arrête à
+  8 (`FILE_CIBLE`) ; le contrôle ne prévient qu'à 10, file pleine (`SEUIL_QUOTA`).
 - **L'API ne crée pas d'étiquettes** : les posts éditoriaux sont suivis par leurs
   identifiants (`buffer` dans le fichier de semaine), pas par tag.
 - **Relancer est sans danger** : un brouillon identique (même canal, même heure, même

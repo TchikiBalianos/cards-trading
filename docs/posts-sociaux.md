@@ -44,10 +44,14 @@ modèles texte, carte, photo), commit, attente du 200 en production, puis envoi 
 - sinon **brouillon daté**, avec la raison dans l'email récapitulatif : Julian corrige
   si besoin et clique **Schedule Post**.
 
-L'email dit ce qui est programmé et ce qui reste en brouillon, et pourquoi. Julian garde au
-moins 24 heures pour déprogrammer un post (`valider` refuse un jour qui n'est pas au moins
-le lendemain). `controle-social.yml` (quotidien, 15:30 UTC) ne prévient que si quelque chose
-cloche ; l'alerte de quota part au-delà de 8 posts programmés.
+**Pas d'email pour rien** (Julian, 18/12/2026) : quand tout est programmé, aucun email ne
+part, Julian regarde Buffer de lui-même. L'email ne part que s'il reste un brouillon (avec sa
+raison) ou un envoi refusé par Buffer, et ne montre que ces posts-là. Julian garde au moins
+24 heures pour déprogrammer un post (`valider` refuse un jour qui n'est pas au moins le
+lendemain). `controle-social.yml` (quotidien, 15:30 UTC) ne prévient que si quelque chose
+cloche : brouillon dont l'heure approche, jour éditorial vide, post en erreur, le même post
+deux fois le même jour, file pleine (10 sur 10). Deux posts différents le même jour, ou une
+file à 9, ne sont pas des problèmes.
 
 **Relecture automatique** : le champ `relecture` (`verdict` `ok` ou `a-revoir`, `le`, `par`,
 `notes` obligatoires si `a-revoir`) est écrit par la tâche du samedi après sa relecture, et

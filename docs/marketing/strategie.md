@@ -212,6 +212,8 @@ Les chiffres de ces bilans restent dans les fils ou le tableur privé, **jamais 
 
 Une ligne par décision, datée, avec le chantier. Le plus récent en haut.
 
+- 2026-12-18 · B · Emails de la com réseaux : seulement quand il y a quelque chose à faire (brouillon,
+  envoi refusé, post en erreur, vrai doublon, file pleine). Plus de récap quand tout est programmé.
 - 2026-12-18 · B · Plan de com autonome validé en entier par Julian. Phase 1 : tâche cloud du samedi (compte
   Max), relecture automatique, programmation directe d'un post relu « ok », file tenue à 8 posts par canal,
   email récapitulatif ; interrupteur `data/social/pause`.

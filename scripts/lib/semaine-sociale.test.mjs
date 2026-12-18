@@ -69,7 +69,7 @@ test('mix 45/20/20/15 : sur deux semaines, relais compris, chaque part reste à 
 
 const MAINTENANT = '2026-09-29T14:00:00Z'; // mardi
 
-const post = (id, service, status, dueAt) => ({ id, channelService: service, status, dueAt });
+const post = (id, service, status, dueAt, text) => ({ id, channelService: service, status, dueAt, text });
 
 test('analyser : rien à signaler quand chaque jour éditorial a son post programmé', () => {
   const posts = [];
@@ -99,15 +99,24 @@ test('analyser : un brouillon lointain n\'alerte pas encore', () => {
   assert.deepEqual(analyser({ posts, maintenant: MAINTENANT, editorial: false }), []);
 });
 
-test('analyser : deux posts le même jour sur un réseau font un doublon', () => {
+test('analyser : le même texte deux fois le même jour sur un réseau fait un doublon', () => {
   const posts = [
-    post('a', 'twitter', 'scheduled', '2026-10-01T08:20:00.000Z'),
-    post('b', 'twitter', 'scheduled', '2026-10-01T09:45:00.000Z'),
+    post('a', 'twitter', 'scheduled', '2026-10-01T08:20:00.000Z', '🔥 Ta chase card du moment ?'),
+    post('b', 'twitter', 'scheduled', '2026-10-01T09:45:00.000Z', '🔥 Ta  chase card du moment ?\n'),
   ];
   const a = analyser({ posts, maintenant: MAINTENANT, editorial: false });
   assert.equal(a.length, 1);
   assert.equal(a[0].type, 'doublon');
   assert.deepEqual(a[0].ids, ['a', 'b']);
+});
+
+test('analyser : deux posts différents le même jour ne sont pas un doublon (jeudi : post + relais de la cote)', () => {
+  const posts = [
+    post('a', 'twitter', 'sent', '2026-10-01T08:20:00.000Z', '🔥 Ta chase card du moment ?'),
+    post('b', 'twitter', 'scheduled', '2026-10-01T13:00:00.000Z', '📈 Les cotes de la semaine'),
+    post('c', 'twitter', 'scheduled', '2026-10-01T15:00:00.000Z'),
+  ];
+  assert.deepEqual(analyser({ posts, maintenant: MAINTENANT, editorial: false }), []);
 });
 
 test('analyser : un brouillon périmé ne compte pas dans un doublon', () => {
@@ -126,13 +135,14 @@ test('analyser : un jour éditorial sans post est manquant, un mercredi vide ne 
   assert.deepEqual(manquants, ['2026-10-01']);
 });
 
-test('analyser : la file tenue à 8 posts ne déclenche rien, la 9e place déclenche l\'alerte de quota', () => {
+test('analyser : la file à 8 ou 9 posts ne déclenche rien, seule la file pleine (10) prévient', () => {
   const file = (n) => Array.from({ length: n }, (_, i) =>
     post(`p${i}`, 'twitter', 'scheduled', heureParisVersIso(ajouterJours('2026-09-30', i), '10:20')));
   const quota = (n) => analyser({ posts: file(n), maintenant: MAINTENANT, editorial: false, horizonJours: 12 })
     .filter((x) => x.type === 'quota').length;
   assert.equal(quota(8), 0, 'la cible du plan de com');
-  assert.equal(quota(9), 1);
+  assert.equal(quota(9), 0, 'une place libre : pas un problème');
+  assert.equal(quota(10), 1);
 });
 
 test('analyser : un post en erreur récent est signalé, un ancien ne l\'est plus', () => {

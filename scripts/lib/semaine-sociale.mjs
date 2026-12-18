@@ -22,10 +22,12 @@ export const CRENEAUX = { twitter: '10:20', instagram: '11:30' };
 export const QUOTA_BUFFER = 10;
 /* File tenue à 8 posts programmés par canal (plan de com validé par Julian le
    18/12/2026) : 2 places restent libres pour les relais automatiques et l'actu.
-   La programmation directe s'arrête à FILE_CIBLE ; le contrôle ne prévient
-   qu'au-delà, quand il ne reste plus qu'une place. */
+   La programmation directe s'arrête à FILE_CIBLE. Le contrôle ne prévient que
+   quand la file est PLEINE (le prochain relais serait refusé) : à 9, une place
+   reste libre et ce n'est pas un problème (Julian, 18/12/2026 : un email
+   seulement quand il y a quelque chose à faire). */
 export const FILE_CIBLE = 8;
-export const SEUIL_QUOTA = FILE_CIBLE + 1;
+export const SEUIL_QUOTA = QUOTA_BUFFER;
 
 export const PILIERS = {
   cote: { libelle: 'Ça vaut combien ?', consigne: 'cote sourcée d’une carte ou d’un produit, jamais de chiffre inventé' },
@@ -144,7 +146,10 @@ const PART_OU_PARTI = new Set(['scheduled', 'sending', 'sent']);
     tout seul, c'est le piège du circuit « validation dans Buffer ». Le seul
     signal qui compte est donc : un brouillon dont l'heure approche.
   - manquant : un jour éditorial sans aucun post sur un réseau.
-  - doublon : deux posts le même jour sur le même réseau.
+  - doublon : le même texte deux fois le même jour sur un réseau (un post créé
+    deux fois). Deux posts DIFFÉRENTS le même jour ne sont pas une anomalie : le
+    jeudi, le relais de la cote s'ajoute au post éditorial, et chaque semaine
+    l'ancienne règle envoyait une fausse alerte (corrigé le 18/12/2026).
   - echec : Buffer a refusé ou raté un post récent (statut « error »). Les posts
     de Julian sur TikTok sont hors périmètre, seuls X et Instagram sont lus.
   - quota : la file approche des 10 posts, au-delà les relais automatiques
@@ -158,6 +163,12 @@ const PART_OU_PARTI = new Set(['scheduled', 'sending', 'sent']);
 */
 /* `services` : ceux qu'on contrôle. Le contrôle quotidien passe les canaux réellement
    connectés dans Buffer, sans quoi un réseau absent passerait pour un jour manquant. */
+/* Un texte absent ne ressemble à rien : chaque post garde alors sa propre empreinte. */
+export function empreinteTexte(p) {
+  if (!p.text) return `#${p.id}`;
+  return p.text.toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 100);
+}
+
 export function analyser({ posts, maintenant, horizonJours = 8, horizonManquant = 2, editorial = true, services = SERVICES }) {
   const anomalies = [];
   const aujourdhui = jourParis(maintenant);
@@ -186,7 +197,11 @@ export function analyser({ posts, maintenant, horizonJours = 8, horizonManquant 
       if (jour < aujourdhui || jour > fin) continue;
       /* Un brouillon périmé ne compte pas : il ne partira pas. */
       const vivants = liste.filter((p) => PART_OU_PARTI.has(p.status) || (EN_ATTENTE.has(p.status) && new Date(p.dueAt) > new Date(maintenant)));
-      if (vivants.length > 1) anomalies.push({ type: 'doublon', service, jour, ids: vivants.map((p) => p.id) });
+      const parTexte = {};
+      for (const p of vivants) (parTexte[empreinteTexte(p)] ||= []).push(p);
+      for (const memes of Object.values(parTexte)) {
+        if (memes.length > 1) anomalies.push({ type: 'doublon', service, jour, ids: memes.map((p) => p.id) });
+      }
     }
 
     if (editorial) {
@@ -212,8 +227,8 @@ const LIBELLES = {
   brouillon_perime: (a) => `${nomService(a.service)} : brouillon du ${a.jour} jamais programmé, son heure est passée, il ne partira pas.`,
   brouillon_non_valide: (a) => `${nomService(a.service)} : brouillon du ${a.jour} pas encore programmé dans Buffer, il ne partira pas sans ton clic.`,
   manquant: (a) => `${nomService(a.service)} : aucun post prévu le ${a.jour}.`,
-  doublon: (a) => `${nomService(a.service)} : ${a.ids.length} posts le même jour (${a.jour}).`,
-  quota: (a) => `${nomService(a.service)} : ${a.file} posts en file sur ${a.plafond} autorisés, les relais automatiques risquent d'être refusés.`,
+  doublon: (a) => `${nomService(a.service)} : le même post ${a.ids.length} fois le ${a.jour}, supprime le double dans Buffer.`,
+  quota: (a) => `${nomService(a.service)} : file pleine (${a.file} posts programmés sur ${a.plafond} autorisés), le prochain relais automatique sera refusé.`,
 };
 
 export function nomService(s) {
