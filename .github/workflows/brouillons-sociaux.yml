@@ -1,10 +1,12 @@
-# Prépare dans Buffer les posts éditoriaux de la semaine, en BROUILLONS DATÉS.
+# Envoie dans Buffer les posts éditoriaux de la semaine : PROGRAMMÉS quand la
+# relecture automatique les a jugés « ok » (plan de com validé par Julian le
+# 18/12/2026), sinon en BROUILLONS DATÉS avec la raison dans l'email.
 #
 # Déclenché par le dépôt d'un fichier `data/social/<lundi>.json` sur main
-# (écrit chaque samedi par la routine de rédaction, ou à la main). Julian relit
-# ensuite les brouillons dans Buffer et clique « Schedule Post » : un brouillon
-# ne part jamais tout seul, c'est `controle-social.yml` qui prévient quand l'un
-# d'eux approche sans avoir été programmé.
+# (écrit chaque samedi par la tâche planifiée cloud, ou à la main). Un brouillon
+# ne part jamais tout seul : Julian clique « Schedule Post », et
+# `controle-social.yml` prévient quand l'un d'eux approche sans l'avoir été.
+# Interrupteur : un fichier `data/social/pause` renvoie tout en brouillon.
 #
 # ⚠️ Découpage en phases, pour la même raison que `cote-hebdo.yml` : Buffer
 # récupère les visuels par URL publique, donc ils doivent être committés ET
@@ -94,7 +96,7 @@ jobs:
         if: ${{ !inputs.essai }}
         run: node scripts/brouillons-sociaux.mjs --phase=attendre ${{ inputs.fichier && format('--fichier={0}', inputs.fichier) || '' }}
 
-      - name: Créer les brouillons dans Buffer
+      - name: Programmer ou créer les brouillons dans Buffer
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}

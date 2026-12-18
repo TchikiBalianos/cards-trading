@@ -16,6 +16,8 @@
       "instagram": { "texte": "..." },
       "visuel": { "type": "texte|carte|photo", ... },
       "sources": ["https://…"],                     // obligatoire dès qu'un prix ou un % apparaît
+      "relecture": { "verdict": "ok", "le": "2026-09-26", "par": "tache-samedi", "notes": "..." },
+                                                    // écrit par la relecture automatique ; « ok » = programmable
       "buffer": { "twitter": "<id>", "instagram": "<id>" }   // écrit par le pipeline
     }]
   }
@@ -177,6 +179,18 @@ export function valider(donnees, { maintenant } = {}) {
       err(post, 'prix, pourcentage ou cote sans « sources » (liens lus en entier)');
     }
 
+    /* Relecture automatique (plan de com validé le 18/12/2026) : seul un post
+       relu avec le verdict « ok » est programmé directement, les autres restent
+       en brouillon. Un verdict « a-revoir » dit toujours pourquoi. */
+    if (post.relecture !== undefined) {
+      const r = post.relecture;
+      if (!r || !VERDICTS.includes(r.verdict)) err(post, `relecture : verdict attendu parmi ${VERDICTS.join(', ')}`);
+      else {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(r.le || '')) err(post, 'relecture : date « le » AAAA-MM-JJ attendue');
+        if (r.verdict === 'a-revoir' && !(r.notes || '').trim()) err(post, 'relecture : un verdict « a-revoir » dit pourquoi dans « notes »');
+      }
+    }
+
     if (!post.visuel) {
       err(post, 'visuel manquant (Instagram exige une image)');
     } else {
@@ -186,6 +200,24 @@ export function valider(donnees, { maintenant } = {}) {
     }
   }
   return { erreurs, avertissements };
+}
+
+export const VERDICTS = ['ok', 'a-revoir'];
+
+/*
+  Programmé ou brouillon ? (plan de com validé par Julian le 18/12/2026)
+  Un post part PROGRAMMÉ seulement si l'interrupteur `data/social/pause` est absent,
+  si la relecture automatique l'a jugé « ok », et si la file du canal reste sous
+  sa cible (2 places libres pour les relais et l'actu). Sinon brouillon daté, et
+  la raison va dans l'email : Julian clique « Schedule Post » s'il est d'accord.
+*/
+export function modeEnvoi({ post, pause = false, enFile = 0, cible }) {
+  if (pause) return { brouillon: true, raison: 'interrupteur pause posé' };
+  const r = post && post.relecture;
+  if (!r) return { brouillon: true, raison: 'pas de relecture automatique' };
+  if (r.verdict !== 'ok') return { brouillon: true, raison: `relecture : ${r.notes || r.verdict}` };
+  if (enFile >= cible) return { brouillon: true, raison: `file pleine (${enFile} posts programmés sur ${cible})` };
+  return { brouillon: false, raison: null };
 }
 
 /* Ce qui doit partir dans Buffer pour un post et un réseau. */

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { valider, poidsX, compterHashtags, texteX, construireEnvoi, urlVisuel, unePhraseParLigne, texteFacebook, fichierVisuel } from './brouillons.mjs';
+import { valider, poidsX, compterHashtags, texteX, construireEnvoi, urlVisuel, unePhraseParLigne, texteFacebook, fichierVisuel, modeEnvoi } from './brouillons.mjs';
 import { decouper } from './charte.mjs';
 
 const MAINTENANT = '2026-09-29T14:00:00Z';
@@ -263,4 +263,26 @@ test('le prix et son symbole restent sur la même ligne du visuel', () => {
   const lignes = decouper('Méga-Dracaufeu X-ex : 707 €', 40, 560);
   assert.ok(lignes.every((l) => l !== '€'), JSON.stringify(lignes));
   assert.ok(lignes.some((l) => l.endsWith('707 €')));
+});
+
+test('relecture : verdict connu, date, et une raison quand il faut revoir', () => {
+  const d = bon();
+  d.posts[0].relecture = { verdict: 'ok', le: '2026-09-26', par: 'tache-samedi' };
+  assert.ok(!erreursDe(d).some((e) => /relecture/.test(e)));
+  d.posts[0].relecture = { verdict: 'bof', le: '2026-09-26' };
+  assert.ok(erreursDe(d).some((e) => /relecture : verdict/.test(e)));
+  d.posts[0].relecture = { verdict: 'a-revoir', le: '2026-09-26' };
+  assert.ok(erreursDe(d).some((e) => /relecture : un verdict « a-revoir » dit pourquoi/.test(e)));
+  d.posts[0].relecture = { verdict: 'ok' };
+  assert.ok(erreursDe(d).some((e) => /relecture : date/.test(e)));
+});
+
+test('modeEnvoi : programmé seulement si relu « ok », sans pause et sous la cible de la file', () => {
+  const relu = { relecture: { verdict: 'ok', le: '2026-12-19' } };
+  assert.deepEqual(modeEnvoi({ post: relu, enFile: 7, cible: 8 }), { brouillon: false, raison: null });
+  assert.match(modeEnvoi({ post: relu, enFile: 8, cible: 8 }).raison, /file pleine \(8 posts programmés sur 8\)/);
+  assert.match(modeEnvoi({ post: relu, pause: true, enFile: 0, cible: 8 }).raison, /pause/);
+  assert.match(modeEnvoi({ post: {}, enFile: 0, cible: 8 }).raison, /pas de relecture/);
+  const douteux = { relecture: { verdict: 'a-revoir', le: '2026-12-19', notes: 'prix à revérifier' } };
+  assert.deepEqual(modeEnvoi({ post: douteux, enFile: 0, cible: 8 }), { brouillon: true, raison: 'relecture : prix à revérifier' });
 });

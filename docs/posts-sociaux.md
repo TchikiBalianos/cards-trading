@@ -32,13 +32,26 @@ visuel portrait, même heure ; les relais d'articles et de cotes y partent aussi
 **Sortie du jour** (Julian, 30 octobre 2026) : un post qui annonce une sortie le jour même part
 **le matin** sur Instagram et Facebook (`instagram.heure` à 09:30), sans attendre 11h30 ou 15h00.
 
-**Circuit.** La routine du samedi (tâche Desktop `social-cards-trading-semaine`) écrit
-`data/social/<lundi>.json` et le pousse sur `main`. Ce push déclenche
-`brouillons-sociaux.yml` : validation, visuels (`scripts/lib/visuel-social.mjs`, modèles
-texte, carte, photo), commit, attente du 200 en production, puis création de
-**brouillons datés** dans Buffer et email à Julian. Il relit dans Buffer et clique
-**Schedule Post**. `controle-social.yml` (quotidien, 15:30 UTC) le prévient seulement
-si quelque chose cloche.
+**Circuit** (plan de com validé par Julian le 18 décembre 2026). La tâche planifiée cloud
+du samedi écrit `data/social/<lundi>.json`, le fait relire, ouvre la pull request et la
+fusionne (elle remplace la tâche Desktop `social-cards-trading-semaine`, désactivée). La
+fusion déclenche `brouillons-sociaux.yml` : validation, visuels (`scripts/lib/visuel-social.mjs`,
+modèles texte, carte, photo), commit, attente du 200 en production, puis envoi à Buffer :
+
+- **programmé** à son heure si le post porte `relecture.verdict: "ok"`, si l'interrupteur
+  `data/social/pause` est absent et si le canal a moins de `FILE_CIBLE` (8) posts
+  programmés, relais compris ;
+- sinon **brouillon daté**, avec la raison dans l'email récapitulatif : Julian corrige
+  si besoin et clique **Schedule Post**.
+
+L'email dit ce qui est programmé et ce qui reste en brouillon, et pourquoi. Julian garde au
+moins 24 heures pour déprogrammer un post (`valider` refuse un jour qui n'est pas au moins
+le lendemain). `controle-social.yml` (quotidien, 15:30 UTC) ne prévient que si quelque chose
+cloche ; l'alerte de quota part au-delà de 8 posts programmés.
+
+**Relecture automatique** : le champ `relecture` (`verdict` `ok` ou `a-revoir`, `le`, `par`,
+`notes` obligatoires si `a-revoir`) est écrit par la tâche du samedi après sa relecture, et
+contrôlé par `valider`. Un post sans ce champ (écrit à la main) part en brouillon.
 
 ```bash
 node scripts/semaine-sociale.mjs --plan                       # grille de la semaine à préparer
