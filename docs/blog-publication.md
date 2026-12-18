@@ -36,12 +36,18 @@ rejet d'une image ratée : `docs/posts-sociaux.md`, « Fonds des visuels ».
 
 ### Alerte de relecture par email
 
-`alerte-relecture.yml` prévient Julian dès qu'un brouillon attend, à
+`alerte-relecture.yml` prévient Julian qu'un brouillon attend, à
 `julian.schmerkin@gmail.com` via Resend (secret `RESEND_API_KEY`, déjà en
-place). Deux déclencheurs : un **push sur `blog/**`** envoie l'email tout
-de suite, et un **cron quotidien à 05:32 UTC** rappelle les branches qui
-dépassent 2 jours. L'email porte le verdict des mêmes contrôles que la
-publication, plus les points éditoriaux à vérifier.
+place). Un seul déclencheur : un **cron quotidien à 05:32 UTC** rappelle les
+branches qui attendent depuis au moins 1 jour. L'email porte le verdict des
+mêmes contrôles que la publication, plus les points éditoriaux à vérifier.
+
+> **18/12/2026 : plus d'email à chaque push de `blog/**`.** La tâche cloud
+> du blog fusionne et publie elle-même quelques minutes après son push :
+> Julian recevait deux fois par semaine un « article à relire » déjà en
+> ligne. Sa règle : un email seulement quand il y a quelque chose à faire.
+> Une branche restée en plan (PR « [à relire] ») est signalée le lendemain
+> matin. Le mode `--branche` reste disponible à la main (`workflow_dispatch`).
 
 > **Pourquoi.** Les tâches de rédaction poussent un brouillon sur une
 > branche et s'arrêtent là. Rien ne le signalait : le 18 août 2026, un
@@ -49,12 +55,6 @@ publication, plus les points éditoriaux à vérifier.
 > samedi le voyaient, mais deux fois par semaine et seulement si l'app
 > était ouverte, ce qui faisait dépendre le rythme de publication d'un
 > poste allumé.
-
-⚠️ **Le déclencheur `push` ne vaut que pour les branches créées après le
-8 septembre 2026.** Sur un push, GitHub exécute le workflow tel qu'il est
-*sur la branche poussée* : une branche partie d'un `main` antérieur ne le
-contient pas. Le rappel quotidien, lui, tourne depuis `main` et les
-couvre toutes.
 
 ⚠️ **Le rappel ne part que si une branche dépasse le seuil**, et jamais
 sinon. Une alerte quotidienne systématique cesse d'être lue au bout d'une
