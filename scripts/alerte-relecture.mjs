@@ -8,9 +8,12 @@
  * retrouve. Les vérifications du mercredi et du samedi le voyaient, mais
  * deux fois par semaine seulement, et à condition que l'app soit ouverte.
  *
- * DEUX DÉCLENCHEMENTS, deux besoins différents :
- *   --branche=blog/<slug>   à chaque push, pour la réactivité ;
- *   --rappel                chaque matin, pour que rien ne s'enlise.
+ * DEUX MODES :
+ *   --rappel                chaque matin (cron), pour que rien ne s'enlise ;
+ *   --branche=blog/<slug>   à la main seulement (workflow_dispatch). Le
+ *                           déclenchement à chaque push est retiré depuis le
+ *                           18/12/2026 : la tâche cloud fusionne elle-même et
+ *                           l'email arrivait pour un article déjà en ligne.
  *
  * Le rappel ne part que si une branche dépasse SEUIL_JOURS. Tant qu'aucune
  * ne traîne, aucun email : une alerte quotidienne systématique cesse d'être
@@ -41,7 +44,7 @@ const RACINE = join(fileURLToPath(new URL('..', import.meta.url)));
 const PUBLIES = listerPublies(join(RACINE, 'src', 'content', 'blog'));
 
 const DEPOT = 'TchikiBalianos/cards-trading';
-const SEUIL_JOURS = 2;
+const SEUIL_JOURS = 1;
 const DESTINATAIRE = process.env.RELECTURE_DESTINATAIRE || 'julian.schmerkin@gmail.com';
 
 const RAPPEL = process.argv.includes('--rappel');
