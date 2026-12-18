@@ -231,22 +231,26 @@ if (PHASE === 'brouillons') {
         console.log(`✅ ${reseau} · ${post.id} : ${p.status} pour le ${p.dueAt}${mode.raison ? ` (${mode.raison})` : ''}`);
       } catch (e) {
         console.error(`❌ ${reseau} · ${post.id} : ${e.message}`);
-        echecs.push(`${reseau} ${post.id}`);
+        echecs.push({ post, reseau, message: e.message });
       }
     }
   }
 
-  if (crees.length) {
+  /* Email seulement s'il y a quelque chose à faire (décision de Julian du 18/12/2026 :
+     pas de récap quand tout est programmé, il regarde Buffer de lui-même). On n'y
+     montre que les posts restés en brouillon et ceux que Buffer a refusés. */
+  const nbProg = crees.filter((c) => !c.brouillon).length;
+  const restes = crees.filter((c) => c.brouillon);
+  if (restes.length || echecs.length) {
     const jourFr = (j) => new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${j}T12:00:00Z`));
     const NOMS = { twitter: 'X', instagram: 'Instagram', facebook: 'Facebook' };
     const parPost = new Map();
-    for (const c of crees) {
+    for (const c of [...restes, ...echecs]) {
       if (!parPost.has(c.post.id)) parPost.set(c.post.id, { post: c.post, envois: [] });
       parPost.get(c.post.id).envois.push(c);
     }
-    const etat = (c) => (c.brouillon
-      ? `<span style="color:#f5a524;">${NOMS[c.reseau]} : brouillon, ${echapperHtml(c.raison)}</span>`
-      : `<span style="color:#3ecf8e;">${NOMS[c.reseau]} : programmé</span>`);
+    const motif = (c) => (c.message ? `refusé par Buffer, ${c.message}` : `brouillon, ${c.raison}`);
+    const etat = (c) => `<span style="color:${c.message ? '#ff6b6b' : '#f5a524'};">${NOMS[c.reseau]} : ${echapperHtml(motif(c))}</span>`;
     const cartes = [...parPost.values()].map(({ post, envois }) => `<tr><td style="padding:18px 24px;border-bottom:1px solid #232a3a;">
       <div style="font-size:15px;color:#e6ebf5;font-weight:bold;">${echapperHtml(jourFr(post.jour))} · ${echapperHtml(PILIERS[post.pilier].libelle)}</div>
       <div style="font-size:12px;color:#7c879c;padding:2px 0 6px;">${echapperHtml(post.licence)}</div>
@@ -255,25 +259,26 @@ if (PHASE === 'brouillons') {
       <div style="font-size:13px;color:#c9d2e6;padding-top:10px;white-space:pre-wrap;"><b>X</b> : ${echapperHtml(texteX(post))}</div>
       <div style="font-size:13px;color:#c9d2e6;padding-top:8px;white-space:pre-wrap;"><b>Instagram</b> : ${echapperHtml(texteInstagram(post))}</div>
     </td></tr>`).join('');
-    const nbProg = crees.filter((c) => !c.brouillon).length;
-    const nbBrouillons = crees.length - nbProg;
     const liens = RESEAUX.filter((r) => canaux[r]).map((r) => `<a href="https://publish.buffer.com/channels/${canaux[r]}/drafts" style="color:#2997ff;">Brouillons ${NOMS[r]}</a>`).join(' · ');
-    const aFaire = nbBrouillons
-      ? `<b>À faire :</b> ${nbBrouillons} brouillon${nbBrouillons > 1 ? 's' : ''} ne partira pas sans toi. Lis la raison ci-dessus, corrige si besoin, puis clique <b>Schedule Post</b> dans l'onglet Drafts de Buffer. Tu seras prévenu si l'un d'eux approche sans avoir été programmé.<br><br>${liens}<br><br>`
-      : '<b>Rien à faire :</b> tout part seul à son heure.<br><br>';
-    const corps = `${cartes}<tr><td style="padding:18px 24px;font-size:13px;color:#c9d2e6;line-height:1.6;">
-      ${aFaire}Pour retenir un post programmé, déprogramme-le ou supprime-le dans Buffer avant son heure. Pour tout suspendre, dis-le dans le fil de la com : un fichier <code>data/social/pause</code> renvoie tout en brouillon.
-    </td></tr>`;
+    const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+    const aFaire = [
+      restes.length ? `<b>Brouillons :</b> ils ne partiront pas sans toi. Lis la raison, corrige si besoin, puis clique <b>Schedule Post</b> dans l'onglet Drafts de Buffer.<br>${liens}` : '',
+      echecs.length ? `<b>Refusés :</b> Buffer n'a rien créé pour ces posts. Dis-le dans le fil de la com, on corrige et on relance.` : '',
+      nbProg > 1 ? `Les ${nbProg} autres envois sont programmés, rien à faire pour eux.` : nbProg ? 'L\'autre envoi est programmé, rien à faire pour lui.' : '',
+    ].filter(Boolean).join('<br><br>');
+    const corps = `${cartes}<tr><td style="padding:18px 24px;font-size:13px;color:#c9d2e6;line-height:1.6;">${aFaire}</td></tr>`;
     const morceaux = [];
-    if (nbProg) morceaux.push(`${nbProg} post${nbProg > 1 ? 's' : ''} programmé${nbProg > 1 ? 's' : ''}`);
-    if (nbBrouillons) morceaux.push(`${nbBrouillons} brouillon${nbBrouillons > 1 ? 's' : ''} à relire`);
-    const sujet = `Buffer : ${morceaux.join(', ')}`;
-    const texte = `${sujet}\n\n${[...parPost.values()].map(({ post, envois }) => `- ${jourFr(post.jour)} (${PILIERS[post.pilier].libelle}) : ${envois.map((c) => `${NOMS[c.reseau]} ${c.brouillon ? `brouillon, ${c.raison}` : 'programmé'}`).join(' ; ')}`).join('\n')}\n\n${nbBrouillons ? 'Buffer, onglet Drafts : Schedule Post sur chaque brouillon que tu valides.' : 'Rien à faire, tout part seul.'}`;
-    await envoyerEmail({ sujet, texte, html: gabarit({ titre: nbBrouillons ? 'Posts de la semaine : à relire en partie' : 'Posts de la semaine programmés', couleur: nbBrouillons ? '#f5a524' : '#3ecf8e', corps }) });
+    if (restes.length) morceaux.push(`${pluriel(restes.length, 'brouillon')} à relire`);
+    if (echecs.length) morceaux.push(`${pluriel(echecs.length, 'envoi')} refusé${echecs.length > 1 ? 's' : ''}`);
+    const sujet = `⚠️ Buffer : ${morceaux.join(', ')}`;
+    const texte = `${sujet}\n\n${[...parPost.values()].map(({ post, envois }) => `- ${jourFr(post.jour)} (${PILIERS[post.pilier].libelle}) : ${envois.map((c) => `${NOMS[c.reseau]} ${motif(c)}`).join(' ; ')}`).join('\n')}\n\n${restes.length ? 'Buffer, onglet Drafts : Schedule Post sur chaque brouillon que tu valides.' : ''}${nbProg ? `\nLes ${nbProg} autres envois sont programmés.` : ''}`;
+    await envoyerEmail({ sujet, texte, html: gabarit({ titre: 'Posts de la semaine : à regarder', couleur: echecs.length ? '#ff6b6b' : '#f5a524', corps }) });
+  } else if (crees.length) {
+    console.log('Tout est programmé : pas d\'email.');
   }
 
   if (echecs.length) {
-    console.error(`::error::Échec sur : ${echecs.join(', ')}`);
+    console.error(`::error::Échec sur : ${echecs.map((c) => `${c.reseau} ${c.post.id}`).join(', ')}`);
     process.exit(1);
   }
   console.log(`${crees.filter((c) => !c.brouillon).length} post(s) programmé(s), ${crees.filter((c) => c.brouillon).length} brouillon(s).`);

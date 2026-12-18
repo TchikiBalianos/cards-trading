@@ -1,6 +1,8 @@
 # Envoie dans Buffer les posts éditoriaux de la semaine : PROGRAMMÉS quand la
 # relecture automatique les a jugés « ok » (plan de com validé par Julian le
-# 18/12/2026), sinon en BROUILLONS DATÉS avec la raison dans l'email.
+# 18/12/2026), sinon en BROUILLONS DATÉS avec la raison dans l'email. L'email ne
+# part que s'il reste un brouillon ou un envoi refusé : quand tout est programmé,
+# rien (Julian, 18/12/2026 : pas de récap pour rien, il regarde Buffer lui-même).
 #
 # Déclenché par le dépôt d'un fichier `data/social/<lundi>.json` sur main
 # (écrit chaque samedi par la tâche planifiée cloud, ou à la main). Un brouillon
