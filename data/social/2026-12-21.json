@@ -156,6 +156,41 @@
         "instagram": "6b21c792807eb274112e4ffa",
         "facebook": "6b21c792807eb274112e4ffb"
       }
+    },
+    {
+      "id": "2026-12-27-coulisses",
+      "jour": "2026-12-27",
+      "pilier": "coulisses",
+      "licence": "mixte",
+      "twitter": {
+        "texte": "Carte erreur 🟥\n\nLe 20 septembre, on a « corrigé » notre calendrier des 30 ans de Pokémon avec des sources fausses. Julian avait fait 12 h de queue le jour J : ces produits n'étaient pas en rayon.\n\nDepuis : le magasin et l'éditeur d'abord.\n\nCarte 11/20 #buildinpublic #pokemontcg"
+      },
+      "instagram": {
+        "texte": "Carte erreur : la fausse date de sortie 🟥\n\nLe 20 septembre, on a corrigé le calendrier de notre article sur le 30e anniversaire Pokémon. Problème : nos sources (presse, blogs, calendriers en ligne) recopiaient toutes la date annoncée, pas ce qui était vraiment arrivé en magasin.\n\nJulian, lui, avait fait 12 heures de queue le jour de la sortie. Il savait que ces produits n'étaient pas en rayon. L'erreur est restée en ligne quelques heures, puis on l'a retirée.\n\nDepuis, notre règle : le constat en magasin et le site officiel de l'éditeur passent avant tout. Une date qu'on ne peut pas confirmer s'écrit « annoncée », jamais comme un fait.\n\nToi aussi tu as fait la queue pour le 30e anniversaire ? 👇\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#buildinpublic #pokemontcg #cartespokemon #tcg"
+      },
+      "visuel": {
+        "type": "bip",
+        "numero": 11,
+        "total": 20,
+        "rarete": "erreur",
+        "nom": "Date corrigée en rayon",
+        "titre": "On a publié une fausse date de sortie. 12 h de queue l'ont démentie.",
+        "sous_titre": "Une date non confirmée s'écrit « annoncée », jamais comme un fait.",
+        "effet": "Une date de sortie se vérifie en rayon et chez l'éditeur, pas sur un blog.",
+        "illustration": {
+          "gabarit": "avant-apres",
+          "avant": "Date recopiée sur des blogs",
+          "apres": "Vérifiée en magasin et chez l'éditeur"
+        }
+      },
+      "sources": [
+        "https://github.com/TchikiBalianos/cards-trading/blob/main/docs/blog-redaction.md"
+      ],
+      "relecture": {
+        "verdict": "ok",
+        "le": "2026-12-19",
+        "par": "tache-samedi"
+      }
     }
   ]
 }
