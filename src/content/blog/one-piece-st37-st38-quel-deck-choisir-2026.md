@@ -6,7 +6,7 @@ category: "one-piece"
 tags: ["one-piece", "opcg", "st37", "st38", "deck", "guide"]
 author: "Cards Trading"
 heroImage: "/assets/img/logo-onepiece.png"
-draft: true
+draft: false
 ---
 
 <!-- sommaire -->
