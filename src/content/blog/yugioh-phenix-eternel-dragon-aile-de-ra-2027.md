@@ -6,7 +6,7 @@ category: "yugioh"
 tags: ["yugioh", "phenix-eternel", "dragon-aile-de-ra", "marik", "starlight-rare"]
 author: "Cards Trading"
 heroImage: "/assets/img/logo-yugiho.png"
-draft: true
+draft: false
 ---
 
 <!-- sommaire -->
