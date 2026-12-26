@@ -1,0 +1,136 @@
+{
+  "semaine": "2026-12-28",
+  "posts": [
+    {
+      "id": "2026-12-28-cote",
+      "jour": "2026-12-28",
+      "pilier": "cote",
+      "licence": "pokemon",
+      "twitter": {
+        "texte": "⚡ Raikou-ex ALT : sa tendance passe les 100 €.\n\nRègne Delta, prix tendance Cardmarket via TCGdex :\n• 5 décembre : 78,51 €\n• 25 décembre : 100,95 €\n\nLa moyenne sur 30 jours, elle, reste à 87,30 €.\n\nTu l'achètes maintenant ou tu attends que ça redescende ?\n\n#PokemonTCG"
+      },
+      "instagram": {
+        "texte": "⚡ Raikou-ex ALT a mangé tout le panier\n\nDébut décembre, on te proposait un panier Règne Delta à moins de 100 € : Raikou-ex ALT et trois AR.\nAu 25 décembre, la tendance de Raikou dépasse les 100 € à elle seule.\n\n• 5 décembre : 78,51 €\n• 25 décembre : 100,95 €\n\nCe sont des prix tendance Cardmarket, relevés via TCGdex.\nLa moyenne sur 30 jours, elle, reste à 87,30 €.\nSelon l'état et la langue de la carte, tu trouveras moins cher ou plus cher : checke les annonces avant de te décider.\n\nTu l'achètes maintenant ou tu attends que ça redescende ? 👇\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#pokemontcg #cartespokemon #regnedelta #raikou #tcg"
+      },
+      "visuel": {
+        "type": "carte",
+        "image": "https://assets.tcgdex.net/fr/me/me06/136/high.png",
+        "titre": "Raikou-ex ALT : 100,95 €",
+        "sous_titre": "78,51 € le 5 décembre. Prix tendance Cardmarket au 25 décembre, via TCGdex."
+      },
+      "sources": [
+        "https://api.tcgdex.net/v2/fr/cards/me06-136",
+        "https://github.com/TchikiBalianos/cards-trading/blob/main/data/social/2026-12-07.json"
+      ],
+      "relecture": {
+        "verdict": "ok",
+        "le": "2026-12-26",
+        "par": "tache-samedi"
+      }
+    },
+    {
+      "id": "2026-12-29-actu",
+      "jour": "2026-12-29",
+      "pilier": "actu",
+      "licence": "one-piece",
+      "twitter": {
+        "texte": "🍊 Une Nami promo à gratter en boutique fin janvier.\n\nTournois de sortie d'EB-06, du 29/01 au 04/02, selon Bandai :\n• tu participes : Nami EB02-017\n• tu gagnes : la même en foil argenté, tampon doré\n\nTu y vas pour jouer ou pour la carte ?\n\n#OnePieceCardGame"
+      },
+      "instagram": {
+        "texte": "🍊 Une Nami promo à gratter en boutique\n\nBandai a détaillé les tournois de sortie d'EB-06 East Blue, l'Extra Booster One Piece attendu le 29 janvier.\nIls se jouent en boutique du 29 janvier au 4 février.\n\n• Tu participes : Nami EB02-017\n• Tu gagnes : la même Nami, en foil argenté avec un tampon doré\n\nLe format dépend de ta boutique : Standard avec ton deck, ou Scellé.\nLes inscriptions sur l'appli TCG+ ouvrent le 15 janvier, mais chaque boutique s'organise à sa façon : passe un coup de fil à la tienne avant.\n\nTu y vas pour jouer ou pour la carte ? 👇\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#onepiececardgame #onepiecetcg #opcg #nami #tcg"
+      },
+      "visuel": {
+        "type": "texte",
+        "etiquette": "Du 29 janvier au 4 février",
+        "titre": "Une Nami promo aux tournois EB-06",
+        "sous_titre": "Une version pour les participants, une version foil pour le gagnant, selon Bandai."
+      },
+      "sources": [
+        "https://fr.onepiece-cardgame.com/events/store-tournament-eb06.html",
+        "https://fr.onepiece-cardgame.com/products/eb06.html"
+      ],
+      "relecture": {
+        "verdict": "ok",
+        "le": "2026-12-26",
+        "par": "tache-samedi"
+      }
+    },
+    {
+      "id": "2026-12-31-communaute",
+      "jour": "2026-12-31",
+      "pilier": "communaute",
+      "licence": "one-piece",
+      "twitter": {
+        "texte": "🎆 Résolution 2027 : « J'arrête les boosters One Piece. »\n\n29 janvier : EB-06\n5 mars : OP-19\n23 avril : PEB-01\n\nBon. On en reparle en 2028.\n\nEt toi, tu craques pour lequel ?\n\n#OnePieceCardGame"
+      },
+      "instagram": {
+        "texte": "🎆 Résolution 2027 : « J'arrête les boosters One Piece. »\n\nLe calendrier de Bandai pour la France :\n• 29 janvier : EB-06, retour à East Blue\n• 5 mars : OP-19, cap sur Egghead\n• 23 avril : PEB-01, un booster 100 % cartes brillantes\n\nBon. On en reparle en 2028. Et bon réveillon à toute la commu !\n\nEt toi, tu craques pour lequel ? 👇\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#onepiececardgame #onepiecetcg #opcg #collectionneur #tcg"
+      },
+      "visuel": {
+        "type": "texte",
+        "etiquette": "Résolution 2027",
+        "titre": "« J'arrête les boosters One Piece. »",
+        "sous_titre": "Tenue jusqu'au 29 janvier, dans le meilleur des cas."
+      },
+      "sources": [
+        "https://fr.onepiece-cardgame.com/products/eb06.html",
+        "https://fr.onepiece-cardgame.com/products/op19.html",
+        "https://fr.onepiece-cardgame.com/products/peb01.html"
+      ],
+      "relecture": {
+        "verdict": "ok",
+        "le": "2026-12-26",
+        "par": "tache-samedi"
+      }
+    },
+    {
+      "id": "2027-01-03-coulisses",
+      "jour": "2027-01-03",
+      "pilier": "coulisses",
+      "licence": "mixte",
+      "twitter": {
+        "texte": "Tu repères plusieurs cartes chez le même vendeur ? Dans la marketplace qu'on construit, tu composes un lot et tu paies une seule fois.\n\nChaque carte s'ajoute depuis sa fiche, parce qu'on n'achète pas une carte sur la foi d'une vignette.\n\nCarte 12/20 #buildinpublic #TCG"
+      },
+      "instagram": {
+        "texte": "Plusieurs cartes, même vendeur, un seul paiement 📦\n\nTu tombes sur un vendeur qui a trois cartes de ta liste ? Dans la marketplace qu'on construit, tu composes un lot chez lui et tu paies une seule fois.\n\nChaque carte s'ajoute depuis sa fiche, pas depuis une vignette : on n'achète pas une carte sans l'avoir regardée de près. Et au moment de payer, on vérifie que tout est encore disponible. Si une carte est partie entre-temps, on te le dit.\n\nTu achètes plutôt à l'unité ou par lot ? 👇\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#buildinpublic #tcg #cartesacollectionner #startupfrancaise"
+      },
+      "visuel": {
+        "type": "bip",
+        "numero": 12,
+        "total": 20,
+        "rarete": "commune",
+        "nom": "Le lot",
+        "titre": "Plusieurs cartes, même vendeur, un seul paiement",
+        "sous_titre": "On n'achète pas une carte sur la foi d'une vignette.",
+        "effet": "Plusieurs cartes chez le même vendeur, un seul paiement. Chaque carte s'ajoute depuis sa fiche.",
+        "illustration": {
+          "gabarit": "bordereau",
+          "entete": "TON LOT",
+          "lignes": [
+            [
+              "Vendeur",
+              "un seul"
+            ],
+            [
+              "Cartes",
+              "plusieurs"
+            ],
+            [
+              "Ajout",
+              "depuis la fiche"
+            ],
+            [
+              "Paiement",
+              "un seul"
+            ]
+          ]
+        }
+      },
+      "relecture": {
+        "verdict": "ok",
+        "le": "2026-12-26",
+        "par": "tache-samedi"
+      }
+    }
+  ]
+}
