@@ -1,0 +1,118 @@
+{
+  "semaine": "2027-01-04",
+  "posts": [
+    {
+      "id": "2027-01-04-cote",
+      "jour": "2027-01-04",
+      "pilier": "cote",
+      "licence": "pokemon",
+      "twitter": {
+        "texte": "📉 Pikachu-ex ALT (276) redescend sur terre.\n\nHéros Transcendants, prix tendance Cardmarket via TCGdex :\n• 21 octobre : 939 €\n• 26 décembre : 644,94 €\n\nMoyenne sur 30 jours : 710,91 €.\n\nIl revient sur ta wishlist ou il reste un rêve ?\n\n#PokemonTCG"
+      },
+      "instagram": {
+        "texte": "📉 Pikachu-ex ALT redescend sur terre\n\nEn octobre, on t'avait montré les deux ALT de Pikachu-ex dans Héros Transcendants.\nLa plus chère, la 276 illustrée par booota, a bien baissé depuis.\n\n• 21 octobre : 939 €\n• 26 décembre : 644,94 €\n\nCe sont des prix tendance Cardmarket, relevés via TCGdex.\nLa moyenne sur 30 jours est à 710,91 €, et le prix change beaucoup selon l'état et la langue de la carte.\n\nIl revient sur ta wishlist ou il reste un rêve ? 👇\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#pokemontcg #cartespokemon #pikachu #herostranscendants #tcg"
+      },
+      "visuel": {
+        "type": "carte",
+        "image": "https://assets.tcgdex.net/fr/me/me02.5/276/high.png",
+        "titre": "Pikachu-ex : 644,94 €",
+        "sous_titre": "ALT (276). 939 € le 21 octobre. Prix tendance Cardmarket au 26 décembre, via TCGdex."
+      },
+      "sources": [
+        "https://api.tcgdex.net/v2/fr/cards/me02.5-276",
+        "https://github.com/TchikiBalianos/cards-trading/blob/main/data/social/2026-10-26.json"
+      ],
+      "relecture": {
+        "verdict": "ok",
+        "le": "2026-12-27",
+        "par": "fil-reseaux"
+      }
+    },
+    {
+      "id": "2027-01-05-actu",
+      "jour": "2027-01-05",
+      "pilier": "actu",
+      "licence": "pokemon",
+      "twitter": {
+        "texte": "🥄 Un Kadabra à aller chercher en Ligue.\n\nIl peut sortir des Packs Récompense Série 10, distribués depuis le 1er janvier dans les Play! Pokémon Stores participants, selon Pokémon.\n\n6 cartes par pack, avec le logo Play! Pokémon.\n\nTu joues en Ligue près de chez toi ?\n\n#PokemonTCG"
+      },
+      "instagram": {
+        "texte": "🥄 Un Kadabra à aller chercher en Ligue\n\nLes Packs Récompense Série 10 sont distribués par les Play! Pokémon Stores participants depuis le 1er janvier, selon Pokémon.\n\n• 6 cartes par pack\n• Plus de 100 cartes possibles, venues de différentes extensions de la série Méga-Évolution\n• Toutes avec le logo Play! Pokémon\n\nKadabra est dans la liste, avec Abra et Alakazam : toute la famille y est.\n\nPour en avoir, il faut participer aux évènements de ta Ligue locale.\nChaque magasin a ses règles de distribution : demande au tien avant de te déplacer.\n\nTu joues en Ligue près de chez toi ? 👇\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#pokemontcg #cartespokemon #kadabra #playpokemon #tcg"
+      },
+      "visuel": {
+        "type": "carte",
+        "image": "https://assets.tcgdex.net/fr/me/me01/055/high.png",
+        "titre": "Kadabra, Série 10",
+        "sous_titre": "Ici la version Méga-Évolution (055) : celle des packs porte le logo Play! Pokémon."
+      },
+      "sources": [
+        "https://www.pokemon.com/fr/actualites/recevez-des-packs-recompense-play-pokemon-serie-10-dans-un-play-pokemon-store-pres-de-chez-vous",
+        "https://mcdn.pokemon.com/pokemon-prod/raw/upload/v1/live/pcom-cms/static-assets/cms3/fr/pdf/trading-card-game/checklist/prize_pack_series_10_web_cardlist_fr.pdf"
+      ],
+      "relecture": {
+        "verdict": "ok",
+        "le": "2026-12-27",
+        "par": "fil-reseaux"
+      }
+    },
+    {
+      "id": "2027-01-07-communaute",
+      "jour": "2027-01-07",
+      "pilier": "communaute",
+      "licence": "magic",
+      "twitter": {
+        "texte": "🧙 « Mon deck, c'est du Bracket 2, tranquille. »\n\nTour 1 : Sol Ring.\nTour 3 : il sourit tout seul.\nTour 5 : « Quelqu'un a une réponse ? »\n\nIl y en a un à chaque table Commander.\n\nC'est quoi, sa phrase culte ? 👇\n\n#MTG #Commander"
+      },
+      "instagram": {
+        "texte": "🧙 « Mon deck, c'est du Bracket 2, tranquille. »\n\nTour 1 : Sol Ring.\nTour 3 : il sourit tout seul.\nTour 5 : « Quelqu'un a une réponse ? »\nPersonne n'a de réponse.\n\nIl y en a un à chaque table Commander.\nEt si tu ne vois pas de qui on parle, c'est peut-être toi 👀\n\nC'est quoi, sa phrase culte ? 👇\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#mtg #magicthegathering #commander #edh #tcg"
+      },
+      "visuel": {
+        "type": "texte",
+        "etiquette": "Table Commander",
+        "titre": "« Bracket 2, tranquille. »",
+        "sous_titre": "Tour 5 : « Quelqu'un a une réponse ? »"
+      },
+      "relecture": {
+        "verdict": "ok",
+        "le": "2026-12-27",
+        "par": "fil-reseaux"
+      }
+    },
+    {
+      "id": "2027-01-10-coulisses",
+      "jour": "2027-01-10",
+      "pilier": "coulisses",
+      "licence": "mixte",
+      "twitter": {
+        "texte": "Notre blog sort un article le mardi et un le vendredi. Un agent IA l'écrit, le passe à une série de contrôles, puis un robot le publie et vérifie que la page répond.\n\nUn contrôle échoue encore après 4 essais ? L'article attend Julian.\n\nCarte 13/20 #buildinpublic #IA"
+      },
+      "instagram": {
+        "texte": "Notre blog se publie tout seul. Sauf quand un contrôle coince ✍️\n\nDeux articles par semaine, le mardi et le vendredi. Un agent IA lit les sources, écrit l'article, puis revérifie chaque prix, chaque chiffre et chaque date. Un robot le met en ligne et contrôle que la page s'affiche bien.\n\nSi un contrôle ne passe toujours pas après 4 essais, rien ne sort : l'article attend que Julian le relise.\n\nUn prix dans un article ? Il doit venir d'une source lue en entier, sinon on écrit sans chiffre.\n\nTu lis nos articles ? Quel sujet tu voudrais voir ? 👇\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#buildinpublic #tcg #cartesacollectionner #startupfrancaise"
+      },
+      "visuel": {
+        "type": "bip",
+        "numero": 13,
+        "total": 20,
+        "rarete": "commune",
+        "nom": "La routine du matin",
+        "titre": "Notre blog se publie tout seul. Sauf si un contrôle échoue.",
+        "sous_titre": "Dans ce cas, l'article attend la relecture de Julian.",
+        "effet": "L'IA rédige et vérifie, la machine publie. Si un contrôle résiste, un humain reprend.",
+        "illustration": {
+          "gabarit": "plan",
+          "etapes": [
+            "Un agent rédige",
+            "Contrôles un par un",
+            "Mise en ligne",
+            "Page vérifiée"
+          ]
+        }
+      },
+      "relecture": {
+        "verdict": "ok",
+        "le": "2026-12-27",
+        "par": "fil-reseaux"
+      }
+    }
+  ]
+}
