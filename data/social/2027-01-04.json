@@ -26,6 +26,11 @@
         "verdict": "ok",
         "le": "2026-12-27",
         "par": "fil-reseaux"
+      },
+      "buffer": {
+        "twitter": "6b307349e8ca6160c70ff1a3",
+        "instagram": "6b30734a37f76de5f0b917d6",
+        "facebook": "6b30734b6a8dfd2bf77d36c8"
       }
     },
     {
@@ -53,6 +58,11 @@
         "verdict": "ok",
         "le": "2026-12-27",
         "par": "fil-reseaux"
+      },
+      "buffer": {
+        "twitter": "6b30734c6a8dfd2bf77d36cc",
+        "instagram": "6b30734c3b7750b7ea4266f9",
+        "facebook": "6b30734db240e18b8735c557"
       }
     },
     {
@@ -76,6 +86,11 @@
         "verdict": "ok",
         "le": "2026-12-27",
         "par": "fil-reseaux"
+      },
+      "buffer": {
+        "twitter": "6b30734e3b7750b7ea426881",
+        "instagram": "6b30734ec0bef71c6903a82d",
+        "facebook": "6b30734ec0bef71c6903a82e"
       }
     },
     {
@@ -112,6 +127,11 @@
         "verdict": "ok",
         "le": "2026-12-27",
         "par": "fil-reseaux"
+      },
+      "buffer": {
+        "twitter": "6b30734fe8ca6160c70ff1b5",
+        "instagram": "6b307350e8ca6160c70ff1b7",
+        "facebook": "6b307350c0bef71c6903a841"
       }
     }
   ]
