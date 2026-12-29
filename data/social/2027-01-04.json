@@ -114,7 +114,12 @@
       },
       "sources": [
         "https://www.pokemon.com/fr/actualites/participez-a-un-evenement-davant-premiere-pour-lextension-mega-evolution-poings-fluides-du-jcc-pokemon"
-      ]
+      ],
+      "buffer": {
+        "twitter": "6b33da7983506ddaddcdcdd3",
+        "instagram": "6b33da7aee76f8b08e05692b",
+        "facebook": "6b33da7a2a68e87cc66683a6"
+      }
     },
     {
       "id": "2027-01-10-coulisses",
