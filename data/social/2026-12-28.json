@@ -66,6 +66,29 @@
       }
     },
     {
+      "id": "2026-12-30-actu",
+      "jour": "2026-12-30",
+      "pilier": "actu",
+      "licence": "pokemon",
+      "twitter": {
+        "heure": "18:00",
+        "texte": "🐢 Tortank tamponné Poings Fluides, il est pour qui ?\n\nLes 4 promos du kit AP :\n• Tortank\n• Mackogneur\n• Hexadron\n• Persian\n\nUne seule par kit, avec 4 boosters et un deck de 40 cartes.\nDès le 23 janvier en boutique.\n\nTu vises laquelle ?\n\n#PokemonTCG"
+      },
+      "instagram": {
+        "heure": "18:30",
+        "texte": "🐢 Tortank tamponné Poings Fluides, il est pour qui ?\n\nPokémon vient de dévoiler les 4 promos du kit d'avant-première :\n\n• Tortank (MEP 121)\n• Mackogneur (MEP 122)\n• Hexadron (MEP 123)\n• Persian (MEP 124)\n\nElles sont brillantes, avec le logo de l'extension tamponné sur l'illustration.\nEt il n'y en a qu'une par kit, donc prépare tes échanges.\n\nDans la boîte, tu as aussi 4 boosters Poings Fluides et un deck de 40 cartes prêt à jouer.\nC'est en vente dès le 23 janvier dans les Play! Pokémon Stores participants, deux semaines avant la sortie de l'extension.\n\nTu vises laquelle ? 👇\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#pokemontcg #cartespokemon #poingsfluides #tortank #tcg"
+      },
+      "visuel": {
+        "type": "carte",
+        "image": "https://mcdn.pokemon.com/pokemon-prod/image/upload/v1/live/pcom-cms/static-assets/cms3/fr/img/cards/full/MEP/MEP_FR_121.png",
+        "titre": "Tortank, promo du kit AP",
+        "sous_titre": "MEP 121, illustré par Dsuke. Une des 4 promos Poings Fluides, dès le 23 janvier."
+      },
+      "sources": [
+        "https://www.pokemon.com/fr/actualites/participez-a-un-evenement-davant-premiere-pour-lextension-mega-evolution-poings-fluides-du-jcc-pokemon"
+      ]
+    },
+    {
       "id": "2026-12-31-communaute",
       "jour": "2026-12-31",
       "pilier": "communaute",

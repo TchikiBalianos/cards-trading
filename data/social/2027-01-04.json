@@ -94,6 +94,29 @@
       }
     },
     {
+      "id": "2027-01-08-duel",
+      "jour": "2027-01-08",
+      "pilier": "duel",
+      "licence": "pokemon",
+      "twitter": {
+        "heure": "10:50",
+        "texte": "🥊 Tu ouvres ton kit AP Poings Fluides. Tu pries pour qui ?\n\nA. Tortank, il arrose tout le Banc\nB. Mackogneur, 250 dégâts la patate\nC. Hexadron, l'attaque en bande\nD. Persian, il pioche et il griffe\n\nUne lettre, et tu assumes.\n\n#PokemonTCG"
+      },
+      "instagram": {
+        "heure": "15:00",
+        "texte": "🥊 Tu ouvres ton kit AP Poings Fluides. Tu pries pour qui ?\n\nA. Tortank : +30 dégâts sur le Banc adverse pour tous tes Pokémon Eau\nB. Mackogneur : 250 dégâts d'un coup, et ça coûte moins cher avec Brutalibré à côté\nC. Hexadron : il charge en Énergie tous les Hexadron de ton Banc\nD. Persian : plus ta main est pleine, plus il tape fort\n\nTu n'en auras qu'une par kit, et rien ne dit que tu pourras choisir.\n\nUne lettre en commentaire, et tu assumes 👇\n\nCards-Trading.com, la marketplace 100 % TCG\nLien du site en bio 🔗\n\n#pokemontcg #cartespokemon #poingsfluides #avantpremiere #tcg"
+      },
+      "visuel": {
+        "type": "texte",
+        "etiquette": "Kit AP Poings Fluides",
+        "titre": "Tu pries pour quelle promo ?",
+        "sous_titre": "Tortank, Mackogneur, Hexadron ou Persian : une seule par kit."
+      },
+      "sources": [
+        "https://www.pokemon.com/fr/actualites/participez-a-un-evenement-davant-premiere-pour-lextension-mega-evolution-poings-fluides-du-jcc-pokemon"
+      ]
+    },
+    {
       "id": "2027-01-10-coulisses",
       "jour": "2027-01-10",
       "pilier": "coulisses",
