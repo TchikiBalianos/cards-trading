@@ -7,7 +7,7 @@ tags: ["pokemon", "marche", "vintage", "prix", "achat"]
 author: "Cards Trading"
 heroImage: "/assets/img/logo-pokemon.png"
 appel: "valeur"
-draft: true
+draft: false
 ---
 
 <!-- sommaire -->
