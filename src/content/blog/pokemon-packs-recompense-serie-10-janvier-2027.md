@@ -6,7 +6,7 @@ category: "pokemon"
 tags: ["pokemon", "packs-recompense", "play-pokemon", "cartes-tamponnees", "ligue", "guide"]
 author: "Cards Trading"
 heroImage: "/assets/img/logo-pokemon.png"
-draft: true
+draft: false
 ---
 
 <!-- sommaire -->
