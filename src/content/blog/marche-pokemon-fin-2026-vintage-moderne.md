@@ -41,9 +41,11 @@ Sur [les deux semaines du 14 au 27 décembre](https://tradingcardaxis.com/pokemo
 
 *Source : Trading Card Axis, relevés arrêtés au 27 décembre 2026 et consultés le 29. Ils restent provisoires : le site les ajuste quand des ventes tardives lui parviennent.*
 
-La semaine de Noël nuance le tableau. Le moderne continue de corriger, le japonais aussi, mais le vintage se stabilise presque. Autrement dit, la pression récente touche surtout les cartes les plus liquides et les plus récentes, celles que l'on trouve facilement et que beaucoup de vendeurs proposent en même temps.
+La semaine de Noël nuance le tableau. Le moderne continue de corriger, le japonais aussi, mais le vintage reste presque stable. Autrement dit, la pression récente touche surtout les cartes les plus liquides et les plus récentes, celles que l'on trouve facilement et que beaucoup de vendeurs proposent en même temps.
 
 [Le bilan de l'année](https://tradingcardaxis.com/pokemon/market-report/annual/2026/) donne encore plus de recul. Jusqu'au 27 décembre, Trading Card Axis enregistre 10,6 millions de ventes en 2026, pour 1,63 milliard de dollars. Sur l'année, l'indice général progresse de 52,1 %, le vintage de 38,6 % et le japonais de 6,9 %, pendant que le moderne recule de 21,5 %.
+
+Ne soyez pas surpris de voir l'indice général monter plus que les trois autres : il ne fait pas leur moyenne. Il suit l'évolution d'une carte type, vendue régulièrement, alors que les indices vintage, japonais et moderne suivent chacun un panier de 50 cartes très échangées.
 
 Voilà le vrai contraste de 2026 : une année très forte pour le vintage, beaucoup plus compliquée pour le moderne.
 
@@ -81,7 +83,7 @@ D'ici là, janvier sera un mois d'arbitrage pour beaucoup de collectionneurs : c
 
 ### Les cartes Pokémon baissent-elles fin 2026 ?
 
-Oui, légèrement sur les deux dernières semaines de décembre, surtout pour les cartes modernes et japonaises. Sur l'ensemble de l'année, l'indice général de Trading Card Axis reste en nette hausse, à +52,1 % au 27 décembre.
+Oui, sur les deux dernières semaines de décembre, et surtout pour les cartes modernes et japonaises, qui perdent environ 5 %. Sur l'ensemble de l'année, l'indice général de Trading Card Axis reste en nette hausse, à +52,1 % au 27 décembre.
 
 ### Qu'appelle-t-on carte vintage et carte moderne ici ?
 
