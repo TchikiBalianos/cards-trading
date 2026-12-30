@@ -10,7 +10,7 @@
 
 import { verifierBip } from './carte-bip.mjs';
 
-export const TYPES_VISUEL = ['texte', 'carte', 'photo', 'bip'];
+export const TYPES_VISUEL = ['texte', 'carte', 'cartes', 'photo', 'bip'];
 
 /* Hébergeurs dont la licence n'exige pas de créditer l'auteur. Licence Unsplash
    lue le 14/10/2026 : usage commercial libre, « aucune permission requise »,
@@ -53,7 +53,15 @@ export function verifierSpec(spec) {
   if (spec.type === 'photo' && !spec.credit) throw new Error('Visuel photo sans crédit : refusé (règle : toujours créditer).');
   if (spec.type !== 'photo' && !spec.titre) throw new Error(`Visuel « ${spec.type} » sans titre.`);
   if ((spec.type === 'photo' || spec.type === 'carte') && !spec.image) throw new Error(`Visuel « ${spec.type} » sans image source.`);
-  if (spec.image && !/^https:\/\//.test(spec.image)) throw new Error('Image source : lien https attendu.');
-  if (spec.image && hebergeSurReseau(spec.image)) throw new Error('Image prise sur un réseau social : refusée, reprendre le visuel à sa source.');
+  if (spec.type === 'cartes') {
+    if (!Array.isArray(spec.images) || spec.images.length !== 4) throw new Error('Visuel « cartes » : quatre « images » attendues.');
+    for (const u of spec.images) verifierImage(u);
+  }
+  if (spec.image) verifierImage(spec.image);
   if (spec.type === 'bip') verifierBip(spec);
+}
+
+function verifierImage(adresse) {
+  if (!/^https:\/\//.test(adresse)) throw new Error('Image source : lien https attendu.');
+  if (hebergeSurReseau(adresse)) throw new Error('Image prise sur un réseau social : refusée, reprendre le visuel à sa source.');
 }

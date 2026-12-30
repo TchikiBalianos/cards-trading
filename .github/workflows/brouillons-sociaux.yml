@@ -40,6 +40,10 @@ on:
         description: "Essai à blanc : valider et afficher, sans rien créer dans Buffer"
         type: boolean
         default: false
+      refaire:
+        description: "Identifiant d'un post à recréer en brouillon (visuel changé), avec « fichier »"
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -53,6 +57,8 @@ jobs:
     name: Brouillons Buffer de la semaine
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      REFAIRE: ${{ inputs.refaire }}
 
     steps:
       - uses: actions/checkout@v4
@@ -75,10 +81,10 @@ jobs:
           fc-match "DejaVu Sans Mono"
 
       - name: Valider les fichiers de semaine
-        run: node scripts/brouillons-sociaux.mjs --valider ${{ inputs.fichier && format('--fichier={0}', inputs.fichier) || '' }}
+        run: node scripts/brouillons-sociaux.mjs --valider ${{ inputs.fichier && format('--fichier={0}', inputs.fichier) || '' }} "--refaire=${REFAIRE}"
 
       - name: Générer les visuels
-        run: node scripts/brouillons-sociaux.mjs --phase=visuels ${{ inputs.fichier && format('--fichier={0}', inputs.fichier) || '' }}
+        run: node scripts/brouillons-sociaux.mjs --phase=visuels ${{ inputs.fichier && format('--fichier={0}', inputs.fichier) || '' }} "--refaire=${REFAIRE}"
 
       - name: Déployer les visuels
         if: ${{ !inputs.essai }}
@@ -96,7 +102,7 @@ jobs:
 
       - name: Attendre que les visuels soient servis
         if: ${{ !inputs.essai }}
-        run: node scripts/brouillons-sociaux.mjs --phase=attendre ${{ inputs.fichier && format('--fichier={0}', inputs.fichier) || '' }}
+        run: node scripts/brouillons-sociaux.mjs --phase=attendre ${{ inputs.fichier && format('--fichier={0}', inputs.fichier) || '' }} "--refaire=${REFAIRE}"
 
       - name: Programmer ou créer les brouillons dans Buffer
         env:
@@ -104,9 +110,9 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
         run: |
           if [ "${{ inputs.essai }}" = "true" ]; then
-            node scripts/brouillons-sociaux.mjs --phase=brouillons --dry-run ${{ inputs.fichier && format('--fichier={0}', inputs.fichier) || '' }}
+            node scripts/brouillons-sociaux.mjs --phase=brouillons --dry-run ${{ inputs.fichier && format('--fichier={0}', inputs.fichier) || '' }} "--refaire=${REFAIRE}"
           else
-            node scripts/brouillons-sociaux.mjs --phase=brouillons ${{ inputs.fichier && format('--fichier={0}', inputs.fichier) || '' }}
+            node scripts/brouillons-sociaux.mjs --phase=brouillons ${{ inputs.fichier && format('--fichier={0}', inputs.fichier) || '' }} "--refaire=${REFAIRE}"
           fi
 
       # `always()` : si un seul réseau a échoué, les autres brouillons SONT créés.

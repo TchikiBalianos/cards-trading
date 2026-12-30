@@ -36,7 +36,7 @@ visuel portrait, même heure ; les relais d'articles et de cotes y partent aussi
 du samedi écrit `data/social/<lundi>.json`, le fait relire, ouvre la pull request et la
 fusionne (elle remplace la tâche Desktop `social-cards-trading-semaine`, désactivée). La
 fusion déclenche `brouillons-sociaux.yml` : validation, visuels (`scripts/lib/visuel-social.mjs`,
-modèles texte, carte, photo), commit, attente du 200 en production, puis envoi à Buffer :
+modèles texte, carte, cartes (quatre scans), photo), commit, attente du 200 en production, puis envoi à Buffer :
 
 - **programmé** à son heure si le post porte `relecture.verdict: "ok"`, si l'interrupteur
   `data/social/pause` est absent et si le canal a moins de `FILE_CIBLE` (8) posts
@@ -52,6 +52,11 @@ lendemain). `controle-social.yml` (quotidien, 15:30 UTC) ne prévient que si que
 cloche : brouillon dont l'heure approche, jour éditorial vide, post en erreur, le même post
 deux fois le même jour, file pleine (10 sur 10). Deux posts différents le même jour, ou une
 file à 9, ne sont pas des problèmes.
+
+**Changer le visuel d'un post déjà dans Buffer**, le jour même compris : modifier `visuel`, monter
+`visuel.version`, fusionner, puis `gh workflow run brouillons-sociaux.yml -f fichier=data/social/<lundi>.json
+-f refaire=<id>`. Les nouveaux posts arrivent en brouillon. ⚠️ L'ancien reste programmé : le supprimer dans
+Buffer avant de programmer le nouveau, sinon le post part deux fois.
 
 **Relecture automatique** : le champ `relecture` (`verdict` `ok` ou `a-revoir`, `le`, `par`,
 `notes` obligatoires si `a-revoir`) est écrit par la tâche du samedi après sa relecture, et

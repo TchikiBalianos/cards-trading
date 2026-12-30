@@ -2,9 +2,10 @@
   Visuels des posts éditoriaux, sur la même charte que les vignettes d'articles
   (scripts/lib/charte.mjs) : fond bleu nuit, halo et filet à la couleur du TCG.
 
-  Trois modèles, choisis par `spec.type` :
+  Modèles choisis par `spec.type` :
     texte   titre et sous-titre sur fond de charte (annonces, humour, coulisses)
     carte   scan d'une carte à côté du texte (cotes, révélations)
+    cartes  quatre scans entiers, en ligne sur X, deux par deux sur Instagram
     photo   image de la communauté ou d'un éditeur, crédit obligatoire (sauf sur
             le visuel X d'une photo dont la licence ne l'exige pas)
 
@@ -186,6 +187,45 @@ async function modeleCarte(spec, licence, format) {
   ]);
 }
 
+/* ── Modèle « cartes » ─────────────────────────────────────── */
+
+/* Quatre scans entiers sous une ligne de titre : en ligne sur X, deux par deux
+   sur Instagram. Les scans gardent leur ratio, centrés dans leur case. */
+async function modeleCartes(spec, licence, format) {
+  const { largeur: L, hauteur: H, paysage } = format;
+  const accent = accentDe(licence);
+  const marge = Math.round(L * (paysage ? 0.042 : 0.083));
+  const colonnes = paysage ? 4 : 2;
+  const rangees = 4 / colonnes;
+  const ecart = Math.round(L * 0.02);
+  const haut = Math.round(H * (paysage ? 0.285 : 0.235));
+  const bas = Math.round(H * 0.845);
+  const hCarte = Math.floor((bas - haut - ecart * (rangees - 1)) / rangees);
+  const lCase = Math.floor((L - marge * 2 - ecart * (colonnes - 1)) / colonnes);
+
+  const scans = await Promise.all(spec.images.map(async (u) =>
+    sharp(await telecharger(u)).resize(lCase, hCarte, { fit: 'inside' }).png().toBuffer({ resolveWithObject: true })));
+  const pas = Math.max(...scans.map((s) => s.info.width)) + ecart;
+  const depart = Math.round((L - (pas * colonnes - ecart)) / 2);
+  const poses = scans.map((s, i) => ({
+    input: s.data,
+    left: depart + (i % colonnes) * pas,
+    top: haut + Math.floor(i / colonnes) * (hCarte + ecart),
+  }));
+
+  /* Une seule ligne : la taille descend jusqu'à ce que le titre tienne. */
+  let taille = Math.round(H * (paysage ? 0.062 : 0.042));
+  while (taille > 20 && decouper(spec.titre, taille, L - marge * 2).length > 1) taille -= 2;
+  const t = await enTete(L, H, marge);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${H}">
+  ${fondEtHalo(L, H, accent, '50%', '50%', dessinPour(spec, accent, L, H))}
+  ${t.svg}
+  ${bloc([spec.titre], marge, Math.round(H * (paysage ? 0.245 : 0.205)), taille, taille, 'font-weight="700" fill="#ffffff"')}
+  ${pied(marge, H, L)}
+</svg>`;
+  return sharp(Buffer.from(svg)).composite([{ input: t.marque, ...t.posMarque }, ...poses]);
+}
+
 /* ── Modèle « photo » ──────────────────────────────────────── */
 
 /* Placement du modèle photo, séparé du rendu pour se tester sans image.
@@ -268,7 +308,7 @@ async function modeleBip(spec, licence, format) {
   return sharp(Buffer.from(svgBip(spec, format, t.svg))).composite([{ input: t.marque, ...t.posMarque }]);
 }
 
-const MODELES = { texte: modeleTexte, carte: modeleCarte, photo: modelePhoto, bip: modeleBip };
+const MODELES = { texte: modeleTexte, carte: modeleCarte, cartes: modeleCartes, photo: modelePhoto, bip: modeleBip };
 
 /* Renvoie le PNG en mémoire ; l'appelant décide où l'écrire. */
 export async function genererVisuel(spec, licence, reseau) {

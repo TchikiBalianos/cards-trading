@@ -47,6 +47,10 @@ const option = (nom) => (args.find((a) => a.startsWith(`--${nom}=`)) || '').spli
 const drapeau = (nom) => args.includes(`--${nom}`);
 const PHASE = option('phase');
 const SEC = drapeau('dry-run');
+/* --refaire=<id> : recrée en BROUILLON un post déjà envoyé à Buffer, le jour même
+   compris (visuel changé : monter `visuel.version` avant). L'ancien post reste dans
+   Buffer : le supprimer, puis programmer le nouveau, sinon le post part deux fois. */
+const REFAIRE = option('refaire');
 
 const maintenant = new Date().toISOString();
 /* Interrupteur du plan de com : ce fichier présent, plus rien n'est programmé. */
@@ -68,6 +72,7 @@ const enregistrer = ({ chemin, donnees }) => writeFileSync(chemin, JSON.stringif
 /* Un post est « à traiter » tant qu'un réseau n'a pas son brouillon ET que son
    jour n'est pas passé. Un fichier déjà traité ne fait donc rien de plus. */
 function aTraiter(post) {
+  if (REFAIRE) return post.id === REFAIRE;
   const demain = ajouterJours(jourParis(maintenant), 1);
   return post.jour >= demain && RESEAUX.some((r) => !(post.buffer && post.buffer[r]));
 }
@@ -167,7 +172,7 @@ if (PHASE === 'brouillons') {
   if (SEC) {
     for (const { post } of travail) {
       for (const reseau of RESEAUX) {
-        if (post.buffer && post.buffer[reseau]) continue;
+        if (post.buffer && post.buffer[reseau] && !REFAIRE) continue;
         const e = construireEnvoi(post, reseau, heureDe(post, reseau));
         /* Sans Buffer, la file est inconnue : la décision affichée la suppose vide. */
         const m = modeEnvoi({ post, pause: PAUSE, enFile: 0, cible: FILE_CIBLE });
@@ -203,14 +208,14 @@ if (PHASE === 'brouillons') {
   for (const { lot, post } of travail) {
     post.buffer = post.buffer || {};
     for (const reseau of RESEAUX) {
-      if (post.buffer[reseau]) continue;
+      if (post.buffer[reseau] && !REFAIRE) continue;
       const canal = canaux[reseau];
       if (!canal) { console.log(`-  ${reseau} : non connecté, ignoré.`); continue; }
       const envoi = construireEnvoi(post, reseau, heureDe(post, reseau));
 
       /* Reprise après échec : si un brouillon identique existe déjà (même canal,
          même heure, même texte), on l'ADOPTE au lieu d'en créer un second. */
-      const doublon = existants.find((p) => p.channelId === canal
+      const doublon = !REFAIRE && existants.find((p) => p.channelId === canal
         && new Date(p.dueAt).getTime() === new Date(envoi.dueAt).getTime()
         && (p.text || '').trim() === envoi.texte.trim());
       if (doublon) {
@@ -220,7 +225,9 @@ if (PHASE === 'brouillons') {
         continue;
       }
 
-      const mode = modeEnvoi({ post, pause: PAUSE, enFile: enFile[canal] || 0, cible: FILE_CIBLE });
+      const mode = REFAIRE
+        ? { brouillon: true, raison: 'post refait' }
+        : modeEnvoi({ post, pause: PAUSE, enFile: enFile[canal] || 0, cible: FILE_CIBLE });
       try {
         const p = await creerPost({ canal, texte: envoi.texte, image: envoi.image, alt: envoi.alt, dueAt: envoi.dueAt, brouillon: mode.brouillon, metadata: envoi.metadata });
         post.buffer[reseau] = p.id;
@@ -240,7 +247,7 @@ if (PHASE === 'brouillons') {
      pas de récap quand tout est programmé, il regarde Buffer de lui-même). On n'y
      montre que les posts restés en brouillon et ceux que Buffer a refusés. */
   const nbProg = crees.filter((c) => !c.brouillon).length;
-  const restes = crees.filter((c) => c.brouillon);
+  const restes = REFAIRE ? [] : crees.filter((c) => c.brouillon); // un post refait est suivi à la main
   if (restes.length || echecs.length) {
     const jourFr = (j) => new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${j}T12:00:00Z`));
     const NOMS = { twitter: 'X', instagram: 'Instagram', facebook: 'Facebook' };
