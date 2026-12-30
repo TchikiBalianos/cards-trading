@@ -14,7 +14,7 @@
       "licence": "pokemon",                         // pokemon | one-piece | magic | yugioh | lorcana | dragon-ball | star-wars | mixte
       "twitter":   { "texte": "...", "citation": "https://x.com/…/status/…" },
       "instagram": { "texte": "..." },
-      "visuel": { "type": "texte|carte|photo", ... },
+      "visuel": { "type": "texte|carte|cartes|photo", ... },
       "sources": ["https://…"],                     // obligatoire dès qu'un prix ou un % apparaît
       "relecture": { "verdict": "ok", "le": "2026-09-26", "par": "tache-samedi", "notes": "..." },
                                                     // écrit par la relecture automatique ; « ok » = programmable
