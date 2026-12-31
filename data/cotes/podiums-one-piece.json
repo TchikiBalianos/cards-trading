@@ -1,0 +1,41 @@
+[
+  {
+    "date": "2026-12-31",
+    "marche": "op",
+    "podium": [
+      {
+        "nom": "Kuzan (Alternate Art)",
+        "nomFr": null,
+        "set": "The Time of Battle",
+        "id": "OP16-063",
+        "actuel": 8.11,
+        "reference": 3.12,
+        "variation": 160,
+        "devise": "EUR",
+        "maj": "2026-12-31"
+      },
+      {
+        "nom": "Borsalino (Alternate Art)",
+        "nomFr": null,
+        "set": "The Time of Battle",
+        "id": "OP16-073",
+        "actuel": 7.5,
+        "reference": 3.48,
+        "variation": 116,
+        "devise": "EUR",
+        "maj": "2026-12-31"
+      },
+      {
+        "nom": "Sakazuki (Alternate Art)",
+        "nomFr": null,
+        "set": "The Time of Battle",
+        "id": "OP16-065",
+        "actuel": 20.42,
+        "reference": 12.87,
+        "variation": 59,
+        "devise": "EUR",
+        "maj": "2026-12-31"
+      }
+    ]
+  }
+]
